@@ -1,0 +1,177 @@
+/* Scoped styles for the Devolution '27 Hackathon module (/hackathon and /hackathon/register).
+ * Kept separate from app/globals.css to avoid affecting teammates' routes.
+ */
+
+.hk-root {
+  --hk-bg: #08090b;
+  --hk-surface: #111214;
+  --hk-surface-elevated: #16181c;
+  --hk-border: rgba(255, 255, 255, 0.09);
+  --hk-border-strong: rgba(255, 255, 255, 0.16);
+  --hk-text: #ffffff;
+  --hk-text-muted: #a1a1aa;
+  --hk-blue: #4285f4;
+  --hk-red: #ea4335;
+  --hk-yellow: #fbbc05;
+  --hk-green: #34a853;
+
+  background-color: var(--hk-bg);
+  color: var(--hk-text);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+.hk-root ::selection {
+  background-color: rgba(66, 133, 244, 0.35);
+  color: #ffffff;
+}
+
+/* Smooth anchor scrolling only when user has not requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.hk-root) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Subtle architectural grid inspired by developer blueprints */
+.hk-grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 35%, transparent 100%);
+}
+
+/* Blurred Google-colored ambient lighting, restrained so #08090B dominates */
+.hk-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.hk-orb-blue {
+  background: radial-gradient(circle, rgba(66, 133, 244, 0.38) 0%, rgba(66, 133, 244, 0) 70%);
+}
+
+.hk-orb-red {
+  background: radial-gradient(circle, rgba(234, 67, 53, 0.28) 0%, rgba(234, 67, 53, 0) 70%);
+}
+
+.hk-orb-yellow {
+  background: radial-gradient(circle, rgba(251, 188, 5, 0.22) 0%, rgba(251, 188, 5, 0) 70%);
+}
+
+.hk-orb-green {
+  background: radial-gradient(circle, rgba(52, 168, 83, 0.26) 0%, rgba(52, 168, 83, 0) 70%);
+}
+
+@keyframes hk-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes hk-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hk-animate-float {
+  animation: hk-float-slow 12s ease-in-out infinite;
+}
+
+.hk-animate-float-delayed {
+  animation: hk-float-slow 15s ease-in-out infinite reverse;
+}
+
+.hk-reveal {
+  animation: hk-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hk-reveal-delay-1 {
+  animation-delay: 80ms;
+}
+
+.hk-reveal-delay-2 {
+  animation-delay: 160ms;
+}
+
+.hk-reveal-delay-3 {
+  animation-delay: 240ms;
+}
+
+/* Smooth accordion disclosure via CSS grid rows */
+.hk-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hk-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.hk-accordion-inner {
+  overflow: hidden;
+}
+
+/* Consistent accessible focus outline */
+.hk-root :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--hk-blue);
+  outline-offset: 2px;
+}
+
+/* Ensure scroll targets clear the sticky header */
+.hk-section-anchor {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Custom dark select chevron */
+.hk-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+}
+
+.hk-select option {
+  background-color: #111214;
+  color: #ffffff;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hk-animate-float,
+  .hk-animate-float-delayed,
+  .hk-reveal,
+  .hk-reveal-delay-1,
+  .hk-reveal-delay-2,
+  .hk-reveal-delay-3 {
+    animation: none !important;
+  }
+
+  .hk-accordion-panel {
+    transition: none !important;
+  }
+
+  .hk-root * {
+    transition-duration: 0.01ms !important;
+  }
+}
