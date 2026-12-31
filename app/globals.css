@@ -8,16 +8,69 @@
   src: url("/fonts/google-sans-variable.woff2") format("woff2");
 }
 
+/* GDG MITWPU Editorial Minimal v2.2 Design Tokens */
 :root {
+  /* Pure Neutral Charcoal Surfaces (R === G === B) */
   --background: #090909;
+  --bg-surface: #111111;
+  --bg-preloader: #141414;
+  --bg-cavity: #181818;
+
+  /* Foreground & Alpha Utility Tokens */
   --foreground: #f3f2ee;
+  --primary-hover: rgba(243, 242, 238, 0.88);
+  --muted: rgba(243, 242, 238, 0.62);
+  --unlit: rgba(243, 242, 238, 0.22);
+  --grid-dot: rgba(243, 242, 238, 0.09);
+
+  /* Hairline Borders */
+  --border: rgba(243, 242, 238, 0.16);
+  --border-soft: rgba(243, 242, 238, 0.08);
+  --border-hover: rgba(243, 242, 238, 0.28);
+
+  /* Restrained GDG Brand Accents */
+  --accent-blue: #4384f3;
+  --accent-red: #ea4335;
+  --accent-yellow: #fabb05;
+  --accent-green: #236232;
+  --accent-orange: #f2781b;
+  --error: #d94b4b;
+
+  /* Master Motion Curves */
+  --ease-master: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-exit: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--bg-surface);
+  --color-preloader: var(--bg-preloader);
+  --color-cavity: var(--bg-cavity);
+  --color-muted: var(--muted);
+  --color-unlit: var(--unlit);
+  --color-border: var(--border);
+  --color-border-soft: var(--border-soft);
+  --color-border-hover: var(--border-hover);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-red: var(--accent-red);
+  --color-accent-yellow: var(--accent-yellow);
+  --color-accent-green: var(--accent-green);
+  --color-accent-orange: var(--accent-orange);
+  --color-error: var(--error);
   --font-sans: "Google Sans", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -26,6 +79,42 @@ body {
   font-family: "Google Sans", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body ::selection {
+  background-color: rgba(67, 132, 243, 0.35);
+  color: #f3f2ee;
+}
+
+/* Shared Design System Surface Utilities */
+.dg-cavity-dots {
+  background-color: var(--bg-cavity);
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.dg-section-anchor {
+  scroll-margin-top: 5rem;
+}
+
+/* Rectilinear accessible focus helper for inputs across routes */
+.dg-input:focus-visible {
+  outline: none;
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 1px var(--accent-blue);
+}
+
+.dg-input-error:focus-visible {
+  outline: none;
+  border-color: var(--error);
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+/* Masked text reveal utility */
+.dg-text-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
 }
 
 /* Section 1: Desktop Preloader Slot-Roll & Visibility */
@@ -67,7 +156,7 @@ body {
 
 @keyframes slotSettleFromYellow {
   from {
-    color: #f8ab00;
+    color: #fabb05;
   }
   to {
     color: #f3f2ee;
@@ -123,4 +212,15 @@ body {
 .stream-char {
   color: #f3f2ee;
   opacity: 0.28;
+}
+
+/* Reduced motion global safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .stats-reveal,
+  .dg-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
 }
