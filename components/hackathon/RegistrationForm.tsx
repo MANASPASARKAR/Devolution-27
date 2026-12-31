@@ -1,8 +1,11 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { hackathonConfig } from "@/lib/hackathon-config";
-import { CheckCircleIcon, InfoIcon } from "./icons";
+import { hackathonConfig } from "@/config/hackathon";
+import { CheckCircleIcon, InfoIcon } from "@/components/ui/Icons";
+import { isValidEmail, isValidPhone } from "@/lib/validation";
+
+const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 
 interface MemberFields {
   fullName: string;
@@ -25,9 +28,6 @@ interface FormState {
 }
 
 type FieldErrors = Record<string, string>;
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_ALLOWED_PATTERN = /^[+\d\s()-]+$/;
 
 function createEmptyMember(): MemberFields {
   return { fullName: "", email: "", college: "" };
@@ -76,19 +76,14 @@ function validateForm(state: FormState): FieldErrors {
   const normalizedLeaderEmail = state.leaderEmail.trim().toLowerCase();
   if (!normalizedLeaderEmail) {
     errors.leaderEmail = "Enter the team leader's email address.";
-  } else if (!EMAIL_PATTERN.test(normalizedLeaderEmail)) {
+  } else if (!isValidEmail(normalizedLeaderEmail)) {
     errors.leaderEmail = "Enter a valid email address.";
   }
 
   const trimmedPhone = state.leaderPhone.trim();
-  const digitCount = trimmedPhone.replace(/\D/g, "").length;
   if (!trimmedPhone) {
     errors.leaderPhone = "Enter a contact phone number.";
-  } else if (
-    !PHONE_ALLOWED_PATTERN.test(trimmedPhone) ||
-    digitCount < 10 ||
-    digitCount > 15
-  ) {
+  } else if (!isValidPhone(trimmedPhone)) {
     errors.leaderPhone = "Enter a valid phone number (10–15 digits).";
   }
 
@@ -105,7 +100,7 @@ function validateForm(state: FormState): FieldErrors {
   }
 
   const seenEmails = new Set<string>();
-  if (normalizedLeaderEmail && EMAIL_PATTERN.test(normalizedLeaderEmail)) {
+  if (normalizedLeaderEmail && isValidEmail(normalizedLeaderEmail)) {
     seenEmails.add(normalizedLeaderEmail);
   }
 
@@ -121,16 +116,19 @@ function validateForm(state: FormState): FieldErrors {
     const normalizedEmail = member.email.trim().toLowerCase();
     if (!normalizedEmail) {
       errors[`${prefix}-email`] = `Enter Member ${i + 2}'s email address.`;
-    } else if (!EMAIL_PATTERN.test(normalizedEmail)) {
-      errors[`${prefix}-email`] = `Enter a valid email address for Member ${i + 2}.`;
+    } else if (!isValidEmail(normalizedEmail)) {
+      errors[`${prefix}-email`] =
+        `Enter a valid email address for Member ${i + 2}.`;
     } else if (seenEmails.has(normalizedEmail)) {
-      errors[`${prefix}-email`] = "Each team member must use a unique email address.";
+      errors[`${prefix}-email`] =
+        "Each team member must use a unique email address.";
     } else {
       seenEmails.add(normalizedEmail);
     }
 
     if (member.college.trim().length < 2) {
-      errors[`${prefix}-college`] = `Enter Member ${i + 2}'s college or university.`;
+      errors[`${prefix}-college`] =
+        `Enter Member ${i + 2}'s college or university.`;
     }
   }
 
@@ -143,10 +141,11 @@ function validateForm(state: FormState): FieldErrors {
 }
 
 const inputBaseClass =
-  "mt-2 block w-full rounded-xl border bg-[#08090B] px-4 py-3 text-sm text-white placeholder:text-[#71717A] transition-colors focus:border-[#4285F4] focus:outline-none";
+  "mt-2 block min-h-[44px] w-full rounded-none border bg-[#111111] px-3.5 py-2.5 text-[16px] leading-6 text-[#F3F2EE] placeholder:text-[rgba(243,242,238,0.36)] transition-colors duration-[180ms]";
 
-const inputValidClass = "border-white/[0.12] hover:border-white/[0.22]";
-const inputErrorClass = "border-[#EA4335]/80 hover:border-[#EA4335]";
+const inputValidClass =
+  "hk-input border-[rgba(243,242,238,0.16)] hover:border-[rgba(243,242,238,0.28)]";
+const inputErrorClass = "hk-input-error border-[#D94B4B]";
 
 function getInputClass(hasError: boolean, extra = "") {
   return `${inputBaseClass} ${hasError ? inputErrorClass : inputValidClass} ${extra}`;
@@ -216,7 +215,6 @@ export function RegistrationForm() {
   const handleTeamSizeChange = (newSize: number) => {
     setFormState((prev) => ({ ...prev, teamSize: newSize }));
     setPreviewValidated(false);
-    // Clear stale validation errors for member slots that are now hidden
     setErrors((prev) => {
       const next: FieldErrors = {};
       for (const [key, message] of Object.entries(prev)) {
@@ -245,7 +243,6 @@ export function RegistrationForm() {
       return;
     }
 
-    // Frontend-only mode: never pretend registration succeeded or save data.
     setPreviewValidated(true);
     requestAnimationFrame(() => {
       statusBannerRef.current?.focus();
@@ -261,25 +258,26 @@ export function RegistrationForm() {
 
   return (
     <div className="space-y-8">
-      {/* Status / Validation feedback banner */}
+      {/* Validation error summary */}
       {hasAttemptedSubmit && activeErrorEntries.length > 0 && (
         <div
           ref={statusBannerRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-2xl border border-[#EA4335]/40 bg-[#EA4335]/[0.08] p-5 focus:outline-none"
+          className="border border-[#D94B4B] bg-[#111111] p-5 focus:outline-none"
         >
-          <p className="text-sm font-semibold text-white">
-            Please fix {activeErrorEntries.length}{" "}
+          <p className="text-[14px] font-medium text-[#F3F2EE]">
+            Please fix{" "}
+            <span className="tabular-nums">{activeErrorEntries.length}</span>{" "}
             {activeErrorEntries.length === 1 ? "field" : "fields"} before
             validating the preview.
           </p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#FECACA]">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
             {activeErrorEntries.slice(0, 6).map(([fieldId, message]) => (
               <li key={fieldId}>
                 <a
                   href={`#${fieldId}`}
-                  className="underline decoration-[#EA4335]/60 underline-offset-2 hover:text-white"
+                  className="text-[#F3F2EE] underline decoration-[#D94B4B] underline-offset-4 hover:text-[rgba(243,242,238,0.88)]"
                 >
                   {message}
                 </a>
@@ -287,7 +285,11 @@ export function RegistrationForm() {
             ))}
             {activeErrorEntries.length > 6 && (
               <li>
-                And {activeErrorEntries.length - 6} more inline{" "}
+                And{" "}
+                <span className="tabular-nums">
+                  {activeErrorEntries.length - 6}
+                </span>{" "}
+                more inline{" "}
                 {activeErrorEntries.length - 6 === 1 ? "error" : "errors"}{" "}
                 below.
               </li>
@@ -296,29 +298,28 @@ export function RegistrationForm() {
         </div>
       )}
 
+      {/* Preview-only validation success banner */}
       {previewValidated && (
         <div
           ref={statusBannerRef}
           tabIndex={-1}
           role="status"
-          className="rounded-2xl border border-[#4285F4]/40 bg-[#4285F4]/[0.09] p-6 focus:outline-none"
+          className="border border-[#4384F3] bg-[#111111] p-5 focus:outline-none"
         >
-          <div className="flex items-start gap-3.5">
-            <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#4285F4]" />
+          <div className="flex items-start gap-3">
+            <CheckCircleIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#4384F3]" />
             <div className="space-y-2">
-              <h2 className="text-base font-semibold text-white">
+              <h2 className="text-[16px] font-medium text-[#F3F2EE]">
                 Client-side validation passed — preview only
               </h2>
-              <p className="text-sm leading-6 text-[#E4E4E7]">
+              <p className="text-[14px] leading-5 text-[#F3F2EE]">
                 All entered fields for{" "}
-                <span className="font-semibold text-white">
-                  {formState.teamName.trim()}
-                </span>{" "}
-                ({formState.teamSize}{" "}
+                <span className="font-medium">{formState.teamName.trim()}</span>{" "}
+                (<span className="tabular-nums">{formState.teamSize}</span>{" "}
                 {formState.teamSize === 1 ? "member" : "members"}) satisfy the
                 preview validation checks.
               </p>
-              <p className="text-sm leading-6 text-[#A1A1AA]">
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                 No registration has been submitted, no spot has been reserved,
                 and no participant data has been transmitted or saved. Official
                 registration submission will be enabled once the organizing team
@@ -332,23 +333,27 @@ export function RegistrationForm() {
       <form
         noValidate
         onSubmit={handleSubmit}
-        className="space-y-8"
+        className="divide-y divide-[rgba(243,242,238,0.16)] border-y border-[rgba(243,242,238,0.16)]"
         aria-label="Hackathon registration preview form"
       >
-        {/* 1. Team Information */}
-        <fieldset className="rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:p-8">
+        {/* 1. Team information */}
+        <fieldset className="py-8 md:py-10">
           <legend className="sr-only">Team information</legend>
-          <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-5">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4285F4]">
-                Section 01
+              <p className="tabular-nums text-[12px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+                01
               </p>
-              <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
-                Team Information
+              <h2 className="mt-1 text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+                Team information
               </h2>
             </div>
             {!registration.teamSizeConfirmed && (
-              <span className="shrink-0 rounded-full border border-[#FBBC05]/35 bg-[#FBBC05]/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[#FBBC05]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(243,242,238,0.08)] bg-[#111111] px-2.5 py-1.5 text-[14px] leading-5 text-[#F3F2EE]">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[#FABB05]"
+                />
                 Size TBA
               </span>
             )}
@@ -358,10 +363,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="teamName"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Team name{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -378,11 +383,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("teamName", e.target.value)}
                 placeholder="e.g. Null Pointers"
                 className={getInputClass(Boolean(errors.teamName))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.teamName && (
                 <p
                   id="teamName-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.teamName}
                 </p>
@@ -392,10 +398,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="teamSize"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Team size (including leader){" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -406,28 +412,31 @@ export function RegistrationForm() {
                 aria-required="true"
                 aria-invalid={Boolean(errors.teamSize)}
                 aria-describedby={
-                  errors.teamSize ? "teamSize-error teamSize-hint" : "teamSize-hint"
+                  errors.teamSize
+                    ? "teamSize-error teamSize-hint"
+                    : "teamSize-hint"
                 }
                 value={formState.teamSize}
                 onChange={(e) => handleTeamSizeChange(Number(e.target.value))}
                 className={getInputClass(Boolean(errors.teamSize), "hk-select")}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               >
                 {teamSizeOptions.map((size) => (
                   <option key={size} value={size}>
-                    {size} {size === 1 ? "Member (Solo)" : "Members"}
+                    {size} {size === 1 ? "member (solo)" : "members"}
                   </option>
                 ))}
               </select>
               <p
                 id="teamSize-hint"
-                className="mt-2 text-xs leading-5 text-[#A1A1AA]"
+                className="mt-2 text-[12px] leading-4 tracking-[0.02em] text-[rgba(243,242,238,0.62)]"
               >
                 {registration.teamSizeNote}
               </p>
               {errors.teamSize && (
                 <p
                   id="teamSize-error"
-                  className="mt-1.5 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-1.5 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.teamSize}
                 </p>
@@ -436,18 +445,18 @@ export function RegistrationForm() {
           </div>
         </fieldset>
 
-        {/* 2. Team Leader Information */}
-        <fieldset className="rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:p-8">
+        {/* 2. Team leader information */}
+        <fieldset className="py-8 md:py-10">
           <legend className="sr-only">Team leader information</legend>
-          <div className="border-b border-white/[0.07] pb-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#EA4335]">
-              Section 02
+          <div>
+            <p className="tabular-nums text-[12px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+              02
             </p>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
-              Team Leader Information
+            <h2 className="mt-1 text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+              Team leader information
             </h2>
-            <p className="mt-1 text-sm text-[#A1A1AA]">
-              Member 1 · Primary point of contact for the team.
+            <p className="mt-1 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+              Member 1 — primary point of contact for the team.
             </p>
           </div>
 
@@ -455,10 +464,10 @@ export function RegistrationForm() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="leaderName"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Full name{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -477,11 +486,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("leaderName", e.target.value)}
                 placeholder="Enter full name"
                 className={getInputClass(Boolean(errors.leaderName))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.leaderName && (
                 <p
                   id="leaderName-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.leaderName}
                 </p>
@@ -491,10 +501,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="leaderEmail"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Email address{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -513,11 +523,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("leaderEmail", e.target.value)}
                 placeholder="leader@university.edu"
                 className={getInputClass(Boolean(errors.leaderEmail))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.leaderEmail && (
                 <p
                   id="leaderEmail-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.leaderEmail}
                 </p>
@@ -527,10 +538,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="leaderPhone"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Contact number{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -550,11 +561,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("leaderPhone", e.target.value)}
                 placeholder="+91 98765 43210"
                 className={getInputClass(Boolean(errors.leaderPhone))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.leaderPhone && (
                 <p
                   id="leaderPhone-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.leaderPhone}
                 </p>
@@ -563,17 +575,17 @@ export function RegistrationForm() {
           </div>
         </fieldset>
 
-        {/* 3. Academic Information */}
-        <fieldset className="rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:p-8">
+        {/* 3. Academic information */}
+        <fieldset className="py-8 md:py-10">
           <legend className="sr-only">Academic information</legend>
-          <div className="border-b border-white/[0.07] pb-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#FBBC05]">
-              Section 03
+          <div>
+            <p className="tabular-nums text-[12px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+              03
             </p>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
-              Academic Information
+            <h2 className="mt-1 text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+              Academic information
             </h2>
-            <p className="mt-1 text-sm text-[#A1A1AA]">
+            <p className="mt-1 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
               Team leader&apos;s current academic affiliation.
             </p>
           </div>
@@ -582,10 +594,10 @@ export function RegistrationForm() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="college"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 College or university{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -601,11 +613,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("college", e.target.value)}
                 placeholder="e.g. MIT World Peace University, Pune"
                 className={getInputClass(Boolean(errors.college))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.college && (
                 <p
                   id="college-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.college}
                 </p>
@@ -615,10 +628,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="course"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Course{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -634,11 +647,12 @@ export function RegistrationForm() {
                 onChange={(e) => updateField("course", e.target.value)}
                 placeholder="e.g. B.Tech Computer Science"
                 className={getInputClass(Boolean(errors.course))}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               />
               {errors.course && (
                 <p
                   id="course-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.course}
                 </p>
@@ -648,10 +662,10 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="academicYear"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Academic year{" "}
-                <span aria-hidden="true" className="text-[#EA4335]">
+                <span aria-hidden="true" className="text-[#D94B4B]">
                   *
                 </span>
               </label>
@@ -670,6 +684,7 @@ export function RegistrationForm() {
                   Boolean(errors.academicYear),
                   "hk-select",
                 )}
+                style={{ transitionTimingFunction: MASTER_EASE }}
               >
                 <option value="">Select year</option>
                 {registration.academicYears.map((year) => (
@@ -681,7 +696,7 @@ export function RegistrationForm() {
               {errors.academicYear && (
                 <p
                   id="academicYear-error"
-                  className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.academicYear}
                 </p>
@@ -690,26 +705,29 @@ export function RegistrationForm() {
           </div>
         </fieldset>
 
-        {/* 4. Dynamic Team Member Information */}
+        {/* 4. Dynamic team member information */}
         {additionalMemberCount > 0 && (
-          <fieldset className="rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:p-8">
+          <fieldset className="py-8 md:py-10">
             <legend className="sr-only">Team member information</legend>
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.07] pb-5">
+            <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#34A853]">
-                  Section 04
+                <p className="tabular-nums text-[12px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+                  04
                 </p>
-                <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
-                  Team Member Information
+                <h2 className="mt-1 text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+                  Team member information
                 </h2>
-                <p className="mt-1 text-sm text-[#A1A1AA]">
-                  Showing {additionalMemberCount} additional{" "}
+                <p className="mt-1 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                  Showing{" "}
+                  <span className="tabular-nums">{additionalMemberCount}</span>{" "}
+                  additional{" "}
                   {additionalMemberCount === 1 ? "member" : "members"} based on
-                  selected team size of {formState.teamSize}.
+                  a team size of{" "}
+                  <span className="tabular-nums">{formState.teamSize}</span>.
                 </p>
               </div>
-              <span className="rounded-full border border-white/[0.12] bg-[#08090B] px-3 py-1 font-mono text-[11px] text-[#E4E4E7]">
-                {additionalMemberCount} / {additionalMemberCount} dynamic{" "}
+              <span className="tabular-nums rounded-full border border-[rgba(243,242,238,0.08)] bg-[#111111] px-2.5 py-1.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                {additionalMemberCount} additional{" "}
                 {additionalMemberCount === 1 ? "slot" : "slots"}
               </span>
             </div>
@@ -725,23 +743,23 @@ export function RegistrationForm() {
                 return (
                   <div
                     key={`member-slot-${memberNumber}`}
-                    className="rounded-xl border border-white/[0.07] bg-[#08090B]/60 p-5"
+                    className="border-t border-[rgba(243,242,238,0.08)] pt-6"
                   >
-                    <h3 className="flex items-center gap-2.5 text-sm font-semibold text-white">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-[#34A853]/35 bg-[#34A853]/10 font-mono text-[11px] text-[#34A853]">
-                        {memberNumber}
+                    <h3 className="flex items-center gap-2.5 text-[16px] font-medium text-[#F3F2EE]">
+                      <span className="tabular-nums text-[14px] text-[rgba(243,242,238,0.62)]">
+                        {String(memberNumber).padStart(2, "0")}
                       </span>
-                      Team Member {memberNumber}
+                      Team member {memberNumber}
                     </h3>
 
                     <div className="mt-5 grid gap-5 sm:grid-cols-2">
                       <div className="sm:col-span-2">
                         <label
                           htmlFor={nameKey}
-                          className="block text-sm font-medium text-[#E4E4E7]"
+                          className="block text-[14px] font-medium text-[#F3F2EE]"
                         >
                           Full name{" "}
-                          <span aria-hidden="true" className="text-[#EA4335]">
+                          <span aria-hidden="true" className="text-[#D94B4B]">
                             *
                           </span>
                         </label>
@@ -761,11 +779,12 @@ export function RegistrationForm() {
                           }
                           placeholder={`Enter Member ${memberNumber}'s full name`}
                           className={getInputClass(Boolean(errors[nameKey]))}
+                          style={{ transitionTimingFunction: MASTER_EASE }}
                         />
                         {errors[nameKey] && (
                           <p
                             id={`${nameKey}-error`}
-                            className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                            className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                           >
                             {errors[nameKey]}
                           </p>
@@ -775,10 +794,10 @@ export function RegistrationForm() {
                       <div>
                         <label
                           htmlFor={emailKey}
-                          className="block text-sm font-medium text-[#E4E4E7]"
+                          className="block text-[14px] font-medium text-[#F3F2EE]"
                         >
                           Email address{" "}
-                          <span aria-hidden="true" className="text-[#EA4335]">
+                          <span aria-hidden="true" className="text-[#D94B4B]">
                             *
                           </span>
                         </label>
@@ -798,11 +817,12 @@ export function RegistrationForm() {
                           }
                           placeholder="member@university.edu"
                           className={getInputClass(Boolean(errors[emailKey]))}
+                          style={{ transitionTimingFunction: MASTER_EASE }}
                         />
                         {errors[emailKey] && (
                           <p
                             id={`${emailKey}-error`}
-                            className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                            className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                           >
                             {errors[emailKey]}
                           </p>
@@ -812,10 +832,10 @@ export function RegistrationForm() {
                       <div>
                         <label
                           htmlFor={collegeKey}
-                          className="block text-sm font-medium text-[#E4E4E7]"
+                          className="block text-[14px] font-medium text-[#F3F2EE]"
                         >
                           College or university{" "}
-                          <span aria-hidden="true" className="text-[#EA4335]">
+                          <span aria-hidden="true" className="text-[#D94B4B]">
                             *
                           </span>
                         </label>
@@ -837,11 +857,12 @@ export function RegistrationForm() {
                           }
                           placeholder="College or university name"
                           className={getInputClass(Boolean(errors[collegeKey]))}
+                          style={{ transitionTimingFunction: MASTER_EASE }}
                         />
                         {errors[collegeKey] && (
                           <p
                             id={`${collegeKey}-error`}
-                            className="mt-2 text-xs font-medium text-[#FCA5A5]"
+                            className="mt-2 text-[14px] leading-5 text-[#D94B4B]"
                           >
                             {errors[collegeKey]}
                           </p>
@@ -855,15 +876,15 @@ export function RegistrationForm() {
           </fieldset>
         )}
 
-        {/* 5. Additional Information */}
-        <fieldset className="rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:p-8">
+        {/* 5. Additional information */}
+        <fieldset className="py-8 md:py-10">
           <legend className="sr-only">Additional information</legend>
-          <div className="border-b border-white/[0.07] pb-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#4285F4]">
-              Section {additionalMemberCount > 0 ? "05" : "04"}
+          <div>
+            <p className="tabular-nums text-[12px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+              {additionalMemberCount > 0 ? "05" : "04"}
             </p>
-            <h2 className="mt-1.5 text-xl font-semibold tracking-[-0.02em] text-white">
-              Additional Information
+            <h2 className="mt-1 text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+              Additional information
             </h2>
           </div>
 
@@ -871,10 +892,12 @@ export function RegistrationForm() {
             <div>
               <label
                 htmlFor="preferredTrack"
-                className="block text-sm font-medium text-[#E4E4E7]"
+                className="block text-[14px] font-medium text-[#F3F2EE]"
               >
                 Preferred hackathon track{" "}
-                <span className="font-normal text-[#A1A1AA]">(optional)</span>
+                <span className="font-normal text-[rgba(243,242,238,0.62)]">
+                  (optional)
+                </span>
               </label>
               <select
                 id="preferredTrack"
@@ -882,6 +905,7 @@ export function RegistrationForm() {
                 value={formState.preferredTrack}
                 onChange={(e) => updateField("preferredTrack", e.target.value)}
                 className={getInputClass(false, "hk-select")}
+                style={{ transitionTimingFunction: MASTER_EASE }}
                 aria-describedby="preferredTrack-hint"
               >
                 <option value="">Undecided / To be confirmed</option>
@@ -893,14 +917,14 @@ export function RegistrationForm() {
               </select>
               <p
                 id="preferredTrack-hint"
-                className="mt-2 text-xs leading-5 text-[#A1A1AA]"
+                className="mt-2 text-[12px] leading-4 tracking-[0.02em] text-[rgba(243,242,238,0.62)]"
               >
                 Track options are provisional and subject to change before the
                 official problem statement release.
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/[0.08] bg-[#08090B]/60 p-4">
+            <div className="border border-[rgba(243,242,238,0.16)] bg-[#111111] p-4">
               <div className="flex items-start gap-3">
                 <input
                   id="acceptedRules"
@@ -916,16 +940,19 @@ export function RegistrationForm() {
                   onChange={(e) =>
                     updateField("acceptedRules", e.target.checked)
                   }
-                  className="mt-1 h-4 w-4 shrink-0 rounded border-white/25 bg-[#08090B] accent-[#4285F4]"
+                  className="mt-1 h-4 w-4 shrink-0 rounded-none border-[rgba(243,242,238,0.28)] bg-[#090909] accent-[#4384F3]"
                 />
                 <label
                   htmlFor="acceptedRules"
-                  className="text-sm leading-6 text-[#D4D4D8]"
+                  className="text-[14px] leading-5 text-[#F3F2EE]"
                 >
                   I acknowledge the provisional participation rules and understand
                   that official eligibility criteria, fees (
-                  {registration.registrationFee}), and guidelines are TBA.{" "}
-                  <span aria-hidden="true" className="text-[#EA4335]">
+                  <span className="tabular-nums">
+                    {registration.registrationFee}
+                  </span>
+                  ), and guidelines are TBA.{" "}
+                  <span aria-hidden="true" className="text-[#D94B4B]">
                     *
                   </span>
                 </label>
@@ -933,7 +960,7 @@ export function RegistrationForm() {
               {errors.acceptedRules && (
                 <p
                   id="acceptedRules-error"
-                  className="mt-2 pl-7 text-xs font-medium text-[#FCA5A5]"
+                  className="mt-2 pl-7 text-[14px] leading-5 text-[#D94B4B]"
                 >
                   {errors.acceptedRules}
                 </p>
@@ -943,10 +970,10 @@ export function RegistrationForm() {
         </fieldset>
 
         {/* Actions */}
-        <div className="flex flex-col gap-5 rounded-2xl border border-white/[0.09] bg-[#111214] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
-          <div className="flex items-start gap-3 text-xs leading-5 text-[#A1A1AA]">
-            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#4285F4]" />
-            <p className="max-w-md">
+        <div className="flex flex-col gap-5 py-8 sm:flex-row sm:items-center sm:justify-between md:py-10">
+          <div className="flex items-start gap-2.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+            <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#4384F3]" />
+            <p className="max-w-[44ch]">
               Frontend-only preview: clicking validate checks your inputs
               locally. No data is transmitted or saved.
             </p>
@@ -956,15 +983,17 @@ export function RegistrationForm() {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex h-11 items-center justify-center rounded-full border border-white/[0.15] px-5 text-sm font-medium text-[#D4D4D8] transition-colors hover:border-white/30 hover:bg-white/[0.05] hover:text-white"
+              className="inline-flex h-12 items-center justify-center rounded-lg border border-[rgba(243,242,238,0.16)] bg-[#090909] px-6 text-[16px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)] hover:bg-[#111111]"
+              style={{ transitionTimingFunction: MASTER_EASE }}
             >
-              Clear Form
+              Clear form
             </button>
             <button
               type="submit"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-white px-7 text-sm font-semibold text-[#08090B] transition-colors hover:bg-[#E4E4E7]"
+              className="inline-flex h-12 items-center justify-center rounded-lg bg-[#F3F2EE] px-6 text-[16px] font-medium text-[#090909] transition-colors duration-[180ms] hover:bg-[rgba(243,242,238,0.88)]"
+              style={{ transitionTimingFunction: MASTER_EASE }}
             >
-              Validate Preview
+              Validate preview
             </button>
           </div>
         </div>

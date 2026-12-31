@@ -3,7 +3,7 @@
 import type { CSSProperties, TransitionEvent } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { HOME_CONFIG } from "./homeConfig";
+import { HOME_CONFIG } from "@/config/home";
 import SlotRollWord, { type SlotWavePhase } from "./SlotRollWord";
 
 /**

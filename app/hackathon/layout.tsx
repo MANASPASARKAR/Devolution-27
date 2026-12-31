@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { HackathonHeader } from "@/components/hackathon/hackathon-header";
-import { HackathonFooter } from "@/components/hackathon/hackathon-footer";
+import { HackathonFooter } from "@/components/hackathon/HackathonFooter";
+import { HackathonNavbar } from "@/components/hackathon/HackathonNavbar";
 import "./hackathon.css";
 
 export const metadata: Metadata = {
@@ -21,12 +21,12 @@ export default function HackathonLayout({
     <div className="hk-root flex min-h-screen flex-col">
       <a
         href="#hackathon-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#08090B]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#F3F2EE] focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-[#090909]"
       >
         Skip to main content
       </a>
-      <HackathonHeader />
-      <main id="hackathon-main" className="relative flex-1">
+      <HackathonNavbar />
+      <main id="hackathon-main" className="relative flex-1 pt-16">
         {children}
       </main>
       <HackathonFooter />

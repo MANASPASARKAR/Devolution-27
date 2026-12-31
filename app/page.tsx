@@ -1,7 +1,7 @@
-import DesktopPreloader from "@/components/DesktopPreloader";
-import EventStatsSection from "@/components/EventStatsSection";
-import Navbar from "@/components/Navbar";
-import ScrollStreamSection from "@/components/ScrollStreamSection";
+import DesktopPreloader from "@/components/home/DesktopPreloader";
+import EventStatsSection from "@/components/home/EventStatsSection";
+import ScrollStreamSection from "@/components/home/ScrollStreamSection";
+import Navbar from "@/components/layout/Navbar";
 
 export default function Home() {
   return (

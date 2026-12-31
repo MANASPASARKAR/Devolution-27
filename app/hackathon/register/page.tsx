@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { hackathonConfig } from "@/lib/hackathon-config";
-import { AmbientBackdrop } from "@/components/hackathon/ambient-backdrop";
-import { RegistrationForm } from "@/components/hackathon/registration-form";
-import {
-  ArrowLeftIcon,
-  GoogleColorDots,
-  InfoIcon,
-} from "@/components/hackathon/icons";
+import { hackathonConfig } from "@/config/hackathon";
+import { RegistrationForm } from "@/components/hackathon/RegistrationForm";
+import { ArrowLeftIcon, InfoIcon } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Register",
@@ -19,93 +14,99 @@ export default function HackathonRegisterPage() {
   const { event, registration } = hackathonConfig;
 
   return (
-    <div className="relative overflow-hidden bg-[#08090B] pb-24 pt-12 text-white sm:pb-32 sm:pt-16">
-      <AmbientBackdrop variant="subpage" />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-5 sm:px-8">
-        {/* Back navigation */}
+    <div className="bg-[#090909] py-12 text-[#F3F2EE] md:py-16">
+      <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+        {/* Back tertiary link */}
         <Link
           href="/hackathon"
-          className="group inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111214]/80 px-4 py-1.5 text-xs font-medium text-[#D4D4D8] transition-colors hover:border-white/25 hover:text-white"
+          className="inline-flex items-center gap-2 text-[14px] leading-5 text-[rgba(243,242,238,0.62)] transition-colors duration-[180ms] hover:text-[#F3F2EE]"
+          style={{ transitionTimingFunction: "cubic-bezier(0.77, 0, 0.175, 1)" }}
         >
-          <ArrowLeftIcon className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
-          Back to Hackathon Details
+          <ArrowLeftIcon className="h-4 w-4" />
+          Back to Hackathon details
         </Link>
 
-        {/* Header */}
-        <div className="mt-8 max-w-2xl">
-          <div className="flex items-center gap-3">
-            <GoogleColorDots />
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-              {event.brand} · {event.organizer}
-            </p>
-          </div>
-          <h1 className="mt-4 text-[clamp(2.25rem,5.5vw,3.75rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-white">
-            Hackathon Registration
+        {/* Page header */}
+        <div className="mt-8 max-w-2xl pb-10 md:pb-12">
+          <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+            {event.brand} · {event.organizer}
+          </p>
+          <h1 className="mt-3 text-[clamp(2.25rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F2EE]">
+            Hackathon registration
           </h1>
-          <p className="mt-4 text-base leading-7 text-[#A1A1AA] sm:text-lg">
+          <p className="mt-4 max-w-[60ch] text-[16px] leading-6 text-[rgba(243,242,238,0.62)] md:text-[18px] md:leading-7">
             Review the team details required for participation and test the
             client-side registration workflow.
           </p>
         </div>
 
-        {/* Snapshot bar */}
-        <dl className="mt-10 grid grid-cols-2 divide-y divide-white/[0.08] rounded-2xl border border-white/[0.09] bg-[#111214]/85 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          <div className="p-4 sm:p-5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-              Date
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-white">{event.date}</dd>
+        {/* 2-column layout: form left + sticky snapshot rail right on desktop */}
+        <div className="grid gap-10 lg:grid-cols-[1fr_320px] lg:items-start lg:gap-14">
+          <div className="order-2 lg:order-1">
+            <RegistrationForm />
           </div>
-          <div className="border-l border-white/[0.08] p-4 sm:border-l-0 sm:p-5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-              Venue
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-white">{event.venue}</dd>
-          </div>
-          <div className="p-4 sm:p-5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-              Team Size
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-white">
-              {registration.minTeamSize}–{registration.maxTeamSize}{" "}
-              <span className="text-xs font-normal text-[#A1A1AA]">
-                (provisional)
-              </span>
-            </dd>
-          </div>
-          <div className="border-l border-white/[0.08] p-4 sm:border-l-0 sm:p-5">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-              Fee
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-white">
-              {registration.registrationFee}
-            </dd>
-          </div>
-        </dl>
 
-        {/* Transparent frontend-only disclaimer */}
-        <div
-          role="note"
-          className="mt-6 flex items-start gap-3.5 rounded-2xl border border-[#FBBC05]/30 bg-[#FBBC05]/[0.06] px-5 py-4 text-sm leading-6 text-[#E4E4E7]"
-        >
-          <InfoIcon className="mt-0.5 h-5 w-5 shrink-0 text-[#FBBC05]" />
-          <div>
-            <p className="font-medium text-white">
-              Frontend-only preview — submissions are not active yet
-            </p>
-            <p className="mt-1 text-[#A1A1AA]">
-              This form validates inputs locally in your browser. It does not
-              create a registration, reserve a team slot, or store any personal
-              information. Official registration opens once dates and rules are
-              confirmed.
-            </p>
-          </div>
-        </div>
+          <aside className="order-1 space-y-6 lg:sticky lg:top-24 lg:order-2">
+            {/* Event snapshot card (#111111 shell + #181818 dot-matrix header) */}
+            <div className="rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-3">
+              <div className="hk-cavity-dots flex items-center justify-between rounded-xl border border-[rgba(243,242,238,0.08)] px-4 py-3">
+                <span className="text-[14px] font-medium text-[#F3F2EE]">
+                  Event snapshot
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[12px] text-[rgba(243,242,238,0.62)]">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-[#FABB05]"
+                  />
+                  TBA
+                </span>
+              </div>
 
-        {/* Form */}
-        <div className="mt-8">
-          <RegistrationForm />
+              <dl className="divide-y divide-[rgba(243,242,238,0.08)] px-2 pt-2">
+                {[
+                  { label: "Date", value: event.date },
+                  { label: "Venue", value: event.venue },
+                  {
+                    label: "Team size",
+                    value: `${registration.minTeamSize}–${registration.maxTeamSize} (provisional)`,
+                  },
+                  { label: "Fee", value: registration.registrationFee },
+                ].map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-baseline justify-between gap-4 py-3"
+                  >
+                    <dt className="text-[14px] text-[rgba(243,242,238,0.62)]">
+                      {item.label}
+                    </dt>
+                    <dd className="tabular-nums text-right text-[14px] font-medium text-[#F3F2EE]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* Transparent frontend-only disclaimer */}
+            <div
+              role="note"
+              className="border-l border-[#FABB05] bg-[#111111] p-4 text-[14px] leading-5"
+            >
+              <div className="flex items-start gap-2.5">
+                <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FABB05]" />
+                <div className="space-y-1.5">
+                  <p className="font-medium text-[#F3F2EE]">
+                    Frontend-only preview
+                  </p>
+                  <p className="text-[rgba(243,242,238,0.62)]">
+                    This form validates inputs locally in your browser. It does
+                    not submit a registration, reserve a team slot, or store any
+                    personal information.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </div>

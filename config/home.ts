@@ -81,6 +81,7 @@ export const HOME_CONFIG: HomeConfig = {
   navItems: [
     { label: "About", href: "#stats" },
     { label: "Speakers", href: "#speakers" },
+    { label: "Hackathon", href: "/hackathon" },
     { label: "Schedule", href: "#schedule" },
     { label: "Job Fair", href: "#job-fair" },
     { label: "Sponsors", href: "#sponsors" },

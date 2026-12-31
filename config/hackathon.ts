@@ -456,7 +456,7 @@ export const hackathonConfig: HackathonConfig = {
     maxTeamSize: 4,
     defaultTeamSize: 3,
     teamSizeNote:
-      "Allowed team size is provisional and configurable in lib/hackathon-config.ts until official rules are announced.",
+      "Allowed team size is provisional and configurable in config/hackathon.ts until official rules are announced.",
     academicYears: [
       "1st Year",
       "2nd Year",
@@ -473,38 +473,23 @@ export const accentStyles: Record<
   AccentColor,
   {
     hex: string;
-    text: string;
-    border: string;
-    bgSoft: string;
     dot: string;
   }
 > = {
   blue: {
-    hex: "#4285F4",
-    text: "text-[#4285F4]",
-    border: "border-[#4285F4]/35",
-    bgSoft: "bg-[#4285F4]/10",
-    dot: "bg-[#4285F4]",
+    hex: "#4384F3",
+    dot: "bg-[#4384F3]",
   },
   red: {
     hex: "#EA4335",
-    text: "text-[#EA4335]",
-    border: "border-[#EA4335]/35",
-    bgSoft: "bg-[#EA4335]/10",
     dot: "bg-[#EA4335]",
   },
   yellow: {
-    hex: "#FBBC05",
-    text: "text-[#FBBC05]",
-    border: "border-[#FBBC05]/35",
-    bgSoft: "bg-[#FBBC05]/10",
-    dot: "bg-[#FBBC05]",
+    hex: "#FABB05",
+    dot: "bg-[#FABB05]",
   },
   green: {
-    hex: "#34A853",
-    text: "text-[#34A853]",
-    border: "border-[#34A853]/35",
-    bgSoft: "bg-[#34A853]/10",
-    dot: "bg-[#34A853]",
+    hex: "#236232",
+    dot: "bg-[#236232]",
   },
 };

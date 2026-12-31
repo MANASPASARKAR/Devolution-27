@@ -1,90 +1,55 @@
-/* Scoped styles for the Devolution '27 Hackathon module (/hackathon and /hackathon/register).
- * Kept separate from app/globals.css to avoid affecting teammates' routes.
+/* Scoped styles for the Devolution '27 Hackathon feature (/hackathon and /hackathon/register).
+ * Kept isolated from app/globals.css to avoid affecting other routes.
  */
 
 .hk-root {
-  --hk-bg: #08090b;
-  --hk-surface: #111214;
-  --hk-surface-elevated: #16181c;
-  --hk-border: rgba(255, 255, 255, 0.09);
-  --hk-border-strong: rgba(255, 255, 255, 0.16);
-  --hk-text: #ffffff;
-  --hk-text-muted: #a1a1aa;
-  --hk-blue: #4285f4;
-  --hk-red: #ea4335;
-  --hk-yellow: #fbbc05;
-  --hk-green: #34a853;
+  --hk-neutral: #090909;
+  --hk-surface: #111111;
+  --hk-cavity: #181818;
+  --hk-on-surface: #f3f2ee;
+  --hk-primary-hover: rgba(243, 242, 238, 0.88);
+  --hk-muted: rgba(243, 242, 238, 0.62);
+  --hk-grid-dot: rgba(243, 242, 238, 0.09);
+  --hk-border: rgba(243, 242, 238, 0.16);
+  --hk-border-soft: rgba(243, 242, 238, 0.08);
+  --hk-border-hover: rgba(243, 242, 238, 0.28);
+  --hk-secondary: #4384f3;
+  --hk-error: #d94b4b;
+  --hk-ease: cubic-bezier(0.77, 0, 0.175, 1);
 
-  background-color: var(--hk-bg);
-  color: var(--hk-text);
-  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--hk-neutral);
+  color: var(--hk-on-surface);
+  font-family: "Google Sans", system-ui, sans-serif;
   color-scheme: dark;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .hk-root ::selection {
-  background-color: rgba(66, 133, 244, 0.35);
-  color: #ffffff;
+  background-color: rgba(67, 132, 243, 0.35);
+  color: #f3f2ee;
 }
 
-/* Smooth anchor scrolling only when user has not requested reduced motion */
+/* Smooth anchor scrolling only when reduced motion is not requested */
 @media (prefers-reduced-motion: no-preference) {
   html:has(.hk-root) {
     scroll-behavior: smooth;
   }
 }
 
-/* Subtle architectural grid inspired by developer blueprints */
-.hk-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 0%, #000 35%, transparent 100%);
+/* Dot-matrix surface for DESIGN.md #181818 card inner cavities */
+.hk-cavity-dots {
+  background-color: var(--hk-cavity);
+  background-image: radial-gradient(var(--hk-grid-dot) 1px, transparent 1px);
+  background-size: 10px 10px;
 }
 
-/* Blurred Google-colored ambient lighting, restrained so #08090B dominates */
-.hk-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-
-.hk-orb-blue {
-  background: radial-gradient(circle, rgba(66, 133, 244, 0.38) 0%, rgba(66, 133, 244, 0) 70%);
-}
-
-.hk-orb-red {
-  background: radial-gradient(circle, rgba(234, 67, 53, 0.28) 0%, rgba(234, 67, 53, 0) 70%);
-}
-
-.hk-orb-yellow {
-  background: radial-gradient(circle, rgba(251, 188, 5, 0.22) 0%, rgba(251, 188, 5, 0) 70%);
-}
-
-.hk-orb-green {
-  background: radial-gradient(circle, rgba(52, 168, 83, 0.26) 0%, rgba(52, 168, 83, 0) 70%);
-}
-
-@keyframes hk-float-slow {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.9;
-  }
-  50% {
-    transform: translate3d(0, -14px, 0) scale(1.03);
-    opacity: 1;
-  }
-}
-
+/* Architectural reveal matching DESIGN.md easing and distance */
 @keyframes hk-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 16px, 0);
   }
   to {
     opacity: 1;
@@ -92,35 +57,27 @@
   }
 }
 
-.hk-animate-float {
-  animation: hk-float-slow 12s ease-in-out infinite;
-}
-
-.hk-animate-float-delayed {
-  animation: hk-float-slow 15s ease-in-out infinite reverse;
-}
-
 .hk-reveal {
-  animation: hk-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hk-fade-up 560ms var(--hk-ease) both;
 }
 
 .hk-reveal-delay-1 {
-  animation-delay: 80ms;
+  animation-delay: 50ms;
 }
 
 .hk-reveal-delay-2 {
-  animation-delay: 160ms;
+  animation-delay: 100ms;
 }
 
 .hk-reveal-delay-3 {
-  animation-delay: 240ms;
+  animation-delay: 150ms;
 }
 
-/* Smooth accordion disclosure via CSS grid rows */
+/* Accordion disclosure via CSS grid rows */
 .hk-accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 220ms var(--hk-ease);
 }
 
 .hk-accordion-panel[data-open="true"] {
@@ -131,35 +88,46 @@
   overflow: hidden;
 }
 
-/* Consistent accessible focus outline */
-.hk-root :is(a, button, input, select, textarea):focus-visible {
-  outline: 2px solid var(--hk-blue);
+/* Consistent accessible focus outlines */
+.hk-root :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--hk-secondary);
   outline-offset: 2px;
 }
 
-/* Ensure scroll targets clear the sticky header */
-.hk-section-anchor {
-  scroll-margin-top: 5.5rem;
+/* Rectilinear form control focus ring per DESIGN.md */
+.hk-input:focus-visible {
+  outline: none;
+  border-color: var(--hk-secondary);
+  box-shadow: 0 0 0 1px var(--hk-secondary);
 }
 
-/* Custom dark select chevron */
+.hk-input-error:focus-visible {
+  outline: none;
+  border-color: var(--hk-error);
+  box-shadow: 0 0 0 1px var(--hk-error);
+}
+
+/* Clear the fixed 64px top Navbar on anchor jumps */
+.hk-section-anchor {
+  scroll-margin-top: 5rem;
+}
+
+/* Custom dark select chevron in muted #F3F2EE */
 .hk-select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23A1A1AA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F3F2EE' stroke-opacity='0.62' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.9rem center;
+  background-position: right 0.875rem center;
   padding-right: 2.5rem;
 }
 
 .hk-select option {
-  background-color: #111214;
-  color: #ffffff;
+  background-color: #111111;
+  color: #f3f2ee;
 }
 
-/* Respect user reduced-motion preferences */
+/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .hk-animate-float,
-  .hk-animate-float-delayed,
   .hk-reveal,
   .hk-reveal-delay-1,
   .hk-reveal-delay-2,

@@ -1,14 +1,9 @@
 import Link from "next/link";
-import { accentStyles, hackathonConfig } from "@/lib/hackathon-config";
-import { AmbientBackdrop } from "@/components/hackathon/ambient-backdrop";
-import { FaqAccordion } from "@/components/hackathon/faq-accordion";
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  GdgBracketMark,
-  GoogleColorDots,
-  InfoIcon,
-} from "@/components/hackathon/icons";
+import { accentStyles, hackathonConfig } from "@/config/hackathon";
+import { FaqAccordion } from "@/components/hackathon/FaqAccordion";
+import { ArrowDownIcon, ArrowRightIcon, InfoIcon } from "@/components/ui/Icons";
+
+const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 
 export default function HackathonPage() {
   const {
@@ -28,132 +23,106 @@ export default function HackathonPage() {
   } = hackathonConfig;
 
   return (
-    <div className="bg-[#08090B] text-white">
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden border-b border-white/[0.08]">
-        <AmbientBackdrop variant="hero" />
-
-        <div className="relative z-10 mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:pt-28">
+    <div className="bg-[#090909] text-[#F3F2EE]">
+      {/* 1. Editorial Hero */}
+      <section className="border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
           <div className="max-w-4xl">
-            {/* GDG on Campus + Devolution branding badge */}
-            <div className="hk-reveal inline-flex flex-wrap items-center gap-3 rounded-full border border-white/[0.12] bg-[#111214]/90 px-4 py-2 backdrop-blur-sm">
-              <GdgBracketMark className="h-3.5 w-6" />
-              <span className="text-xs font-medium tracking-[0.02em] text-white sm:text-[13px]">
-                {event.organizer}
+            {/* Single-line quiet status strip */}
+            <p className="hk-reveal inline-flex items-center gap-2.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FABB05]"
+              />
+              <span>
+                {event.organizer}, {event.institution} · {event.statusBadge}
               </span>
-              <span aria-hidden="true" className="h-3 w-px bg-white/15" />
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA]">
-                {event.institution}
-              </span>
-            </div>
-
-            {/* Eyebrow */}
-            <p className="hk-reveal hk-reveal-delay-1 mt-8 font-mono text-xs uppercase tracking-[0.2em] text-[#A1A1AA] sm:text-sm">
-              {event.brand} <span className="mx-2 text-white/25">/</span>{" "}
-              {event.edition}
             </p>
 
-            {/* Primary Heading */}
-            <h1 className="hk-reveal hk-reveal-delay-1 mt-4 text-[clamp(3.25rem,9vw,6.75rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-white">
+            {/* Primary Heading — headline-display */}
+            <h1 className="hk-reveal hk-reveal-delay-1 mt-6 text-[clamp(2.75rem,6vw,4.5rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F2EE]">
               {event.title}
-              <span className="ml-1 inline-block h-[0.14em] w-[0.14em] rounded-full bg-[#4285F4] align-baseline" />
             </h1>
 
-            {/* Subtitle & Intro */}
-            <p className="hk-reveal hk-reveal-delay-2 mt-6 max-w-2xl text-xl font-medium tracking-[-0.02em] text-[#E4E4E7] sm:text-2xl">
+            {/* Subtitle & lead copy */}
+            <p className="hk-reveal hk-reveal-delay-2 mt-5 max-w-[65ch] text-[20px] font-medium leading-7 tracking-[-0.015em] text-[#F3F2EE] md:text-[22px] md:leading-8">
               {event.subtitle}
             </p>
-            <p className="hk-reveal hk-reveal-delay-2 mt-4 max-w-2xl text-base leading-7 text-[#A1A1AA] sm:text-lg sm:leading-8">
+            <p className="hk-reveal hk-reveal-delay-2 mt-4 max-w-[65ch] text-[16px] leading-6 text-[rgba(243,242,238,0.62)] md:text-[18px] md:leading-7">
               {event.description}
             </p>
 
-            {/* CTAs */}
-            <div className="hk-reveal hk-reveal-delay-3 mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+            {/* CTAs — DESIGN.md 8px radius, 48px height */}
+            <div className="hk-reveal hk-reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/hackathon/register"
-                className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-[#08090B] transition-all hover:bg-[#E4E4E7] sm:h-13 sm:text-[15px]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F3F2EE] px-6 text-[16px] font-medium text-[#090909] transition-colors duration-[180ms] hover:bg-[rgba(243,242,238,0.88)]"
+                style={{ transitionTimingFunction: MASTER_EASE }}
               >
-                Register Now
-                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                Register now
+                <ArrowRightIcon className="h-4 w-4" />
               </Link>
               <a
                 href="#about"
-                className="group inline-flex h-12 items-center justify-center gap-2 rounded-full border border-white/[0.16] bg-[#111214]/70 px-7 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06] sm:h-13 sm:text-[15px]"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.16)] bg-[#090909] px-6 text-[16px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)] hover:bg-[#111111]"
+                style={{ transitionTimingFunction: MASTER_EASE }}
               >
-                Explore Details
-                <ArrowDownIcon className="h-4 w-4 text-[#A1A1AA] transition-transform duration-200 group-hover:translate-y-0.5 group-hover:text-white" />
+                Explore details
+                <ArrowDownIcon className="h-4 w-4 text-[rgba(243,242,238,0.62)]" />
               </a>
             </div>
-
-            {/* Status line */}
-            <p className="hk-reveal hk-reveal-delay-3 mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#A1A1AA]">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-[#FBBC05]"
-              />
-              {event.statusBadge}
-            </p>
           </div>
 
-          {/* Compact event metadata strip */}
-          <dl className="mt-14 grid grid-cols-2 divide-y divide-white/[0.08] border-y border-white/[0.08] sm:mt-20 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-            <div className="py-5 pr-4 lg:px-6 lg:first:pl-0">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-                Date
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-white sm:text-base">
-                {event.date}
-              </dd>
-            </div>
-            <div className="py-5 pl-4 sm:pl-6 lg:px-6">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-                Duration
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-white sm:text-base">
-                {event.duration}
-              </dd>
-            </div>
-            <div className="py-5 pr-4 lg:px-6">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-                Venue
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-white sm:text-base">
-                {event.venue}
-              </dd>
-            </div>
-            <div className="py-5 pl-4 sm:pl-6 lg:px-6 lg:last:pr-0">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
-                Team Size
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-white sm:text-base">
-                {event.teamSizeSummary}
-              </dd>
-            </div>
+          {/* Hairline-divided metadata row matching homepage stats rhythm */}
+          <dl className="mt-14 grid grid-cols-2 border-y border-[rgba(243,242,238,0.16)] md:mt-20 md:grid-cols-4">
+            {[
+              { label: "Date", value: event.date },
+              { label: "Duration", value: event.duration },
+              { label: "Venue", value: event.venue },
+              { label: "Team size", value: event.teamSizeSummary },
+            ].map((meta, index) => (
+              <div
+                key={meta.label}
+                className={`flex flex-col gap-1.5 py-6 md:px-6 md:py-7 ${
+                  index === 0
+                    ? "border-b border-r border-[rgba(243,242,238,0.08)] pr-4 md:border-b-0 md:pl-0"
+                    : index === 1
+                      ? "border-b border-[rgba(243,242,238,0.08)] pl-4 md:border-b-0 md:border-r"
+                      : index === 2
+                        ? "border-r border-[rgba(243,242,238,0.08)] pr-4"
+                        : "pl-4"
+                }`}
+              >
+                <dt className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                  {meta.label}
+                </dt>
+                <dd className="tabular-nums text-[16px] font-medium leading-6 text-[#F3F2EE]">
+                  {meta.value}
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>
 
-      {/* 2. ABOUT THE HACKATHON */}
+      {/* 2. About the Hackathon */}
       <section
         id="about"
-        className="hk-section-anchor border-b border-white/[0.08] py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
             <div>
-              <div className="flex items-center gap-3">
-                <GoogleColorDots />
-                <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-                  {about.eyebrow}
-                </p>
-              </div>
-              <h2 className="mt-5 text-[clamp(2rem,4.5vw,3.15rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                {about.eyebrow}
+              </p>
+              <h2 className="mt-3 text-[clamp(1.85rem,3.5vw,2.25rem)] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE]">
                 {about.heading}
               </h2>
             </div>
 
-            <div className="space-y-5 pt-1 text-base leading-7 text-[#A1A1AA] sm:text-[17px] sm:leading-8">
-              <p className="text-[#E4E4E7]">{about.lead}</p>
+            <div className="max-w-[65ch] space-y-4 text-[16px] leading-6 text-[rgba(243,242,238,0.62)] md:text-[18px] md:leading-7">
+              <p className="text-[#F3F2EE]">{about.lead}</p>
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
@@ -161,24 +130,24 @@ export default function HackathonPage() {
           </div>
 
           {/* Three concise pillars separated by subtle hairlines */}
-          <div className="mt-16 grid gap-8 border-t border-white/[0.08] pt-10 md:grid-cols-3 md:gap-10">
+          <div className="mt-14 grid gap-8 border-t border-[rgba(243,242,238,0.08)] pt-10 md:grid-cols-3 md:gap-10">
             {about.pillars.map((pillar) => {
               const accent = accentStyles[pillar.accent];
               return (
                 <div key={pillar.number} className="space-y-3">
-                  <div className="flex items-center gap-3">
-                    <span className={`font-mono text-xs ${accent.text}`}>
-                      {pillar.number}
-                    </span>
+                  <div className="flex items-center gap-2.5">
                     <span
                       aria-hidden="true"
-                      className="h-px flex-1 bg-white/[0.08]"
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                     />
+                    <span className="tabular-nums text-[12px] leading-4 tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+                      {pillar.number}
+                    </span>
                   </div>
-                  <h3 className="text-lg font-semibold tracking-[-0.015em] text-white">
+                  <h3 className="text-[18px] font-medium leading-6 tracking-[-0.01em] text-[#F3F2EE]">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm leading-6 text-[#A1A1AA] sm:text-[15px]">
+                  <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                     {pillar.description}
                   </p>
                 </div>
@@ -188,56 +157,53 @@ export default function HackathonPage() {
         </div>
       </section>
 
-      {/* 3. EVENT HIGHLIGHTS */}
+      {/* 3. Key Highlights — Surface #111111 band matching homepage Section 3 */}
       <section
         id="highlights"
-        className="hk-section-anchor border-b border-white/[0.08] bg-[#111214]/45 py-20 sm:py-24"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] bg-[#111111] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Event Snapshot
-              </p>
-              <h2 className="mt-3 text-[clamp(1.75rem,3.6vw,2.5rem)] font-semibold tracking-[-0.03em] text-white">
-                Key Highlights
-              </h2>
-            </div>
-            <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#A1A1AA]">
-              Mode: {event.mode} <span className="mx-2 text-white/20">·</span>{" "}
-              Fee: {event.registrationFee}
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="mb-10 flex flex-col gap-2 md:mb-12 md:flex-row md:items-end md:justify-between">
+            <h2 className="text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+              Key highlights
+            </h2>
+            <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+              Mode: {event.mode} · Fee: {event.registrationFee}
             </p>
           </div>
 
-          <div className="mt-10 grid overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111214] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 border-y border-[rgba(243,242,238,0.16)] md:grid-cols-4">
             {highlights.map((item, idx) => {
               const accent = accentStyles[item.accent];
+              const borderClasses =
+                idx === 0
+                  ? "border-r border-b md:border-b-0 border-[rgba(243,242,238,0.08)]"
+                  : idx === 1
+                    ? "border-b md:border-b-0 md:border-r border-[rgba(243,242,238,0.08)]"
+                    : idx === 2
+                      ? "border-r border-[rgba(243,242,238,0.08)]"
+                      : "";
+
               return (
                 <div
                   key={item.id}
-                  className={`flex flex-col justify-between p-6 sm:p-7 ${
-                    idx > 0 ? "border-t border-white/[0.08]" : ""
-                  } ${
-                    idx % 2 === 1 ? "sm:border-l sm:border-white/[0.08]" : ""
-                  } ${
-                    idx >= 2 ? "lg:border-t-0" : "sm:border-t-0"
-                  } ${idx > 0 ? "lg:border-l lg:border-white/[0.08]" : ""}`}
+                  className={`flex flex-col justify-between gap-5 px-4 py-7 md:px-6 md:py-9 ${borderClasses}`}
                 >
-                  <div>
+                  <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
+                      <span className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                         {item.label}
                       </span>
                       <span
                         aria-hidden="true"
-                        className={`h-2 w-2 rounded-full ${accent.dot}`}
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                       />
                     </div>
-                    <p className="mt-6 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-[2.15rem]">
+                    <p className="tabular-nums text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#F3F2EE]">
                       {item.value}
                     </p>
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-[#A1A1AA]">
+                  <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                     {item.detail}
                   </p>
                 </div>
@@ -247,83 +213,79 @@ export default function HackathonPage() {
         </div>
       </section>
 
-      {/* 4. HACKATHON TRACKS */}
+      {/* 4. Provisional Hackathon Tracks — DESIGN.md card shell + #181818 cavity */}
       <section
         id="tracks"
-        className="hk-section-anchor border-b border-white/[0.08] py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Potential Domains
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                Potential domains
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,4.2vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-                Hackathon Tracks
+              <h2 className="mt-2 text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+                Hackathon tracks
               </h2>
             </div>
 
-            <div className="flex max-w-md items-start gap-3 rounded-xl border border-[#FBBC05]/25 bg-[#FBBC05]/[0.06] px-4 py-3 text-xs leading-5 text-[#E4E4E7]">
-              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FBBC05]" />
+            <div className="flex max-w-md items-start gap-2.5 border-l border-[rgba(243,242,238,0.16)] pl-4 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+              <InfoIcon className="mt-0.5 h-4 w-4 shrink-0 text-[#FABB05]" />
               <p>{tracksNotice}</p>
             </div>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {tracks.map((track) => {
               const accent = accentStyles[track.accent];
               return (
                 <article
                   key={track.id}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#111214] p-7 transition-colors duration-200 hover:border-white/[0.18] sm:p-8"
+                  className="flex flex-col rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-3 transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)]"
+                  style={{ transitionTimingFunction: MASTER_EASE }}
                 >
-                  {/* Subtle top accent bar */}
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-7 top-0 h-px opacity-80 transition-opacity group-hover:opacity-100"
-                    style={{
-                      background: `linear-gradient(90deg, ${accent.hex}, transparent 80%)`,
-                    }}
-                  />
-
-                  <div>
-                    <div className="flex items-center justify-between gap-4">
+                  {/* #181818 Dot-matrix inner cavity */}
+                  <div className="hk-cavity-dots flex items-center justify-between gap-4 rounded-xl border border-[rgba(243,242,238,0.08)] px-5 py-4">
+                    <span className="tabular-nums text-[12px] leading-4 tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+                      Track {track.index}
+                    </span>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-[rgba(243,242,238,0.08)] bg-[#111111] px-2.5 py-1 text-[12px] leading-4 text-[#F3F2EE]">
                       <span
-                        className={`font-mono text-xs tracking-[0.12em] ${accent.text}`}
-                      >
-                        TRACK {track.index}
-                      </span>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${accent.border} ${accent.bgSoft} text-white`}
-                      >
-                        {track.status}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 text-2xl font-semibold tracking-[-0.025em] text-white">
-                      {track.title}
-                    </h3>
-                    <p className="mt-1 text-sm font-medium text-[#D4D4D8]">
-                      {track.tagline}
-                    </p>
-                    <p className="mt-4 text-sm leading-6 text-[#A1A1AA] sm:text-[15px] sm:leading-7">
-                      {track.description}
-                    </p>
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                      />
+                      {track.status}
+                    </span>
                   </div>
 
-                  <ul
-                    aria-label={`${track.title} focus areas`}
-                    className="mt-7 flex flex-wrap gap-2 border-t border-white/[0.07] pt-5"
-                  >
-                    {track.focusAreas.map((area) => (
-                      <li
-                        key={area}
-                        className="rounded-full border border-white/[0.09] bg-[#08090B] px-3 py-1 font-mono text-[11px] text-[#A1A1AA]"
-                      >
-                        {area}
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Editorial track body */}
+                  <div className="flex flex-1 flex-col justify-between px-3 pb-3 pt-5">
+                    <div>
+                      <h3 className="text-[22px] font-medium leading-7 tracking-[-0.02em] text-[#F3F2EE]">
+                        {track.title}
+                      </h3>
+                      <p className="mt-1 text-[14px] leading-5 text-[#F3F2EE]">
+                        {track.tagline}
+                      </p>
+                      <p className="mt-3 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                        {track.description}
+                      </p>
+                    </div>
+
+                    <ul
+                      aria-label={`${track.title} focus areas`}
+                      className="mt-6 flex flex-wrap gap-2 border-t border-[rgba(243,242,238,0.08)] pt-4"
+                    >
+                      {track.focusAreas.map((area) => (
+                        <li
+                          key={area}
+                          className="rounded-full border border-[rgba(243,242,238,0.08)] bg-[#090909] px-2.5 py-1 text-[12px] leading-4 text-[rgba(243,242,238,0.62)]"
+                        >
+                          {area}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               );
             })}
@@ -331,125 +293,118 @@ export default function HackathonPage() {
         </div>
       </section>
 
-      {/* 5. EVENT TIMELINE */}
+      {/* 5. Event Timeline — Horizontal hairline-divided editorial rows */}
       <section
         id="timeline"
-        className="hk-section-anchor border-b border-white/[0.08] py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-            <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Schedule Overview
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                Schedule overview
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,4.2vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-                Event Timeline
+              <h2 className="mt-2 text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+                Event timeline
               </h2>
-              <p className="mt-4 text-sm leading-6 text-[#A1A1AA] sm:text-[15px] sm:leading-7">
+              <p className="mt-3 max-w-[65ch] text-[16px] leading-6 text-[rgba(243,242,238,0.62)]">
                 {timelineNotice}
               </p>
-              <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-[#111214] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A1AA]">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[#4285F4]"
-                />
-                All dates currently TBA
-              </div>
             </div>
-
-            <ol className="relative space-y-0">
-              {/* Vertical rail */}
-              <div
+            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(243,242,238,0.08)] bg-[#111111] px-2.5 py-1.5 text-[14px] leading-5 text-[#F3F2EE]">
+              <span
                 aria-hidden="true"
-                className="absolute bottom-6 left-[15px] top-6 w-px bg-white/[0.1]"
+                className="h-1.5 w-1.5 rounded-full bg-[#4384F3]"
               />
+              All dates currently TBA
+            </span>
+          </div>
 
-              {timeline.map((milestone, index) => {
-                const accent = accentStyles[milestone.accent];
-                const isLast = index === timeline.length - 1;
-                return (
-                  <li
-                    key={milestone.id}
-                    className={`relative pl-12 ${isLast ? "" : "pb-10"}`}
-                  >
-                    {/* Node */}
+          <ol className="mt-10 divide-y divide-[rgba(243,242,238,0.08)] border-y border-[rgba(243,242,238,0.16)]">
+            {timeline.map((milestone) => {
+              const accent = accentStyles[milestone.accent];
+              return (
+                <li
+                  key={milestone.id}
+                  className="grid gap-4 py-6 md:grid-cols-[160px_1fr_auto] md:items-start md:gap-8 md:py-7"
+                >
+                  <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-1">
+                    <span className="tabular-nums text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                      Phase {milestone.step}
+                    </span>
+                    <span className="tabular-nums text-[14px] font-medium leading-5 text-[#F3F2EE]">
+                      {milestone.date}
+                    </span>
+                  </div>
+
+                  <div className="max-w-[65ch]">
+                    <h3 className="text-[18px] font-medium leading-6 tracking-[-0.01em] text-[#F3F2EE]">
+                      {milestone.phase}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                      {milestone.description}
+                    </p>
+                  </div>
+
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[rgba(243,242,238,0.08)] bg-[#111111] px-2.5 py-1 text-[12px] leading-4 text-[rgba(243,242,238,0.62)]">
                     <span
                       aria-hidden="true"
-                      className="absolute left-0 top-1 flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.14] bg-[#08090B]"
-                    >
-                      <span className={`h-2.5 w-2.5 rounded-full ${accent.dot}`} />
-                    </span>
-
-                    <div className="rounded-2xl border border-white/[0.08] bg-[#111214]/80 p-6 transition-colors hover:border-white/[0.15]">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className={`font-mono text-xs ${accent.text}`}>
-                          PHASE {milestone.step}
-                        </span>
-                        <span className="rounded-full border border-white/[0.1] bg-[#08090B] px-3 py-1 font-mono text-[11px] text-[#E4E4E7]">
-                          {milestone.date}
-                        </span>
-                      </div>
-                      <h3 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-white">
-                        {milestone.phase}
-                      </h3>
-                      <p className="mt-2 text-sm leading-6 text-[#A1A1AA]">
-                        {milestone.description}
-                      </p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+                      className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                    />
+                    {milestone.isProvisional ? "Provisional" : "Confirmed"}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
-      {/* 6. ELIGIBILITY AND RULES */}
+      {/* 6. Eligibility & Rules */}
       <section
         id="rules"
-        className="hk-section-anchor border-b border-white/[0.08] bg-[#111214]/35 py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] bg-[#111111] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
           <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+            <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
               Framework
             </p>
-            <h2 className="mt-3 text-[clamp(2rem,4.2vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-              Eligibility &amp; Rules
+            <h2 className="mt-2 text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+              Eligibility &amp; rules
             </h2>
-            <p className="mt-4 text-sm leading-6 text-[#A1A1AA] sm:text-[15px] sm:leading-7">
+            <p className="mt-3 max-w-[65ch] text-[16px] leading-6 text-[rgba(243,242,238,0.62)]">
               {guidelinesNotice}
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="mt-12 grid gap-10 border-t border-[rgba(243,242,238,0.16)] pt-10 md:grid-cols-2 md:gap-x-12 md:gap-y-12">
             {guidelines.map((group) => {
               const accent = accentStyles[group.accent];
               return (
-                <section
-                  key={group.id}
-                  className="rounded-2xl border border-white/[0.09] bg-[#08090B] p-6 sm:p-8"
-                >
-                  <div className="flex items-start justify-between gap-4 border-b border-white/[0.07] pb-4">
-                    <h3 className="text-lg font-semibold tracking-[-0.015em] text-white sm:text-xl">
+                <section key={group.id} className="space-y-4">
+                  <div className="flex items-start justify-between gap-4 border-b border-[rgba(243,242,238,0.08)] pb-3">
+                    <h3 className="text-[18px] font-medium leading-6 tracking-[-0.01em] text-[#F3F2EE]">
                       {group.title}
                     </h3>
-                    <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] ${accent.border} ${accent.text}`}
-                    >
+                    <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[rgba(243,242,238,0.08)] bg-[#090909] px-2.5 py-1 text-[12px] leading-4 text-[rgba(243,242,238,0.62)]">
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                      />
                       {group.status}
                     </span>
                   </div>
 
-                  <ul className="mt-5 space-y-3.5">
+                  <ul className="space-y-3">
                     {group.items.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-3 text-sm leading-6 text-[#A1A1AA]"
+                        className="flex items-start gap-3 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]"
                       >
                         <span
                           aria-hidden="true"
-                          className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
+                          className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[rgba(243,242,238,0.42)]"
                         />
                         <span>{item}</span>
                       </li>
@@ -462,67 +417,54 @@ export default function HackathonPage() {
         </div>
       </section>
 
-      {/* 7. PRIZES AND REWARDS */}
+      {/* 7. Prizes & Rewards */}
       <section
         id="prizes"
-        className="hk-section-anchor border-b border-white/[0.08] py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                 Recognition
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,4.2vw,3rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white">
-                Prizes &amp; Rewards
+              <h2 className="mt-2 text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+                Prizes &amp; rewards
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-[#A1A1AA]">
+            <p className="max-w-md text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
               {prizesNotice}
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 sm:grid-cols-2">
-            {rewards.map((reward, index) => {
+          <div className="mt-10 divide-y divide-[rgba(243,242,238,0.08)] border-y border-[rgba(243,242,238,0.16)]">
+            {rewards.map((reward) => {
               const accent = accentStyles[reward.accent];
-              const isPrimary = index === 0;
               return (
                 <div
                   key={reward.id}
-                  className={`relative overflow-hidden rounded-2xl border p-7 sm:p-8 ${
-                    isPrimary
-                      ? "border-[#FBBC05]/30 bg-[#111214] sm:col-span-2"
-                      : "border-white/[0.09] bg-[#111214]"
-                  }`}
+                  className="grid gap-4 py-7 md:grid-cols-[180px_1fr_auto] md:items-baseline md:gap-8"
                 >
-                  {isPrimary && (
-                    <div
+                  <div className="inline-flex items-center gap-2 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                    <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#FBBC05]/[0.09] blur-3xl"
+                      className={`h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                     />
-                  )}
-                  <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                    <div className="max-w-xl">
-                      <span
-                        className={`font-mono text-[11px] uppercase tracking-[0.14em] ${accent.text}`}
-                      >
-                        {reward.category}
-                      </span>
-                      <h3 className="mt-2.5 text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
-                        {reward.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-6 text-[#A1A1AA]">
-                        {reward.description}
-                      </p>
-                    </div>
-                    <p
-                      className={`shrink-0 font-mono font-semibold tracking-[-0.02em] text-white ${
-                        isPrimary ? "text-3xl sm:text-4xl" : "text-lg"
-                      }`}
-                    >
-                      {reward.amount}
+                    <span>{reward.category}</span>
+                  </div>
+
+                  <div className="max-w-[65ch]">
+                    <h3 className="text-[18px] font-medium leading-6 tracking-[-0.01em] text-[#F3F2EE]">
+                      {reward.title}
+                    </h3>
+                    <p className="mt-1.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                      {reward.description}
                     </p>
                   </div>
+
+                  <p className="tabular-nums text-[18px] font-medium leading-6 text-[#F3F2EE]">
+                    {reward.amount}
+                  </p>
                 </div>
               );
             })}
@@ -533,18 +475,18 @@ export default function HackathonPage() {
       {/* 8. FAQ */}
       <section
         id="faq"
-        className="hk-section-anchor border-b border-white/[0.08] py-20 sm:py-28"
+        className="hk-section-anchor border-b border-[rgba(243,242,238,0.16)] py-14 md:py-24"
       >
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <div className="grid gap-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
-                Common Questions
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                Common questions
               </p>
-              <h2 className="mt-3 text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-white">
-                Frequently Asked Questions
+              <h2 className="mt-2 text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
+                Frequently asked questions
               </h2>
-              <p className="mt-4 text-sm leading-6 text-[#A1A1AA]">
+              <p className="mt-3 max-w-[40ch] text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
                 Quick clarity on eligibility, provisional tracks, team size, and
                 registration preview status.
               </p>
@@ -555,42 +497,39 @@ export default function HackathonPage() {
         </div>
       </section>
 
-      {/* 9. FINAL REGISTRATION CTA */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        >
-          <div className="hk-orb hk-orb-blue -bottom-40 left-1/4 h-[380px] w-[380px] opacity-60" />
-          <div className="hk-orb hk-orb-green -bottom-40 right-1/4 h-[340px] w-[340px] opacity-45" />
-        </div>
+      {/* 9. Final Registration CTA */}
+      <section className="py-16 md:py-24">
+        <div className="mx-auto max-w-[1200px] px-6 md:px-8">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
+                {cta.eyebrow}
+              </p>
+              <h2 className="mt-3 text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#F3F2EE]">
+                {cta.heading}
+              </h2>
+              <p className="mt-4 max-w-[58ch] text-[16px] leading-6 text-[rgba(243,242,238,0.62)] md:text-[18px] md:leading-7">
+                {cta.description}
+              </p>
+            </div>
 
-        <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
-          <GoogleColorDots className="justify-center" />
-          <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-[#A1A1AA]">
-            {cta.eyebrow}
-          </p>
-          <h2 className="mt-4 text-[clamp(2.25rem,5.2vw,3.85rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-white">
-            {cta.heading}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#A1A1AA] sm:text-lg">
-            {cta.description}
-          </p>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <Link
-              href="/hackathon/register"
-              className="group inline-flex h-13 w-full items-center justify-center gap-2.5 rounded-full bg-white px-8 text-[15px] font-semibold text-[#08090B] transition-all hover:bg-[#E4E4E7] sm:w-auto"
-            >
-              {cta.primaryLabel}
-              <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </Link>
-            <a
-              href="#rules"
-              className="inline-flex h-13 w-full items-center justify-center rounded-full border border-white/[0.16] bg-[#111214]/80 px-8 text-[15px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.06] sm:w-auto"
-            >
-              {cta.secondaryLabel}
-            </a>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/hackathon/register"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-[#F3F2EE] px-6 text-[16px] font-medium text-[#090909] transition-colors duration-[180ms] hover:bg-[rgba(243,242,238,0.88)]"
+                style={{ transitionTimingFunction: MASTER_EASE }}
+              >
+                {cta.primaryLabel}
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              <a
+                href="#rules"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-[rgba(243,242,238,0.16)] bg-[#090909] px-6 text-[16px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)] hover:bg-[#111111]"
+                style={{ transitionTimingFunction: MASTER_EASE }}
+              >
+                {cta.secondaryLabel}
+              </a>
+            </div>
           </div>
         </div>
       </section>

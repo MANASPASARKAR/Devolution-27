@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { HOME_CONFIG } from "./homeConfig";
+import { HOME_CONFIG } from "@/config/home";
 
 const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 

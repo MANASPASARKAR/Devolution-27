@@ -6,7 +6,7 @@ import {
   HOME_CONFIG,
   type StreamCardIcon,
   type StreamCardItem,
-} from "./homeConfig";
+} from "@/config/home";
 
 const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 const DESKTOP_BASE_TRAVEL_VH = 16;

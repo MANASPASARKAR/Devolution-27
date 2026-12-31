@@ -36,3 +36,15 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:project-references -->
+
+## Project Architecture & Design System
+
+Before creating or modifying routes, components, styles, or configs in this repository:
+
+- Read [ARCHITECTURE.md](./ARCHITECTURE.md) for the feature-based folder structure, naming conventions, CSS scoping rules, and collaboration guidelines.
+- Read [DESIGN.md](./DESIGN.md) for the GDG MITWPU Editorial Minimal v2.2 design tokens, typography, spacing, shape ladder, and motion rules.
+- Follow [README.md](./README.md) for Bun package management and Git workflow conventions.
+
+<!-- END:project-references -->
