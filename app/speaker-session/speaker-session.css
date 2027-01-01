@@ -1,0 +1,80 @@
+/* Scoped styles for the Devolution '27 Speakers & Sessions feature (/speaker-session).
+ * Reuses root tokens and .dg-* utilities from app/globals.css while keeping
+ * feature-specific rules isolated under .ss-root.
+ */
+
+.ss-root {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Google Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Smooth anchor scrolling only when reduced motion is not requested */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.ss-root) {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Architectural reveal matching DESIGN.md easing and distance */
+@keyframes ss-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.ss-reveal {
+  animation: ss-fade-up 560ms var(--ease-master) both;
+}
+
+.ss-reveal-delay-1 {
+  animation-delay: 50ms;
+}
+
+.ss-reveal-delay-2 {
+  animation-delay: 100ms;
+}
+
+.ss-reveal-delay-3 {
+  animation-delay: 150ms;
+}
+
+/* Consistent accessible focus outlines using DESIGN.md secondary focus ring */
+.ss-root :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Mobile horizontal snap-scroll track (becomes multi-column grid at md+) */
+.ss-carousel {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ss-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .ss-reveal,
+  .ss-reveal-delay-1,
+  .ss-reveal-delay-2,
+  .ss-reveal-delay-3 {
+    animation: none !important;
+  }
+
+  .ss-root * {
+    transition-duration: 0.01ms !important;
+  }
+}
