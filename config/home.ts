@@ -1,3 +1,5 @@
+import type { AccentColor } from "@/config/site";
+
 export interface NavItem {
   label: string;
   href: string;
@@ -50,11 +52,26 @@ export interface StreamCardItem {
   indexLabel: string;
   category: string;
   title: string;
+  accent: AccentColor;
   type: "graphic" | "image";
+  /**
+   * Optional replaceable image path (e.g., "/assets/home/card-hackathon.webp")
+   * or external URL. When empty or unavailable, falls back cleanly to the icon artwork.
+   */
   imageUrl?: string;
+  imageAlt?: string;
   icon: StreamCardIcon;
   desktop: DesktopClusterPlacement;
   mobile: MobileStreamPlacement;
+}
+
+export interface AboutChapter {
+  id: string;
+  index: string;
+  label: string;
+  title: string;
+  description: string;
+  accent: AccentColor;
 }
 
 export interface HomeConfig {
@@ -64,8 +81,36 @@ export interface HomeConfig {
     label: string;
     href: string;
   };
+  hero: {
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2: string;
+    editionTag: string;
+    coordinates: string;
+    subtitle: string;
+    primaryCta: { label: string; href: string };
+    secondaryCta: { label: string; href: string };
+    scrollHint: string;
+    /** Optional subtle background hero media path; keep empty for pure editorial canvas. */
+    backgroundImageUrl?: string;
+    backgroundImageAlt?: string;
+  };
   heroStatement: string;
   litWordCountInitial: number;
+  about: {
+    chapterIndex: string;
+    chapterLabel: string;
+    scrollHighlightStatement: string;
+    paragraphs: string[];
+    chapters: AboutChapter[];
+    previousEditionNote: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      ctaLabel: string;
+      ctaHref: string;
+    };
+  };
   statsSection: {
     heading: string;
     note: string;
@@ -76,29 +121,100 @@ export interface HomeConfig {
   cards: StreamCardItem[];
 }
 
+/**
+ * Centralized homepage configuration for Devolution '27.
+ * All provisional dates, copy, metrics, and replaceable media paths live here.
+ */
 export const HOME_CONFIG: HomeConfig = {
   brandName: "DEVOLUTION",
   navItems: [
-    { label: "About", href: "#stats" },
-    { label: "Speakers", href: "#speakers" },
+    { label: "Home", href: "/" },
+    { label: "About", href: "/#about" },
     { label: "Hackathon", href: "/hackathon" },
-    { label: "Schedule", href: "#schedule" },
-    { label: "Job Fair", href: "#job-fair" },
-    { label: "Sponsors", href: "#sponsors" },
+    { label: "Speakers & Sessions", href: "/speaker-session" },
+    { label: "Job Fair", href: "/job-fair" },
+    { label: "Schedule", href: "/#schedule" },
   ],
   cta: {
     label: "Register",
-    href: "#register",
+    href: "/hackathon/register",
+  },
+  hero: {
+    eyebrow: "GDG on Campus · MIT-WPU, Pune",
+    titleLine1: "DEVOLUTION",
+    titleLine2: "'27",
+    editionTag: "EDITION 02 · PROVISIONAL PREVIEW",
+    coordinates: "18.5196° N · 73.8152° E",
+    subtitle:
+      "Two days of engineering talks, a live student hackathon, and direct campus hiring — built for builders who ship.",
+    primaryCta: {
+      label: "Register now",
+      href: "/hackathon/register",
+    },
+    secondaryCta: {
+      label: "Explore Devolution",
+      href: "#about",
+    },
+    scrollHint: "Scroll to explore",
+    backgroundImageUrl: "",
+    backgroundImageAlt: "Devolution '27 venue backdrop",
   },
   heroStatement:
     "Two days built by GDG MIT-WPU, combining speaker sessions, a live hackathon, and a Day 2 job fair.",
   litWordCountInitial: 0,
+  about: {
+    chapterIndex: "01",
+    chapterLabel: "About Devolution",
+    scrollHighlightStatement:
+      "Not another auditorium conference. Devolution is a student-engineered arena where technical depth meets shipping velocity, real mentors, and direct career conversations.",
+    paragraphs: [
+      "Organized by GDG on Campus at MIT World Peace University, Pune, Devolution '27 brings developers, designers, researchers, and hiring teams under one roof for two focused days.",
+      "Every segment is structured around practical signal: candid engineering sessions instead of sales pitches, a hands-on hackathon judged on working prototypes, and a curated Day 2 Job Fair connecting students straight with engineering teams.",
+    ],
+    chapters: [
+      {
+        id: "learn",
+        index: "01",
+        label: "Day 1 · Morning",
+        title: "Learn from practitioners",
+        description:
+          "Keynotes and technical sessions spanning AI systems, cloud infrastructure, web performance, and open source engineering.",
+        accent: "blue",
+      },
+      {
+        id: "build",
+        index: "02",
+        label: "Day 1 → Day 2",
+        title: "Build under real constraints",
+        description:
+          "Collaborate across tracks in the flagship Hackathon sprint with mentor check-ins, code reviews, and live stage demos.",
+        accent: "red",
+      },
+      {
+        id: "connect",
+        index: "03",
+        label: "Day 2 · Afternoon",
+        title: "Meet hiring teams directly",
+        description:
+          "Walk through the campus Job Fair to discuss engineering roles, internships, and portfolios face-to-face with partner companies.",
+        accent: "green",
+      },
+    ],
+    previousEditionNote: {
+      eyebrow: "Previous edition · Devolution '26",
+      heading: "Built on a community that shows up and ships.",
+      description:
+        "Devolution '26 set the foundation across MIT-WPU. Recap video and verified archive photographs from the previous edition will appear in the upcoming gallery section.",
+      ctaLabel: "See event numbers",
+      ctaHref: "#stats",
+    },
+  },
   statsSection: {
     heading: "By the numbers",
     // Unconfirmed placeholder notice until final headcount & partner lineup lock
     note: "Confirmed totals to be published ahead of event day.",
-    handoffLinkLabel: "Explore event tracks →",
-    handoffLinkHref: "#pillars",
+    handoffLinkLabel: "Explore the Hackathon →",
+    handoffLinkHref: "/hackathon",
   },
   stats: [
     { value: "[TBD]", label: "Speakers & mentors", confirmed: false },
@@ -107,8 +223,9 @@ export const HOME_CONFIG: HomeConfig = {
     { value: "[TBD]", label: "Hiring partners", confirmed: false },
   ],
   /**
-   * 11 tightly clustered Laracon-style cards with real neighbor overlaps,
+   * 11 tightly clustered floating stream cards with neighbor overlaps,
    * differential scroll speeds (0.60x-1.60x), and dynamic scroll-linked tilt.
+   * Replace `type: "image"` and populate `imageUrl` to swap in real photography.
    */
   cards: [
     // 1. Top far-left foreground hero (fast 1.55x, z: 5)
@@ -117,22 +234,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[01]",
       category: "Keynote",
       title: "Opening Keynote",
+      accent: "blue",
       type: "graphic",
       icon: "keynote",
       desktop: {
         anchor: "left",
         mdOffset: "2%",
         lgOffset: "4%",
-        startY: 6,
+        startY: 11,
         speed: 1.55,
-        startRotate: -1,
+        startRotate: -2,
         endRotate: -9,
-        swayX: -12,
+        swayX: -14,
         z: 5,
       },
       mobile: {
         left: "-6%",
-        startY: 9,
+        startY: 11,
         speed: 1.35,
         startRotate: -1,
         endRotate: -9,
@@ -146,22 +264,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[02]",
       category: "Track",
       title: "AI & Data",
+      accent: "yellow",
       type: "graphic",
       icon: "ai",
       desktop: {
         anchor: "left",
-        mdOffset: "22%",
-        lgOffset: "24%",
-        startY: -1,
+        mdOffset: "18%",
+        lgOffset: "21%",
+        startY: 2,
         speed: 0.9,
-        startRotate: 1,
+        startRotate: 2,
         endRotate: 8,
         swayX: 8,
         z: 2,
       },
       mobile: {
         left: "34%",
-        startY: 6,
+        startY: 7,
         speed: 0.9,
         startRotate: 1,
         endRotate: 8,
@@ -175,13 +294,14 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[03]",
       category: "Speaker",
       title: "Guest Speaker",
+      accent: "red",
       type: "graphic",
       icon: "speaker",
       desktop: {
-        anchor: "left",
-        mdOffset: "51%",
-        lgOffset: "52%",
-        startY: 2,
+        anchor: "right",
+        mdOffset: "17%",
+        lgOffset: "20%",
+        startY: 3,
         speed: 1.05,
         startRotate: 2,
         endRotate: 10,
@@ -190,7 +310,7 @@ export const HOME_CONFIG: HomeConfig = {
       },
       mobile: {
         left: "70%",
-        startY: 11,
+        startY: 12,
         speed: 1.05,
         startRotate: 2,
         endRotate: 10,
@@ -204,16 +324,17 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[04]",
       category: "Venue",
       title: "MIT-WPU Campus",
+      accent: "green",
       type: "graphic",
       icon: "venue",
       desktop: {
         anchor: "right",
         mdOffset: "2%",
         lgOffset: "4%",
-        startY: 3,
+        startY: 9,
         speed: 0.75,
-        startRotate: 1,
-        endRotate: 13,
+        startRotate: 2,
+        endRotate: 12,
         swayX: 12,
         z: 2,
       },
@@ -233,13 +354,14 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[05]",
       category: "Format",
       title: "Live Hackathon",
+      accent: "red",
       type: "graphic",
       icon: "hackathon",
       desktop: {
         anchor: "left",
-        mdOffset: "1.5%",
-        lgOffset: "3%",
-        startY: 35,
+        mdOffset: "1%",
+        lgOffset: "2.5%",
+        startY: 42,
         speed: 0.7,
         startRotate: -2,
         endRotate: -10,
@@ -248,7 +370,7 @@ export const HOME_CONFIG: HomeConfig = {
       },
       mobile: {
         left: "64%",
-        startY: 25,
+        startY: 28,
         speed: 0.75,
         startRotate: -2,
         endRotate: -10,
@@ -262,22 +384,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[06]",
       category: "Track",
       title: "Web & Cloud",
+      accent: "blue",
       type: "graphic",
       icon: "cloud",
       desktop: {
         anchor: "right",
-        mdOffset: "1.5%",
-        lgOffset: "3%",
-        startY: 37,
+        mdOffset: "1%",
+        lgOffset: "2.5%",
+        startY: 43,
         speed: 1.6,
-        startRotate: 0,
+        startRotate: 1,
         endRotate: -8,
         swayX: -12,
         z: 5,
       },
       mobile: {
         left: "-8%",
-        startY: 46,
+        startY: 48,
         speed: 1.45,
         startRotate: 0,
         endRotate: -8,
@@ -291,22 +414,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[07]",
       category: "Day 2",
       title: "Job Fair",
+      accent: "green",
       type: "graphic",
       icon: "job-fair",
       desktop: {
         anchor: "left",
-        mdOffset: "8%",
-        lgOffset: "9%",
-        startY: 74,
+        mdOffset: "6%",
+        lgOffset: "7%",
+        startY: 79,
         speed: 0.85,
         startRotate: 2,
-        endRotate: 14,
+        endRotate: 13,
         swayX: 4,
         z: 3,
       },
       mobile: {
         left: "66%",
-        startY: 48,
+        startY: 54,
         speed: 0.85,
         startRotate: 2,
         endRotate: 14,
@@ -320,22 +444,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[08]",
       category: "Session",
       title: "Panel Talk",
+      accent: "blue",
       type: "graphic",
       icon: "panel",
       desktop: {
         anchor: "left",
         mdOffset: "19%",
         lgOffset: "21%",
-        startY: 76,
+        startY: 86,
         speed: 0.6,
         startRotate: 1,
-        endRotate: 13,
+        endRotate: 12,
         swayX: 8,
         z: 2,
       },
       mobile: {
         left: "26%",
-        startY: 66,
+        startY: 70,
         speed: 0.6,
         startRotate: 1,
         endRotate: 13,
@@ -349,13 +474,14 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[09]",
       category: "Track",
       title: "Open Source",
+      accent: "yellow",
       type: "graphic",
       icon: "open-source",
       desktop: {
         anchor: "left",
-        mdOffset: "31%",
-        lgOffset: "35%",
-        startY: 82,
+        mdOffset: "36%",
+        lgOffset: "39%",
+        startY: 92,
         speed: 1.2,
         startRotate: -1,
         endRotate: -8,
@@ -364,7 +490,7 @@ export const HOME_CONFIG: HomeConfig = {
       },
       mobile: {
         left: "-4%",
-        startY: 74,
+        startY: 78,
         speed: 1.2,
         startRotate: -1,
         endRotate: -8,
@@ -378,13 +504,14 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[10]",
       category: "Community",
       title: "GDG MIT-WPU",
+      accent: "red",
       type: "graphic",
       icon: "community",
       desktop: {
-        anchor: "left",
-        mdOffset: "48%",
-        lgOffset: "52%",
-        startY: 77,
+        anchor: "right",
+        mdOffset: "18%",
+        lgOffset: "21%",
+        startY: 85,
         speed: 0.65,
         startRotate: 1,
         endRotate: 11,
@@ -393,7 +520,7 @@ export const HOME_CONFIG: HomeConfig = {
       },
       mobile: {
         left: "36%",
-        startY: 84,
+        startY: 88,
         speed: 0.65,
         startRotate: 1,
         endRotate: 11,
@@ -407,22 +534,23 @@ export const HOME_CONFIG: HomeConfig = {
       indexLabel: "[11]",
       category: "Session",
       title: "Workshops",
+      accent: "green",
       type: "graphic",
       icon: "workshops",
       desktop: {
-        anchor: "left",
-        mdOffset: "60%",
-        lgOffset: "63%",
-        startY: 84,
+        anchor: "right",
+        mdOffset: "5%",
+        lgOffset: "7%",
+        startY: 82,
         speed: 1.15,
         startRotate: -2,
-        endRotate: -15,
+        endRotate: -14,
         swayX: -14,
         z: 4,
       },
       mobile: {
         left: "68%",
-        startY: 79,
+        startY: 82,
         speed: 1.15,
         startRotate: -2,
         endRotate: -15,

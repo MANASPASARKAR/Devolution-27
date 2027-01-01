@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="border-t border-[rgba(243,242,238,0.16)] bg-[#090909] text-[#F3F2EE]">
       <div className="mx-auto max-w-[1200px] px-6 py-16 md:px-8 md:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.15fr] lg:gap-10">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.35fr] lg:gap-10">
           {/* Column 1: Brand & Edition */}
           <div className="space-y-4">
             <Link
@@ -90,7 +90,7 @@ export function Footer() {
           <div className="space-y-3.5">
             <h2 className="text-[14px] font-medium text-[#F3F2EE]">Contact</h2>
             <div className="space-y-1.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
-              <p className="break-all text-[#F3F2EE]">{contact.email}</p>
+              <p className="break-words text-[#F3F2EE]">{contact.email}</p>
               <p className="tabular-nums">{contact.phone}</p>
               <p>{contact.officeNote}</p>
             </div>

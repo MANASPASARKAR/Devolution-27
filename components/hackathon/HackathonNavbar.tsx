@@ -2,27 +2,22 @@
 
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/layout/Navbar";
+import { SITE_CONFIG } from "@/config/site";
 
-const HACKATHON_NAV_ITEMS = [
-  { label: "About", href: "/hackathon#about" },
-  { label: "Tracks", href: "/hackathon#tracks" },
-  { label: "Timeline", href: "/hackathon#timeline" },
-  { label: "Rules", href: "/hackathon#rules" },
-  { label: "FAQ", href: "/hackathon#faq" },
-];
-
+/**
+ * Uses the unified global navigation across all Hackathon routes so visitors
+ * can move freely between Home, Hackathon, Speakers & Sessions, Job Fair, and Schedule.
+ */
 export function HackathonNavbar() {
   const pathname = usePathname();
   const isRegisterPage = pathname === "/hackathon/register";
 
   return (
     <Navbar
-      brandHref="/"
-      navItems={HACKATHON_NAV_ITEMS}
       cta={
         isRegisterPage
-          ? { label: "Details", href: "/hackathon" }
-          : { label: "Register", href: "/hackathon/register" }
+          ? { label: "Hackathon info", href: SITE_CONFIG.routes.hackathon }
+          : { label: "Register", href: SITE_CONFIG.routes.hackathonRegister }
       }
     />
   );

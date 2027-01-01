@@ -7,6 +7,10 @@ export interface SiteNavItem {
   href: string;
   /** Used to highlight active route links in the unified global navigation. */
   matchPrefix?: string;
+  /** Marks planned routes/anchors so the navbar gives graceful feedback instead of a 404. */
+  status?: "ready" | "coming-soon";
+  /** Optional hint shown in the temporary notice when clicking a coming-soon link. */
+  comingSoonNote?: string;
 }
 
 export interface SocialLink {
@@ -161,20 +165,40 @@ export const SITE_CONFIG: SiteConfig = {
     registerAnchor: "/#register",
   },
   navItems: [
-    { label: "Home", href: "/", matchPrefix: "/" },
-    { label: "About", href: "/#about" },
-    { label: "Hackathon", href: "/hackathon", matchPrefix: "/hackathon" },
+    { label: "Home", href: "/", matchPrefix: "/", status: "ready" },
+    { label: "About", href: "/#about", status: "ready" },
+    {
+      label: "Hackathon",
+      href: "/hackathon",
+      matchPrefix: "/hackathon",
+      status: "ready",
+    },
     {
       label: "Speakers & Sessions",
       href: "/speaker-session",
       matchPrefix: "/speaker-session",
+      status: "coming-soon",
+      comingSoonNote:
+        "Speakers & Sessions is scheduled for an upcoming build phase.",
     },
-    { label: "Job Fair", href: "/job-fair", matchPrefix: "/job-fair" },
-    { label: "Schedule", href: "/#schedule" },
+    {
+      label: "Job Fair",
+      href: "/job-fair",
+      matchPrefix: "/job-fair",
+      status: "coming-soon",
+      comingSoonNote: "Job Fair is scheduled for an upcoming build phase.",
+    },
+    {
+      label: "Schedule",
+      href: "/#schedule",
+      status: "coming-soon",
+      comingSoonNote:
+        "The full Day 1 & Day 2 schedule section is coming in the next phase.",
+    },
   ],
   primaryCta: {
     label: "Register",
-    href: "/#register",
+    href: "/hackathon/register",
   },
   socials: [
     {

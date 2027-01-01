@@ -3,28 +3,29 @@
 import type { CSSProperties, TransitionEvent } from "react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { SITE_CONFIG } from "@/config/site";
 import { HOME_CONFIG } from "@/config/home";
 import SlotRollWord, { type SlotWavePhase } from "./SlotRollWord";
 
 /**
- * Exact 6.0-second desktop preloader timeline:
- *   0.0s - 0.6s : Initial calm hold on #F3F2EE DEVOLUTION, counter ramps from 0%
- *   0.6s - 1.6s : Pass 1 (1.0s) — Shuffled GDG Red (#EA4335) wave
- *   1.6s - 2.8s : Calm pause (1.2s) on pure #F3F2EE DEVOLUTION
- *   2.8s - 3.8s : Pass 2 (1.0s) — Shuffled GDG Yellow (#F8AB00) wave
- *   3.8s - 5.4s : Calm settled hold (1.6s) while counter finishes to 100%
- *   5.4s - 6.0s : Smooth curtain exit reveal into Section 2
+ * Refined 3.2-second desktop preloader timeline:
+ *   0.00s - 0.34s : GDG <> brackets settle + clean #F3F2EE DEVOLUTION frame
+ *   0.34s - 1.05s : Pass 1 — Shuffled GDG Red (#EA4335) slot-roll wave
+ *   1.05s - 1.24s : Brief calm hold + silent reset to 0em
+ *   1.24s - 1.98s : Pass 2 — Shuffled GDG Yellow (#FABB05) slot-roll wave
+ *   1.98s - 2.55s : Crisp settled hold while counter reaches 100%
+ *   2.55s - 3.20s : Smooth curtain lift revealing the composed hero beneath
  */
 export const PRELOADER_TIMINGS = {
-  bracketInMs: 360,
-  pass1StartMs: 600,
-  pass1ResetMs: 1750, // Silent single-frame reset to 0em inside the 1.6s-2.8s calm pause
-  pass2StartMs: 2800,
-  waveStaggerMs: 55, // 9 * 55ms = 495ms launch spread
-  waveCharRollMs: 460, // 495ms + 460ms = 955ms (~1.0s complete pass)
-  colorSettleMs: 100, // ~100ms fade back to #F3F2EE on baseline lock
-  exitStartMs: 5400,
-  exitLiftMs: 600, // 5400ms + 600ms = 6000ms exact
+  bracketInMs: 320,
+  pass1StartMs: 340,
+  pass1ResetMs: 1120,
+  pass2StartMs: 1240,
+  waveStaggerMs: 36, // 9 * 36ms = 324ms spread
+  waveCharRollMs: 380, // 324ms + 380ms = 704ms pass
+  colorSettleMs: 110,
+  exitStartMs: 2550,
+  exitLiftMs: 650, // 2550ms + 650ms = 3200ms exact
 } as const;
 
 const PASS1_SHUFFLE_ORDER = [3, 7, 1, 9, 4, 0, 6, 2, 8, 5] as const;
@@ -34,13 +35,13 @@ const ENTRY_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 const EXIT_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 
 const TOTAL_MS = PRELOADER_TIMINGS.exitStartMs + PRELOADER_TIMINGS.exitLiftMs;
-const COUNTER_END_MS = PRELOADER_TIMINGS.exitStartMs - 150;
+const COUNTER_END_MS = PRELOADER_TIMINGS.exitStartMs - 120;
 const FAILSAFE_MS = TOTAL_MS + 1200;
 
 /**
- * In-memory document-load gate: replays on every full browser load/reload (F5 / Cmd+R),
- * skipped on internal SPA route transitions. Flipped only on preloader finish/unmount
- * so React StrictMode double-mounts in dev still play cleanly.
+ * In-memory document-load gate: plays once per full browser load/reload,
+ * skipped on internal SPA route transitions. Flipped only on finish so
+ * React StrictMode double-mounts in development still play cleanly.
  */
 let hasPlayedOnDocumentLoad = false;
 
@@ -65,6 +66,7 @@ export default function DesktopPreloader() {
     completedRef.current = true;
     hasPlayedOnDocumentLoad = true;
     document.body.style.overflow = previousOverflowRef.current;
+    window.dispatchEvent(new CustomEvent("devolution:preloader-done"));
     setMounted(false);
   };
 
@@ -74,12 +76,13 @@ export default function DesktopPreloader() {
 
     const isDesktop = window.matchMedia("(min-width: 768px)").matches;
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     if (!isDesktop || prefersReducedMotion || hasPlayedOnDocumentLoad) {
       overlayEl.style.display = "none";
       const skipRaf = window.requestAnimationFrame(() => {
+        window.dispatchEvent(new CustomEvent("devolution:preloader-done"));
         setMounted(false);
       });
       return () => window.cancelAnimationFrame(skipRaf);
@@ -106,11 +109,11 @@ export default function DesktopPreloader() {
         const tickCounter = (now: number) => {
           const elapsed = now - startPerf;
           const raw = Math.min(1, Math.max(0, elapsed / COUNTER_END_MS));
-          const eased = 1 - Math.pow(1 - raw, 1.25);
+          const eased = 1 - Math.pow(1 - raw, 1.35);
           const pct = Math.round(eased * 100);
 
           if (counterTextRef.current) {
-            counterTextRef.current.textContent = `Loading ${pct}%`;
+            counterTextRef.current.textContent = `${String(pct).padStart(3, "0")}%`;
           }
           if (progressBarRef.current) {
             progressBarRef.current.style.transform = `scaleX(${eased.toFixed(4)})`;
@@ -135,6 +138,7 @@ export default function DesktopPreloader() {
         }, PRELOADER_TIMINGS.pass2StartMs);
 
         exitTimer = window.setTimeout(() => {
+          window.dispatchEvent(new CustomEvent("devolution:preloader-exit"));
           setCurtainPhase("exiting");
         }, PRELOADER_TIMINGS.exitStartMs);
 
@@ -158,7 +162,7 @@ export default function DesktopPreloader() {
   }, []);
 
   const handleCurtainTransitionEnd = (
-    event: TransitionEvent<HTMLDivElement>
+    event: TransitionEvent<HTMLDivElement>,
   ) => {
     if (
       curtainPhase === "exiting" &&
@@ -183,8 +187,7 @@ export default function DesktopPreloader() {
       style={
         {
           "--bg-preloader": "#141414",
-          fontFamily:
-            'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+          fontFamily: '"Google Sans", system-ui, sans-serif',
           transform: isExiting
             ? "translate3d(0, -100%, 0)"
             : "translate3d(0, 0, 0)",
@@ -195,25 +198,24 @@ export default function DesktopPreloader() {
         } as CSSProperties
       }
     >
-      {/* Vertically centered lockup shifted slightly upward for generous bottom clearance */}
+      {/* Centered GDG <> + DEVOLUTION lockup */}
       <div
-        className="flex -translate-y-[3vh] flex-col items-center justify-center will-change-[transform,opacity]"
+        className="flex flex-col items-center justify-center will-change-[transform,opacity]"
         style={{
           transform: isExiting
-            ? "translate3d(0, calc(-3vh - 28px), 0)"
-            : "translate3d(0, -3vh, 0)",
-          opacity: isExiting ? 0.15 : 1,
+            ? "translate3d(0, calc(-2.5vh - 28px), 0)"
+            : "translate3d(0, -2.5vh, 0)",
+          opacity: isExiting ? 0.12 : 1,
           transition: isExiting
             ? `transform ${PRELOADER_TIMINGS.exitLiftMs}ms ${EXIT_EASE}, opacity ${PRELOADER_TIMINGS.exitLiftMs}ms ${EXIT_EASE}`
             : "none",
         }}
       >
-        {/* Larger GDG <> Mark raised well above DEVOLUTION */}
         <div
           className="flex items-center justify-between"
           style={{
-            width: "clamp(52px, 5.5vw, 84px)",
-            marginBottom: "clamp(56px, 9vh, 108px)",
+            width: "clamp(52px, 5vw, 76px)",
+            marginBottom: "clamp(40px, 7vh, 84px)",
           }}
         >
           <div
@@ -222,14 +224,14 @@ export default function DesktopPreloader() {
               opacity: isPlayingOrExiting ? 1 : 0,
               transform: isPlayingOrExiting
                 ? "translate3d(0, 0, 0)"
-                : "translate3d(-32px, 0, 0)",
+                : "translate3d(-28px, 0, 0)",
               transition: isPlayingOrExiting
                 ? `transform ${PRELOADER_TIMINGS.bracketInMs}ms ${ENTRY_EASE}, opacity ${PRELOADER_TIMINGS.bracketInMs}ms ${ENTRY_EASE}`
                 : "none",
             }}
           >
             <Image
-              src="/assets/gdg-logo-left.png"
+              src={SITE_CONFIG.assets.gdgLogoLeft}
               alt=""
               width={294}
               height={346}
@@ -243,14 +245,14 @@ export default function DesktopPreloader() {
               opacity: isPlayingOrExiting ? 1 : 0,
               transform: isPlayingOrExiting
                 ? "translate3d(0, 0, 0)"
-                : "translate3d(32px, 0, 0)",
+                : "translate3d(28px, 0, 0)",
               transition: isPlayingOrExiting
                 ? `transform ${PRELOADER_TIMINGS.bracketInMs}ms ${ENTRY_EASE}, opacity ${PRELOADER_TIMINGS.bracketInMs}ms ${ENTRY_EASE}`
                 : "none",
             }}
           >
             <Image
-              src="/assets/gdg-logo-right.png"
+              src={SITE_CONFIG.assets.gdgLogoRight}
               alt=""
               width={294}
               height={346}
@@ -260,7 +262,6 @@ export default function DesktopPreloader() {
           </div>
         </div>
 
-        {/* Two Fast Shuffled Waves (Pass 1 Red -> Pass 2 Yellow) */}
         <SlotRollWord
           text={HOME_CONFIG.brandName}
           wavePhase={wavePhase}
@@ -271,31 +272,43 @@ export default function DesktopPreloader() {
           colorSettleMs={PRELOADER_TIMINGS.colorSettleMs}
           className="m-0 whitespace-nowrap select-none text-[#F3F2EE]"
           style={{
-            fontSize: "clamp(3.5rem, 13.2vw, 12rem)",
+            fontSize: "clamp(3.5rem, 12.5vw, 11.25rem)",
             fontWeight: 500,
             letterSpacing: "-0.04em",
           }}
         />
+
+        <p
+          className="mt-4 flex items-center gap-3 text-[13px] tracking-[0.02em] text-[rgba(243,242,238,0.52)]"
+          style={{
+            opacity: isPlayingOrExiting ? 1 : 0,
+            transition: `opacity 380ms ${ENTRY_EASE} 180ms`,
+          }}
+        >
+          <span className="tabular-nums">{SITE_CONFIG.edition.year}</span>
+          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[rgba(243,242,238,0.28)]" />
+          <span>{SITE_CONFIG.organizer.name}</span>
+        </p>
       </div>
 
-      {/* Minimal Bottom Percentage Counter + 1px Hairline Progress Track */}
+      {/* Bottom counter + 1px hairline track */}
       <div
         className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5 select-none"
         style={{
           bottom: "clamp(28px, 5vh, 48px)",
           opacity: isExiting ? 0 : 1,
           transition: isExiting
-            ? `opacity ${Math.round(PRELOADER_TIMINGS.exitLiftMs * 0.45)}ms ${EXIT_EASE}`
+            ? `opacity ${Math.round(PRELOADER_TIMINGS.exitLiftMs * 0.4)}ms ${EXIT_EASE}`
             : "none",
         }}
       >
         <span
           ref={counterTextRef}
-          className="tabular-nums text-[0.8125rem] font-normal tracking-[0.01em] text-[rgba(243,242,238,0.55)]"
+          className="tabular-nums text-[12px] font-medium tracking-[0.06em] text-[rgba(243,242,238,0.62)]"
         >
-          Loading 0%
+          000%
         </span>
-        <div className="h-[1px] w-36 overflow-hidden bg-[rgba(243,242,238,0.14)]">
+        <div className="h-[1px] w-40 overflow-hidden bg-[rgba(243,242,238,0.14)]">
           <div
             ref={progressBarRef}
             className="h-full w-full origin-left bg-[#F3F2EE] will-change-transform"
@@ -303,6 +316,12 @@ export default function DesktopPreloader() {
           />
         </div>
       </div>
+
+      {/* Bottom 1px structural edge for crisp curtain lift */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] bg-[rgba(243,242,238,0.14)]"
+      />
     </div>
   );
 }

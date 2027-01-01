@@ -32,7 +32,7 @@ export default function SlotRollWord({
   const chars = text.split("");
 
   return (
-    <h1
+    <p
       aria-label={text}
       className={className}
       style={{ "--slot-h": "1.15em", ...style } as CSSProperties}
@@ -40,12 +40,10 @@ export default function SlotRollWord({
       {chars.map((char, index) => {
         const displayChar = char === " " ? "\u00A0" : char;
 
-        // Determine launch rank from the active shuffled permutation
         const activeOrder = wavePhase === "pass2" ? pass2Order : pass1Order;
         const rank = activeOrder.indexOf(index);
         const delayMs = (rank >= 0 ? rank : index) * staggerMs;
 
-        // Outgoing glyph starts at 0em and rolls up to -1.15em; incoming starts at +1.15em and rolls to 0em
         const isRolling = wavePhase === "pass1" || wavePhase === "pass2";
         const trackTransform = isRolling
           ? "translate3d(0, -1.15em, 0)"
@@ -55,7 +53,7 @@ export default function SlotRollWord({
           : "none";
 
         const incomingColor =
-          wavePhase === "pass2" ? "#F8AB00" : "#EA4335";
+          wavePhase === "pass2" ? "#FABB05" : "#EA4335";
         const settleKeyframe =
           wavePhase === "pass2"
             ? "slotSettleFromYellow"
@@ -71,12 +69,9 @@ export default function SlotRollWord({
                 transition: trackTransition,
               }}
             >
-              {/* Outgoing Glyph A: stays #F3F2EE as it slides upward out of mask */}
               <span className="slot-glyph select-none text-[#F3F2EE]">
                 {displayChar}
               </span>
-
-              {/* Incoming Glyph B: enters from below in Red/Yellow and settles to #F3F2EE on baseline */}
               <span
                 className="slot-glyph select-none"
                 style={{
@@ -92,6 +87,6 @@ export default function SlotRollWord({
           </span>
         );
       })}
-    </h1>
+    </p>
   );
 }
