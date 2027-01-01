@@ -45,11 +45,31 @@
   background-size: 10px 10px;
 }
 
+/* Subtle engineering blueprint background grid for Hackathon Hero */
+.hk-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 242, 238, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 242, 238, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 75%, transparent 100%);
+}
+
+/* Hide scrollbars cleanly on the horizontally scrollable section subnav */
+.hk-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Architectural reveal matching DESIGN.md easing and distance */
 @keyframes hk-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 14px, 0);
   }
   to {
     opacity: 1;
@@ -58,7 +78,27 @@
 }
 
 .hk-reveal {
-  animation: hk-fade-up 560ms var(--hk-ease) both;
+  animation: hk-fade-up 520ms var(--hk-ease) both;
+}
+
+.hk-panel-enter {
+  animation: hk-fade-up 340ms var(--hk-ease) both;
+}
+
+/* Subtle SVG trace draw for active track schematic */
+@keyframes hk-draw-trace {
+  from {
+    stroke-dasharray: 480;
+    stroke-dashoffset: 480;
+  }
+  to {
+    stroke-dasharray: 480;
+    stroke-dashoffset: 0;
+  }
+}
+
+.hk-track-path {
+  animation: hk-draw-trace 780ms var(--hk-ease) both;
 }
 
 .hk-reveal-delay-1 {
@@ -107,9 +147,9 @@
   box-shadow: 0 0 0 1px var(--hk-error);
 }
 
-/* Clear the fixed 64px top Navbar on anchor jumps */
+/* Clear the fixed 64px top Navbar + sticky Hackathon section subnav on anchor jumps */
 .hk-section-anchor {
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 7.5rem;
 }
 
 /* Custom dark select chevron in muted #F3F2EE */
@@ -131,8 +171,15 @@
   .hk-reveal,
   .hk-reveal-delay-1,
   .hk-reveal-delay-2,
-  .hk-reveal-delay-3 {
+  .hk-reveal-delay-3,
+  .hk-panel-enter,
+  .hk-track-path {
     animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .hk-timeline-progress {
+    transform: none !important;
   }
 
   .hk-accordion-panel {

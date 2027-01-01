@@ -81,6 +81,13 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | Job Fair company logos (full directory) | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
 | Final CTA backdrop (optional) | `/gdg-mitwpu/public/assets/bg.jpeg` (2752×1536 dark geometric texture) | `config/home.ts` → `HOME_CONFIG.finalCta.backgroundImageUrl`, `isTemporaryBackdrop` | **Temp monochrome backdrop** |
 | Sponsor logos (tiered grid) | `/assets/sponsors/<sponsor>.svg` | `config/sponsors.ts` → `SPONSORS_CONFIG.items[]` (`showSection`, `showSampleSlots`) | **Neutral temporary sample slots active** |
+| Hackathon Hero photo | `/gdg-mitwpu/public/assets/gallery/DSC07386.JPG` (1600×1067) | `config/hackathon.ts` → `hackathonConfig.media.heroPhoto` | **Temp preview photo** |
+| Hackathon Intro primary photo | `/gdg-mitwpu/public/events/embark/photo-3.jpg` (1280×853) | `config/hackathon.ts` → `hackathonConfig.media.introPrimaryPhoto` | **Temp preview photo** |
+| Hackathon Intro secondary photo | `/gdg-mitwpu/public/events/devolution/photo-1.jpg` | `config/hackathon.ts` → `hackathonConfig.media.introSecondaryPhoto` | **Temp preview photo** |
+| Hackathon Final CTA backdrop | `/gdg-mitwpu/public/assets/bg.jpeg` (2752×1536 dark geometric texture) | `config/hackathon.ts` → `hackathonConfig.media.ctaBackdrop` | **Temp monochrome backdrop** |
+| Hackathon Track — AI & ML inset | `/gdg-mitwpu/public/events/other-events/photo-3.jpg` | `config/hackathon.ts` → `hackathonConfig.tracks[0].imageUrl` | **Temp preview photo (`TrackArtwork` SVG paired)** |
+| Hackathon Track — Open Innovation inset | `/gdg-mitwpu/public/assets/gallery/DSC08262.JPG` | `config/hackathon.ts` → `hackathonConfig.tracks[3].imageUrl` | **Temp preview photo (`TrackArtwork` SVG paired)** |
+| Hackathon Track — Cloud & Cybersecurity | Custom inline SVG schematics (`TrackArtwork.tsx`) | `config/hackathon.ts` → `hackathonConfig.tracks[1..2].artworkKey` (optional `imageUrl`) | **SVG artwork active** |
 
 ---
 
@@ -261,11 +268,20 @@ All recap video and gallery settings live in [`config/gallery.ts`](./config/gall
   ```
 - **Fallback mode:** Keep `sourceType: "none"` (or leave paths empty) to display the styled fallback slate inside the modal. Videos never autoplay with sound.
 
-#### C. Replacing Temporary Preview Assets Globally
-Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts` and `config/gallery.ts`). Also check `isTemporaryAsset: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
+### 3.8 Hackathon Page Media & Provisional Content (Phase 7)
 
-1. Replace the paths and `alt`/`caption`/`detail` strings in `config/home.ts` and `config/gallery.ts`.
-2. Flip `isTemporaryAsset`, `isTemporaryPoster`, and `isTemporaryVideo` to `false` (and update `recapSection` copy and `posterAttribution`).
+All Hackathon page imagery, tracks, problem statements, prize amounts, rules, timeline milestones, judging weights, and FAQs are centralized in [`config/hackathon.ts`](./config/hackathon.ts) (`hackathonConfig`).
+
+- **Hero & Intro photography:** Place final high-resolution photos under `public/assets/hackathon/` (e.g. `hero.webp`, `intro-primary.webp`, `intro-secondary.webp`, `cta-bg.webp`) and update `hackathonConfig.media.{heroPhoto,introPrimaryPhoto,introSecondaryPhoto,ctaBackdrop}` (`src`, `alt`, `caption`, `objectPosition`, `isTemporaryAsset: false`).
+- **Track artwork & inset photos:** Each entry in `hackathonConfig.tracks[]` pairs a bespoke SVG schematic (`artworkKey`) with an optional `imageUrl`. Place `4:3` WebP thumbnails (`~800×600` px) under `public/assets/hackathon/`, set `imageUrl` and `imageAlt`, and set `isTemporaryImage: false`. Leaving `imageUrl` omitted displays the SVG schematic cleanly at full width.
+- **Problem statement PDFs:** Once official problem briefs are published, store them under `public/assets/hackathon/briefs/` (or host externally) and set `documentUrl` and `documentLabel` on each entry in `hackathonConfig.problems[]`.
+- **Dates, venue & contact sync:** Core event dates, venue labels, and email inherit automatically from `SITE_CONFIG` in [`config/site.ts`](./config/site.ts) so `/` and `/hackathon` remain consistent.
+
+#### C. Replacing Temporary Preview Assets Globally
+Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
+
+1. Replace the paths and `alt`/`caption`/`detail` strings in `config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`.
+2. Flip `isTemporaryAsset`, `isTemporaryImage`, `isTemporaryPoster`, and `isTemporaryVideo` to `false` (and update `recapSection` copy and `posterAttribution`).
 3. Only after approval and confirmation that no references remain, remove `public/assets/image1.png`–`image5.png`, `public/assets/video1.mp4`, or `public/gdg-mitwpu/`.
 
 ---
@@ -305,3 +321,4 @@ If loading remote images from external hosts via Next.js `<Image>`, register tho
 - [ ] Speaker portraits (`4:5`), bios, and LinkedIn profile URLs
 - [ ] Official Job Fair company logos and website URLs
 - [ ] Official sponsor logos (dark-background safe) and tiers
+- [ ] Official Hackathon hero, intro, and track photography (`public/assets/hackathon/`) plus downloadable problem statement briefs
