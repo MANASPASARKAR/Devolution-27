@@ -6,10 +6,17 @@ export interface NavItem {
 }
 
 export interface StatItem {
+  index: string;
   value: string;
   label: string;
-  /** Explicitly flags whether the metric is confirmed ahead of event day. */
+  note?: string;
+  accent: AccentColor;
+  /** Strictly animates via CountUp ONLY when confirmed === true. */
   confirmed: boolean;
+  /** Marks realistic dummy targets so they are never shown as verified totals. */
+  isEstimate?: boolean;
+  /** Optional larger editorial emphasis for top-row lead metrics. */
+  featured?: boolean;
 }
 
 export type StreamCardIcon =
@@ -182,12 +189,33 @@ export interface HomeConfig {
     items: EventExperienceItem[];
   };
   statsSection: {
+    chapterIndex: string;
+    chapterLabel: string;
     heading: string;
+    description: string;
     note: string;
+    estimateDisclaimer: string;
     handoffLinkLabel: string;
     handoffLinkHref: string;
   };
   stats: StatItem[];
+  finalCta: {
+    chapterIndex: string;
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2: string;
+    description: string;
+    dateLabel: string;
+    venueLabel: string;
+    primaryCta: { label: string; href: string };
+    secondaryCta: { label: string; href: string };
+    tertiaryLink: { label: string; href: string };
+    /** Optional subtle monochrome dark backdrop image path (leave empty for pure charcoal canvas). */
+    backgroundImageUrl?: string;
+    backgroundImageAlt?: string;
+    isTemporaryBackdrop?: boolean;
+    footnote: string;
+  };
   cards: StreamCardItem[];
 }
 
@@ -410,18 +438,100 @@ export const HOME_CONFIG: HomeConfig = {
     ],
   },
   statsSection: {
-    heading: "By the numbers",
-    // Unconfirmed placeholder notice until final headcount & partner lineup lock
-    note: "Confirmed totals to be published ahead of event day.",
+    chapterIndex: "06",
+    chapterLabel: "By the numbers",
+    heading: "Scale built for real signal.",
+    description:
+      "Intentionally sized so talks stay candid, mentors can actually review code, and Day 2 hiring conversations have room to breathe.",
+    note: "Confirmed figures animate · Provisional estimates stay static",
+    estimateDisclaimer:
+      "Metrics marked \"Provisional est.\" are realistic planning targets for Edition 02 and are not verified final registrations or confirmed partner counts.",
     handoffLinkLabel: "Explore the Hackathon →",
     handoffLinkHref: "/hackathon",
   },
   stats: [
-    { value: "[TBD]", label: "Speakers & mentors", confirmed: false },
-    { value: "[TBD]", label: "Expected builders", confirmed: false },
-    { value: "02", label: "Flagship days", confirmed: true },
-    { value: "[TBD]", label: "Hiring partners", confirmed: false },
+    {
+      index: "01",
+      value: "02",
+      label: "Flagship days",
+      note: "Confirmed format",
+      accent: "blue",
+      confirmed: true,
+      featured: true,
+    },
+    {
+      index: "02",
+      value: "600+",
+      label: "Expected builders",
+      note: "Provisional est.",
+      accent: "yellow",
+      confirmed: false,
+      isEstimate: true,
+      featured: true,
+    },
+    {
+      index: "03",
+      value: "120+",
+      label: "Hackathon teams",
+      note: "Provisional est.",
+      accent: "red",
+      confirmed: false,
+      isEstimate: true,
+    },
+    {
+      index: "04",
+      value: "12+",
+      label: "Speakers & mentors",
+      note: "Provisional est.",
+      accent: "blue",
+      confirmed: false,
+      isEstimate: true,
+    },
+    {
+      index: "05",
+      value: "15+",
+      label: "Hiring partners",
+      note: "Provisional est.",
+      accent: "green",
+      confirmed: false,
+      isEstimate: true,
+    },
+    {
+      index: "06",
+      value: "04",
+      label: "Core event tracks",
+      note: "Confirmed structure",
+      accent: "yellow",
+      confirmed: true,
+    },
   ],
+  finalCta: {
+    chapterIndex: "08",
+    eyebrow: "Registration open · Frontend preview",
+    titleLine1: "Ready to ship at",
+    titleLine2: "DEVOLUTION '27?",
+    description:
+      "Bring a team, a half-formed prototype, or sharp questions for hiring engineers. Two focused days at MIT-WPU, Pune.",
+    dateLabel: SITE_CONFIG.event.datesLabel,
+    venueLabel: SITE_CONFIG.event.venueShort,
+    primaryCta: {
+      label: "Register for Hackathon",
+      href: SITE_CONFIG.routes.hackathonRegister,
+    },
+    secondaryCta: {
+      label: "Explore Hackathon",
+      href: SITE_CONFIG.routes.hackathon,
+    },
+    tertiaryLink: {
+      label: "Review two-day schedule ↑",
+      href: "#schedule",
+    },
+    backgroundImageUrl: "/gdg-mitwpu/public/assets/bg.jpeg",
+    backgroundImageAlt: "Temporary monochrome geometric background texture",
+    isTemporaryBackdrop: true,
+    footnote:
+      "Registration is currently a client-side demo flow (no data is persisted or submitted externally).",
+  },
   /**
    * 11 tightly clustered floating stream cards with neighbor overlaps,
    * differential scroll speeds (0.60x-1.60x), and dynamic scroll-linked tilt.

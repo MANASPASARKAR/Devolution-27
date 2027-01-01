@@ -191,9 +191,7 @@ export const SITE_CONFIG: SiteConfig = {
     {
       label: "Schedule",
       href: "/#schedule",
-      status: "coming-soon",
-      comingSoonNote:
-        "The full Day 1 & Day 2 schedule section is coming in the next phase.",
+      status: "ready",
     },
   ],
   primaryCta: {
@@ -244,26 +242,42 @@ export const SITE_CONFIG: SiteConfig = {
   ],
   footerColumns: {
     navigate: [
-      { label: "Home", href: "/" },
-      { label: "About Devolution", href: "/#about" },
-      { label: "Recap & gallery", href: "/#recap" },
-      { label: "Schedule", href: "/#schedule" },
-      { label: "Sponsors", href: "/#sponsors" },
+      { label: "Home", href: "/", status: "ready" },
+      { label: "About Devolution", href: "/#about", status: "ready" },
+      { label: "Event experiences", href: "/#experiences", status: "ready" },
+      { label: "Schedule", href: "/#schedule", status: "ready" },
+      { label: "Statistics", href: "/#stats", status: "ready" },
+      { label: "Sponsors", href: "/#sponsors", status: "ready" },
+      { label: "Devolution '26 recap", href: "/#recap", status: "ready" },
+      { label: "Devolution '26 gallery", href: "/#gallery", status: "ready" },
     ],
     events: [
       { label: "Hackathon", href: "/hackathon", status: "ready" },
-      { label: "Hackathon registration", href: "/hackathon/register", status: "ready" },
+      {
+        label: "Hackathon registration",
+        href: "/hackathon/register",
+        status: "ready",
+      },
       {
         label: "Speakers & Sessions",
         href: "/speaker-session",
         status: "coming-soon",
+        comingSoonNote:
+          "Speakers & Sessions (/speaker-session) is scheduled for an upcoming phase.",
       },
       {
         label: "Session registration",
         href: "/speaker-session/register",
         status: "coming-soon",
+        comingSoonNote:
+          "Session registration (/speaker-session/register) is scheduled for an upcoming phase.",
       },
-      { label: "Job Fair", href: "/job-fair", status: "coming-soon" },
+      {
+        label: "Job Fair",
+        href: "/job-fair",
+        status: "coming-soon",
+        comingSoonNote: "Job Fair (/job-fair) is scheduled for an upcoming phase.",
+      },
     ],
   },
   sponsors: {

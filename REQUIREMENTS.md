@@ -152,6 +152,8 @@ Full asset replacement instructions will be documented in `ASSETS.md`.
 
 ## 7. Acceptance Criteria (Per Route)
 
+> **Phase 6 status:** The homepage (`/`) is now feature-complete with provisional data & temporary media: Preloader, unified Navbar, Hero + 11-card Scroll Stream, About, Event Experiences, Recap (lazy playable temp video + poster), 9-plate Interactive Gallery + Lightbox, Git-branch Schedule (`config/schedule.ts`), Editorial Statistics (`config/home.ts`), Tiered Sponsors (`config/sponsors.ts`), Final CTA, and completed shared Footer (`FooterEventsList` guards unbuilt routes).
+
 - **`/`**: Desktop preloader completes in 3–3.5s once per hard load; hero displays event branding, date, venue, and CTAs without hiding essential content behind scroll; all 3 event cards route cleanly; recap modal opens/closes without autoplaying sound; gallery lightbox supports keyboard navigation; schedule switches Day 1/Day 2 cleanly on desktop and mobile; zero dead links; zero console/hydration errors.
 - **`/hackathon`**: Preserves editorial quality while displaying Theme, Tracks, Problem Statements, Prizes, Rules, Timeline, Judging Criteria, and FAQ cleanly on mobile and desktop.
 - **`/hackathon/register`**: 4-step wizard enforces step validation, syncs dynamic member count, toggles PRN/Department via config, validates GitHub URL, renders demo registration ID with clear non-persisted disclaimer.

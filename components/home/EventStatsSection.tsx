@@ -1,118 +1,184 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { HOME_CONFIG } from "@/config/home";
-
-const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
+import { GDG_ACCENTS } from "@/config/site";
+import {
+  CountUp,
+  Reveal,
+  TextReveal,
+} from "@/components/animations";
 
 export default function EventStatsSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const frameId = window.requestAnimationFrame(() => setVisible(true));
-      return () => window.cancelAnimationFrame(frameId);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const getCellBorderClasses = (index: number) => {
-    switch (index) {
-      case 0:
-        return "border-r border-b md:border-b-0 border-[rgba(243,242,238,0.08)]";
-      case 1:
-        return "border-b md:border-b-0 md:border-r border-[rgba(243,242,238,0.08)]";
-      case 2:
-        return "border-r border-[rgba(243,242,238,0.08)]";
-      default:
-        return "";
-    }
-  };
+  const { statsSection, stats } = HOME_CONFIG;
+  const leadStats = stats.filter((s) => s.featured);
+  const secondaryStats = stats.filter((s) => !s.featured);
 
   return (
-    <>
-      <section
-        id="stats"
-        ref={sectionRef}
-        className="w-full border-t border-[rgba(243,242,238,0.14)] bg-[#111111] py-16 antialiased md:py-24"
-        style={{ fontFamily: '"Google Sans", system-ui, sans-serif' }}
-      >
-        <style>{`
-          @media (prefers-reduced-motion: reduce) {
-            .stats-reveal {
-              opacity: 1 !important;
-              transform: none !important;
-              transition: none !important;
-            }
-          }
-        `}</style>
-        <div
-          className="stats-reveal mx-auto max-w-[1200px] px-5 md:px-8"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "translate3d(0, 0, 0)" : "translate3d(0, 16px, 0)",
-            transition: `opacity 600ms ${MASTER_EASE}, transform 600ms ${MASTER_EASE}`,
-          }}
-        >
-          {/* Minimal Header Row */}
-          <div className="mb-10 flex flex-col gap-2 md:mb-12 md:flex-row md:items-end md:justify-between">
-            <h2 className="text-[28px] font-medium leading-[1.16] tracking-[-0.025em] text-[#F3F2EE] md:text-[36px]">
-              {HOME_CONFIG.statsSection.heading}
-            </h2>
-            <p className="text-[14px] font-normal leading-5 text-[rgba(243,242,238,0.62)]">
-              {HOME_CONFIG.statsSection.note}
-            </p>
+    <section
+      id="stats"
+      aria-labelledby="stats-heading"
+      className="dg-section-anchor w-full border-t border-[rgba(243,242,238,0.12)] bg-[#111111] py-16 antialiased md:py-24"
+    >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6 md:px-8">
+        {/* Chapter Header */}
+        <header className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-[13px] tracking-[0.02em] text-[rgba(243,242,238,0.62)]">
+            <div className="flex items-center gap-3">
+              <span className="tabular-nums text-[#F3F2EE]">
+                {statsSection.chapterIndex}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-[1px] w-6 bg-[rgba(243,242,238,0.24)]"
+              />
+              <span>{statsSection.chapterLabel}</span>
+            </div>
+            <span className="text-[12px] text-[rgba(243,242,238,0.52)]">
+              {statsSection.note}
+            </span>
           </div>
 
-          {/* 4-Column Hairline-Divided Row */}
-          <div className="grid grid-cols-2 border-t border-b border-[rgba(243,242,238,0.14)] md:grid-cols-4">
-            {HOME_CONFIG.stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col gap-2 px-4 py-7 md:px-6 md:py-9 ${getCellBorderClasses(
-                  index
-                )}`}
-              >
-                <span className="tabular-nums text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#F3F2EE]">
-                  {stat.value}
-                </span>
-                <span className="text-[14px] font-normal leading-5 text-[rgba(243,242,238,0.62)]">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <div className="lg:col-span-7">
+              <TextReveal
+                as="h2"
+                text={statsSection.heading}
+                className="text-[clamp(2rem,4vw,3.35rem)] leading-[1.06] font-medium tracking-[-0.03em] text-[#F3F2EE]"
+                duration={0.8}
+              />
+              <span id="stats-heading" className="sr-only">
+                {statsSection.heading}
+              </span>
+            </div>
+            <Reveal delay={0.1} className="lg:col-span-5 lg:pb-1">
+              <p className="max-w-[46ch] text-[15px] leading-6 text-[rgba(243,242,238,0.66)] md:text-[16px]">
+                {statsSection.description}
+              </p>
+            </Reveal>
           </div>
+        </header>
 
-          {/* Quiet Bottom Anchor Link */}
-          <div className="mt-8 flex justify-start">
-            <a
-              href={HOME_CONFIG.statsSection.handoffLinkHref}
-              className="text-[14px] font-medium text-[rgba(243,242,238,0.62)] transition-colors duration-[180ms] hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-              style={{ transitionTimingFunction: MASTER_EASE }}
-            >
-              {HOME_CONFIG.statsSection.handoffLinkLabel}
-            </a>
-          </div>
+        {/* Oversized Editorial Numeric Ledger (2 Featured + 4 Secondary) */}
+        <div className="mt-8 border-t border-b border-[rgba(243,242,238,0.14)] md:mt-10">
+          {/* Top Featured Row */}
+          {leadStats.length > 0 && (
+            <div className="grid grid-cols-1 border-b border-[rgba(243,242,238,0.10)] md:grid-cols-2">
+              {leadStats.map((stat, idx) => {
+                const accent = GDG_ACCENTS[stat.accent];
+                return (
+                  <Reveal
+                    key={stat.index}
+                    delay={idx * 0.06}
+                    start="top 96%"
+                    className={`flex flex-col justify-between gap-4 py-7 md:py-9 ${
+                      idx === 0
+                        ? "border-b border-[rgba(243,242,238,0.08)] md:border-r md:border-b-0 md:pr-10"
+                        : "md:pl-10"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-4 font-mono text-[11px] tracking-[0.05em] text-[rgba(243,242,238,0.5)]">
+                      <span className="inline-flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                        />
+                        <span className="tabular-nums">[{stat.index}]</span>
+                      </span>
+                      <span>
+                        {stat.confirmed ? "CONFIRMED" : "PROVISIONAL EST."}
+                      </span>
+                    </div>
+
+                    <div>
+                      <p className="tabular-nums text-[clamp(3.5rem,7.2vw,5.75rem)] leading-[0.95] font-medium tracking-[-0.04em] text-[#F3F2EE]">
+                        <CountUp
+                          value={stat.value}
+                          animate={stat.confirmed}
+                          duration={0.9}
+                        />
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-[18px] font-medium tracking-[-0.015em] text-[#F3F2EE]">
+                          {stat.label}
+                        </span>
+                        {stat.note && (
+                          <span className="text-[13px] text-[rgba(243,242,238,0.56)]">
+                            {stat.note}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
+
+          {/* Bottom 4-Column Secondary Ledger */}
+          {secondaryStats.length > 0 && (
+            <div className="grid grid-cols-2 lg:grid-cols-4">
+              {secondaryStats.map((stat, idx) => {
+                const accent = GDG_ACCENTS[stat.accent];
+                const borderClasses = [
+                  "border-r border-b lg:border-b-0 border-[rgba(243,242,238,0.08)]",
+                  "border-b lg:border-b-0 lg:border-r border-[rgba(243,242,238,0.08)]",
+                  "border-r border-[rgba(243,242,238,0.08)]",
+                  "",
+                ][idx] ?? "";
+
+                return (
+                  <Reveal
+                    key={stat.index}
+                    delay={idx * 0.045}
+                    start="top 98%"
+                    className={`flex flex-col justify-between gap-4 px-4 py-6 first:pl-0 sm:px-6 lg:py-7 ${borderClasses}`}
+                  >
+                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-[rgba(243,242,238,0.48)]">
+                      <span
+                        aria-hidden="true"
+                        className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                      />
+                      <span className="tabular-nums">[{stat.index}]</span>
+                    </span>
+
+                    <div>
+                      <p className="tabular-nums text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.02] font-medium tracking-[-0.03em] text-[#F3F2EE]">
+                        <CountUp
+                          value={stat.value}
+                          animate={stat.confirmed}
+                          duration={0.95}
+                        />
+                      </p>
+                      <p className="mt-2 text-[14px] font-medium leading-5 text-[#F3F2EE]">
+                        {stat.label}
+                      </p>
+                      {stat.note && (
+                        <p className="mt-0.5 text-[12px] text-[rgba(243,242,238,0.52)]">
+                          {stat.note}
+                        </p>
+                      )}
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </section>
 
-      {/* TODO: Teammates attach Section 4 (3-pillar breakdown: Speaker Sessions, Hackathon, Day 2 Job Fair) directly below */}
-    </>
+        {/* Footer Note + Handoff Link */}
+        <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[68ch] text-[12px] leading-5 text-[rgba(243,242,238,0.52)]">
+            {statsSection.estimateDisclaimer}
+          </p>
+          <Link
+            href={statsSection.handoffLinkHref}
+            className="shrink-0 text-[14px] font-medium text-[rgba(243,242,238,0.72)] transition-colors duration-[180ms] hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+          >
+            {statsSection.handoffLinkLabel}
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

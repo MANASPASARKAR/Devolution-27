@@ -79,7 +79,8 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | OpenGraph share banner | `/assets/branding/og-devolution-27.jpg` | Planned in `config/site.ts` → `SITE_CONFIG.seo` & `app/layout.tsx` | **Missing** |
 | Speaker portraits (full directory) | `/assets/speakers/<slug>.webp` | Planned in `config/speaker-session.ts` (Phase 9) | **Missing** |
 | Job Fair company logos (full directory) | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
-| Sponsor logos | `/assets/sponsors/<sponsor>.svg` | `config/site.ts` → `SITE_CONFIG.sponsors.items[]` (`showSampleSponsors`) | **Missing (hidden by default)** |
+| Final CTA backdrop (optional) | `/gdg-mitwpu/public/assets/bg.jpeg` (2752×1536 dark geometric texture) | `config/home.ts` → `HOME_CONFIG.finalCta.backgroundImageUrl`, `isTemporaryBackdrop` | **Temp monochrome backdrop** |
+| Sponsor logos (tiered grid) | `/assets/sponsors/<sponsor>.svg` | `config/sponsors.ts` → `SPONSORS_CONFIG.items[]` (`showSection`, `showSampleSlots`) | **Neutral temporary sample slots active** |
 
 ---
 
@@ -156,10 +157,11 @@ hero: {
 ```
 
 ### 3.4 Official Sponsors
-Sponsors are hidden by default (`showSampleSponsors: false` and `items: []`) to prevent accidental display of placeholder companies. When sponsors confirm:
+Homepage sponsors and partner tiers are now centralized in [`config/sponsors.ts`](./config/sponsors.ts) (`SPONSORS_CONFIG`). Neutral sample placeholder slots are shown during frontend review (`showSampleSlots: true`) with an explicit notice stating no real companies are confirmed. When sponsors confirm:
 
 1. Place transparent dark-background-safe SVG/PNG logos under `public/assets/sponsors/`.
-2. Add confirmed entries inside `SITE_CONFIG.sponsors.items` in [`config/site.ts`](./config/site.ts) with `isPlaceholder: false`.
+2. Update `SPONSORS_CONFIG.items[]` with official names, `logoUrl`, `logoAlt`, `websiteUrl`, and `isPlaceholder: false` (and set `showSampleSlots: false` before public launch).
+3. Update `SPONSORS_CONFIG.sideNote` and remove or revise `sampleNotice` once confirmed partners are live.
 
 ### 3.5 Official Logos (GDG & Devolution)
 To replace the GDG brackets or full mark, overwrite the PNGs at the same paths (`/assets/gdg-logo-left.png`, `/assets/gdg-logo-right.png`, `/assets/gdg-logo.png`) keeping their transparent backgrounds and matching aspect ratios (`294×346` for brackets, `599×346` for full mark).

@@ -335,6 +335,10 @@ body ::selection {
     transition: none !important;
   }
 
+  .schedule-progress-rail {
+    stroke-dashoffset: 0 !important;
+  }
+
   .exp-cta-arrow,
   .exp-media-img,
   .gal-plate-img,

@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/config/site";
 import { ArrowUpRightIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/Icons";
-
-const MASTER_EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
+import { FooterEventsList } from "./FooterEventsList";
 
 export function Footer() {
   const { edition, organizer, event, contact, footerColumns, socials, assets } =
@@ -11,8 +10,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[rgba(243,242,238,0.16)] bg-[#090909] text-[#F3F2EE]">
-      <div className="mx-auto max-w-[1200px] px-6 py-16 md:px-8 md:py-20">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.35fr] lg:gap-10">
+      <div className="mx-auto max-w-[1200px] px-5 py-16 sm:px-6 md:px-8 md:py-20">
+        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_1fr_1.35fr] lg:gap-10">
           {/* Column 1: Brand & Edition */}
           <div className="space-y-4">
             <Link
@@ -46,7 +45,30 @@ export function Footer() {
 
             <div className="space-y-1 pt-1 text-[13px] leading-5 text-[rgba(243,242,238,0.62)]">
               <p className="tabular-nums text-[#F3F2EE]">{event.datesLabel}</p>
+              <p className="tabular-nums text-[rgba(243,242,238,0.56)]">
+                {event.timeRange}
+              </p>
               <p>{event.venueShort}</p>
+            </div>
+
+            <div className="border-t border-[rgba(243,242,238,0.08)] pt-3 text-[12px] text-[rgba(243,242,238,0.54)]">
+              <p className="mb-1.5 font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.42)]">
+                PREVIOUS EDITION · {edition.previousEditionName.toUpperCase()}
+              </p>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                <Link
+                  href="/#recap"
+                  className="text-[rgba(243,242,238,0.68)] transition-colors hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                >
+                  Recap preview
+                </Link>
+                <Link
+                  href="/#gallery"
+                  className="text-[rgba(243,242,238,0.68)] transition-colors hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                >
+                  Archive gallery
+                </Link>
+              </div>
             </div>
           </div>
 
@@ -59,7 +81,6 @@ export function Footer() {
                   <Link
                     href={item.href}
                     className="text-[rgba(243,242,238,0.62)] transition-colors duration-[180ms] hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-                    style={{ transitionTimingFunction: MASTER_EASE }}
                   >
                     {item.label}
                   </Link>
@@ -68,30 +89,24 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Events & Registration */}
+          {/* Column 3: Events & Registration (gracefully guards unbuilt routes) */}
           <div className="space-y-3.5">
             <h2 className="text-[14px] font-medium text-[#F3F2EE]">Events</h2>
-            <ul className="space-y-2.5 text-[14px]">
-              {footerColumns.events.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    prefetch={item.status !== "coming-soon"}
-                    className="text-[rgba(243,242,238,0.62)] transition-colors duration-[180ms] hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-                    style={{ transitionTimingFunction: MASTER_EASE }}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <FooterEventsList items={footerColumns.events} />
           </div>
 
           {/* Column 4: Contact & Socials */}
           <div className="space-y-3.5">
             <h2 className="text-[14px] font-medium text-[#F3F2EE]">Contact</h2>
             <div className="space-y-1.5 text-[14px] leading-5 text-[rgba(243,242,238,0.62)]">
-              <p className="break-words text-[#F3F2EE]">{contact.email}</p>
+              <p className="break-words text-[#F3F2EE]">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="transition-colors hover:text-[#4384F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                >
+                  {contact.email}
+                </a>
+              </p>
               <p className="tabular-nums">{contact.phone}</p>
               <p>{contact.officeNote}</p>
             </div>
@@ -109,7 +124,6 @@ export function Footer() {
                         social.isPlaceholder ? " — placeholder link" : ""
                       }`}
                       className="inline-flex items-center gap-1.5 rounded-lg border border-[rgba(243,242,238,0.16)] bg-[#111111] px-2.5 py-1.5 text-[12px] leading-4 text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)] hover:text-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-                      style={{ transitionTimingFunction: MASTER_EASE }}
                     >
                       {social.platform === "linkedin" ? (
                         <LinkedInIcon className="h-3.5 w-3.5" />
@@ -126,13 +140,16 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Hairline Meta Row */}
+        {/* Bottom Hairline Meta & Copyright Row */}
         <div className="mt-14 flex flex-col gap-3 border-t border-[rgba(243,242,238,0.08)] pt-6 text-[12px] leading-4 tracking-[0.02em] text-[rgba(243,242,238,0.62)] sm:flex-row sm:items-center sm:justify-between">
-          <p>{organizer.fullAttribution}</p>
+          <p>
+            © {edition.year} {organizer.name} · {organizer.institution},{" "}
+            {organizer.city}
+          </p>
           <p>
             {SITE_CONFIG.dataStatus === "provisional"
               ? "Frontend preview · Provisional details pending official confirmation"
-              : `${edition.name} · ${edition.year}`}
+              : `${edition.name} · Official Edition`}
           </p>
         </div>
       </div>

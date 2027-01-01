@@ -51,7 +51,7 @@ export default function Navbar({
       return () => window.cancelAnimationFrame(clearRaf);
     }
 
-    const sectionIds = ["about", "stats", "schedule"];
+    const sectionIds = ["about", "schedule", "stats", "sponsors"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -144,13 +144,14 @@ export default function Navbar({
       return;
     }
 
-    // Smooth-scroll home anchor when already on "/"
-    if (pathname === "/" && item.href === "/#about") {
-      const target = document.getElementById("about");
+    // Smooth-scroll home anchors when already on "/"
+    if (pathname === "/" && (item.href === "/#about" || item.href === "/#schedule")) {
+      const targetId = item.href.replace("/#", "");
+      const target = document.getElementById(targetId);
       if (target) {
         event.preventDefault();
         target.scrollIntoView({ behavior: "smooth" });
-        setActiveHash("/#about");
+        setActiveHash(item.href);
       }
     }
   };
