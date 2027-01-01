@@ -2,6 +2,8 @@ import AboutSection from "@/components/home/AboutSection";
 import DesktopPreloader from "@/components/home/DesktopPreloader";
 import EventExperiencesSection from "@/components/home/EventExperiencesSection";
 import EventStatsSection from "@/components/home/EventStatsSection";
+import InteractiveGallerySection from "@/components/home/InteractiveGallerySection";
+import PreviousEditionRecapSection from "@/components/home/PreviousEditionRecapSection";
 import ScrollStreamSection from "@/components/home/ScrollStreamSection";
 import { Footer } from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -21,6 +23,8 @@ export default function Home() {
         <ScrollStreamSection />
         <AboutSection />
         <EventExperiencesSection />
+        <PreviousEditionRecapSection />
+        <InteractiveGallerySection />
         <EventStatsSection />
       </main>
       <Footer />

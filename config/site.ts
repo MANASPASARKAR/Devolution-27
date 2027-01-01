@@ -251,11 +251,19 @@ export const SITE_CONFIG: SiteConfig = {
       { label: "Sponsors", href: "/#sponsors" },
     ],
     events: [
-      { label: "Hackathon", href: "/hackathon" },
-      { label: "Hackathon registration", href: "/hackathon/register" },
-      { label: "Speakers & Sessions", href: "/speaker-session" },
-      { label: "Session registration", href: "/speaker-session/register" },
-      { label: "Job Fair", href: "/job-fair" },
+      { label: "Hackathon", href: "/hackathon", status: "ready" },
+      { label: "Hackathon registration", href: "/hackathon/register", status: "ready" },
+      {
+        label: "Speakers & Sessions",
+        href: "/speaker-session",
+        status: "coming-soon",
+      },
+      {
+        label: "Session registration",
+        href: "/speaker-session/register",
+        status: "coming-soon",
+      },
+      { label: "Job Fair", href: "/job-fair", status: "coming-soon" },
     ],
   },
   sponsors: {

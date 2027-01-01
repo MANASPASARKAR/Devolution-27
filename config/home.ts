@@ -274,9 +274,9 @@ export const HOME_CONFIG: HomeConfig = {
       eyebrow: "Previous edition · Devolution '26",
       heading: "Built on a community that shows up and ships.",
       description:
-        "Devolution '26 set the foundation across MIT-WPU. Recap video and verified archive photographs from the previous edition will appear in the upcoming gallery section.",
-      ctaLabel: "See event numbers",
-      ctaHref: "#stats",
+        "Devolution '26 set the foundation across MIT-WPU. Explore the recap film showcase and temporary contact-sheet gallery from our previous edition below.",
+      ctaLabel: "Watch '26 recap",
+      ctaHref: "#recap",
     },
   },
   experiencesSection: {
@@ -302,8 +302,8 @@ export const HOME_CONFIG: HomeConfig = {
         status: "ready",
         accent: "red",
         artworkVariant: "hackathon-blueprint",
-        backgroundImageUrl: "",
-        backgroundImageAlt: "Hackathon workspace backdrop at MIT-WPU",
+        backgroundImageUrl: "/gdg-mitwpu/public/assets/gallery/DSC07386.JPG",
+        backgroundImageAlt: "Temporary GDG MIT-WPU event photograph showing students collaborating over laptops",
         imageUrl: "",
         imageAlt: "Student teams collaborating during the Devolution Hackathon",
         metadata: [
@@ -334,8 +334,8 @@ export const HOME_CONFIG: HomeConfig = {
         artworkVariant: "speakers-acoustic",
         backgroundImageUrl: "",
         backgroundImageAlt: "Auditorium stage backdrop for Devolution speaker sessions",
-        imageUrl: "",
-        imageAlt: "Keynote speaker addressing students inside the MIT-WPU auditorium",
+        imageUrl: "/gdg-mitwpu/public/events/embark/photo-1.jpg",
+        imageAlt: "Temporary GDG MIT-WPU photograph showing a panel discussion on stage",
         speakerPortraits: [
           {
             id: "speaker-slot-1",
@@ -387,8 +387,8 @@ export const HOME_CONFIG: HomeConfig = {
           "The Job Fair overview page (/job-fair) is scheduled for an upcoming phase. Confirmed participating companies and Day 2 booth details will appear once finalized.",
         accent: "green",
         artworkVariant: "jobfair-network",
-        backgroundImageUrl: "",
-        backgroundImageAlt: "Campus hiring floor backdrop for Devolution Job Fair",
+        backgroundImageUrl: "/gdg-mitwpu/public/events/devolution/photo-2.jpg",
+        backgroundImageAlt: "Temporary GDG MIT-WPU event photograph showing students browsing booths",
         imageUrl: "",
         imageAlt: "Students speaking with hiring teams at the Devolution Job Fair",
         companyLogos: [
@@ -428,14 +428,16 @@ export const HOME_CONFIG: HomeConfig = {
    * Replace `type: "image"` and populate `imageUrl` to swap in real photography.
    */
   cards: [
-    // 1. Top far-left foreground hero (fast 1.55x, z: 5)
+    // 1. Top far-left foreground hero (fast 1.55x, z: 5) — temporary GDG MIT-WPU photo
     {
       id: "opening-keynote",
       indexLabel: "[01]",
       category: "Keynote",
       title: "Opening Keynote",
       accent: "blue",
-      type: "graphic",
+      type: "image",
+      imageUrl: "/gdg-mitwpu/public/events/devolution/photo-3.jpg",
+      imageAlt: "Temporary GDG MIT-WPU preview showing a speaker before the chapter banner",
       icon: "keynote",
       desktop: {
         anchor: "left",
@@ -488,14 +490,16 @@ export const HOME_CONFIG: HomeConfig = {
         z: 2,
       },
     },
-    // 3. Top mid-right (1.05x, z: 3)
+    // 3. Top mid-right (1.05x, z: 3) — temporary GDG MIT-WPU photo
     {
       id: "guest-speaker",
       indexLabel: "[03]",
       category: "Speaker",
       title: "Guest Speaker",
       accent: "red",
-      type: "graphic",
+      type: "image",
+      imageUrl: "/gdg-mitwpu/public/assets/gallery/DSC08773.JPG",
+      imageAlt: "Temporary GDG MIT-WPU preview showing two speakers in discussion",
       icon: "speaker",
       desktop: {
         anchor: "right",
@@ -518,14 +522,16 @@ export const HOME_CONFIG: HomeConfig = {
         z: 3,
       },
     },
-    // 4. Top far-right (0.75x, z: 2)
+    // 4. Top far-right (0.75x, z: 2) — temporary GDG MIT-WPU campus photo
     {
       id: "mit-wpu-campus",
       indexLabel: "[04]",
       category: "Venue",
       title: "MIT-WPU Campus",
       accent: "green",
-      type: "graphic",
+      type: "image",
+      imageUrl: "/gdg-mitwpu/public/assets/g1.jpg",
+      imageAlt: "Temporary preview showing the MIT-WPU campus facade with GDG banner",
       icon: "venue",
       desktop: {
         anchor: "right",
@@ -548,14 +554,16 @@ export const HOME_CONFIG: HomeConfig = {
         z: 2,
       },
     },
-    // 5. Mid-left flank tucked beneath #1 (0.70x, z: 2)
+    // 5. Mid-left flank tucked beneath #1 (0.70x, z: 2) — temporary GDG MIT-WPU photo
     {
       id: "live-hackathon",
       indexLabel: "[05]",
       category: "Format",
       title: "Live Hackathon",
       accent: "red",
-      type: "graphic",
+      type: "image",
+      imageUrl: "/gdg-mitwpu/public/events/embark/photo-3.jpg",
+      imageAlt: "Temporary GDG MIT-WPU preview showing developers collaborating on laptops",
       icon: "hackathon",
       desktop: {
         anchor: "left",
@@ -728,14 +736,16 @@ export const HOME_CONFIG: HomeConfig = {
         z: 2,
       },
     },
-    // 11. Bottom far-right overlapping #10 (medium 1.15x, z: 4)
+    // 11. Bottom far-right overlapping #10 (medium 1.15x, z: 4) — temporary GDG MIT-WPU photo
     {
       id: "workshops",
       indexLabel: "[11]",
       category: "Session",
       title: "Workshops",
       accent: "green",
-      type: "graphic",
+      type: "image",
+      imageUrl: "/gdg-mitwpu/public/events/other-events/photo-1.jpg",
+      imageAlt: "Temporary GDG MIT-WPU preview showing a hands-on computer lab workshop",
       icon: "workshops",
       desktop: {
         anchor: "right",

@@ -17,6 +17,12 @@ public/assets/
 ├── gdg-logo-right.png          # Existing (294×346 PNG) — Right bracket (Preloader, Navbar, Footer)
 ├── icon-192.png                # Existing (192×192 PNG) — App icon / manifest
 ├── icon-512.png                # Existing (512×512 PNG) — App icon / manifest
+├── image1.png                  # Unused DUMMY (1170×780 PNG, 1.5 MB) — Retained on disk; no longer referenced
+├── image2.png                  # Unused DUMMY (1974×2960 PNG, 4.0 MB) — Retained on disk; no longer referenced
+├── image3.png                  # Unused DUMMY (2070×1380 PNG, 1.9 MB) — Retained on disk; no longer referenced
+├── image4.png                  # Unused DUMMY (1074×806 PNG, 1.1 MB) — Retained on disk; no longer referenced
+├── image5.png                  # Unused DUMMY (1170×780 PNG, 1.1 MB) — Retained on disk; no longer referenced
+├── video1.mp4                  # TEMP preview clip (1280×720 H.264/AAC, 26.7s, 6.0 MB) — Not verified '26 film
 ├── branding/                   # Planned — Devolution '27 wordmark / OpenGraph banner
 ├── home/                       # Planned — Optional hero backdrop & floating-card photography
 ├── gallery/
@@ -26,13 +32,19 @@ public/assets/
 ├── speakers/                   # Planned — Speaker portraits (4:5 aspect ratio)
 ├── companies/                  # Planned — Official Job Fair company logos (SVG/PNG)
 └── sponsors/                   # Planned — Official sponsor logos (SVG/PNG, dark-bg safe)
+
+public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only; leave untouched)
+├── public/assets/              # Campus photos (g1.jpg, g2.jpeg), gallery/ (DSC*.JPG, DSCN*.JPG, IMG_7862.JPG)
+└── public/events/              # Event folders (devolution/, embark/, other-events/, shubharambh/)
 ```
 
 > Do not commit fabricated event photographs, stock speaker headshots disguised as real speakers, or unconfirmed sponsor logos.
 
 ---
 
-## 2. Asset-to-Config Mapping (Current Phase 4 State)
+## 2. Asset-to-Config Mapping (Current Temporary Media Integration)
+
+> All photographs from `public/gdg-mitwpu/` and `/assets/video1.mp4` are **temporary preview assets**. They are NOT verified official footage or final archive selections from Devolution '26. Replace them before public launch without modifying presentation components.
 
 | Asset Slot | File Path | Config File & Property | Status |
 | --- | --- | --- | --- |
@@ -40,19 +52,31 @@ public/assets/
 | Full GDG logo | `/assets/gdg-logo.png` | `config/site.ts` → `SITE_CONFIG.assets.gdgLogoFull` | **Present** |
 | Web/PWA icons | `/assets/icon-192.png`, `/assets/icon-512.png` | `config/site.ts` → `SITE_CONFIG.assets.icon192`, `icon512` (used by `app/layout.tsx` & `app/manifest.ts`) | **Present** |
 | Hero background image (optional) | `/assets/home/hero-bg.webp` | `config/home.ts` → `HOME_CONFIG.hero.backgroundImageUrl` | **Optional / Empty** |
-| Floating stream card images (11 slots) | `/assets/home/card-<id>.webp` | `config/home.ts` → `HOME_CONFIG.cards[i].type`, `imageUrl`, `imageAlt` | **Fallback SVG active** |
-| Event Experience — Hackathon backdrop (optional) | `/assets/home/hackathon-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
-| Event Experience — Hackathon feature visual | `/assets/home/hackathon-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].imageUrl`, `imageAlt` | **Fallback SVG (`hackathon-blueprint`) active** |
-| Event Experience — Speakers backdrop (optional) | `/assets/home/speakers-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
-| Event Experience — Speakers feature visual | `/assets/home/speakers-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].imageUrl`, `imageAlt` | **Fallback SVG (`speakers-acoustic`) active** |
-| Event Experience — Speaker portrait previews (3 slots) | `/assets/speakers/speaker-01.webp` … `speaker-03.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].speakerPortraits[i].imageUrl`, `imageAlt`, `name`, `role`, `isPlaceholder` | **Fallback frame active** |
-| Event Experience — Job Fair backdrop (optional) | `/assets/home/job-fair-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
-| Event Experience — Job Fair feature visual | `/assets/home/job-fair-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].imageUrl`, `imageAlt` | **Fallback SVG (`jobfair-network`) active** |
-| Event Experience — Job Fair company logo slots (6 slots) | `/assets/companies/<company>.svg` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].companyLogos[i].logoUrl`, `logoAlt`, `name`, `isPlaceholder` | **Fallback `PARTNER TBA` active** |
+| Floating card `[01]` Opening Keynote | `/gdg-mitwpu/public/events/devolution/photo-3.jpg` (1024×682) | `config/home.ts` → `HOME_CONFIG.cards[0].imageUrl` | **Temp preview photo** |
+| Floating card `[03]` Guest Speaker | `/gdg-mitwpu/public/assets/gallery/DSC08773.JPG` (1600×1067) | `config/home.ts` → `HOME_CONFIG.cards[2].imageUrl` | **Temp preview photo** |
+| Floating card `[04]` MIT-WPU Campus | `/gdg-mitwpu/public/assets/g1.jpg` (720×1280 portrait) | `config/home.ts` → `HOME_CONFIG.cards[3].imageUrl` | **Temp preview photo** |
+| Floating card `[05]` Live Hackathon | `/gdg-mitwpu/public/events/embark/photo-3.jpg` (1280×853) | `config/home.ts` → `HOME_CONFIG.cards[4].imageUrl` | **Temp preview photo** |
+| Floating card `[11]` Workshops | `/gdg-mitwpu/public/events/other-events/photo-1.jpg` (1024×770) | `config/home.ts` → `HOME_CONFIG.cards[10].imageUrl` | **Temp preview photo** |
+| Floating cards `[02]`, `[06]`–`[10]` | Custom wireframe SVGs (`type: "graphic"`) | `config/home.ts` → `HOME_CONFIG.cards[i].icon` | **SVG artwork retained** |
+| Event Experience — Hackathon backdrop | `/gdg-mitwpu/public/assets/gallery/DSC07386.JPG` (1600×1067) | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].backgroundImageUrl` | **Temp preview (blueprint SVG preserved)** |
+| Event Experience — Hackathon feature visual | `/assets/home/hackathon-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].imageUrl` | **Fallback SVG (`hackathon-blueprint`) retained** |
+| Event Experience — Speakers feature visual | `/gdg-mitwpu/public/events/embark/photo-1.jpg` (1024×553) | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].imageUrl` | **Temp preview (`speakers-acoustic` SVG fallback retained)** |
+| Event Experience — Speaker portrait previews (3 slots) | `/assets/speakers/<slug>.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].speakerPortraits[i]` | **Honest SVG fallback busts (all 3 TBA)** |
+| Event Experience — Job Fair backdrop | `/gdg-mitwpu/public/events/devolution/photo-2.jpg` (1024×682) | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].backgroundImageUrl` | **Temp preview (network SVG + 3×2 lattice preserved)** |
+| Event Experience — Job Fair company logo slots (6 slots) | `/assets/companies/<company>.svg` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].companyLogos[i]` | **Fallback `PARTNER TBA` active** |
+| Recap video poster | `/gdg-mitwpu/public/events/embark/photo-2.jpg` (1024×682) | `config/gallery.ts` → `GALLERY_CONFIG.recap.posterUrl`, `isTemporaryPoster` | **Temp preview poster** |
+| Recap video (local lazy-loaded) | `/assets/video1.mp4` (1280×720 H.264/AAC, 26.7s, 6.0 MB) | `config/gallery.ts` → `GALLERY_CONFIG.recap.sourceType`, `localVideoPath`, `isTemporaryVideo` | **Temp playable video (not verified '26 film)** |
+| Gallery plate `01` (Community) | `/gdg-mitwpu/public/assets/gallery/DSC08770.JPG` (1600×1067) | `config/gallery.ts` → `GALLERY_CONFIG.items[0]` | **Temp preview asset** |
+| Gallery plate `02` (Campus portrait) | `/gdg-mitwpu/public/assets/g2.jpeg` (960×1280) | `config/gallery.ts` → `GALLERY_CONFIG.items[1]` | **Temp preview asset** |
+| Gallery plate `03` (Hackathon) | `/gdg-mitwpu/public/assets/gallery/DSC08134.JPG` (1600×1067) | `config/gallery.ts` → `GALLERY_CONFIG.items[2]` | **Temp preview asset** |
+| Gallery plate `04` (Networking) | `/gdg-mitwpu/public/assets/gallery/IMG_7862.JPG` (1600×1067) | `config/gallery.ts` → `GALLERY_CONFIG.items[3]` | **Temp preview asset** |
+| Gallery plate `05` (Archive) | `/gdg-mitwpu/public/assets/gallery/DSCN3399.JPG` (1600×1200) | `config/gallery.ts` → `GALLERY_CONFIG.items[4]` | **Temp preview asset** |
+| Gallery plate `06` (Workshops) | `/gdg-mitwpu/public/assets/gallery/DSC07213.JPG` (1600×1067) | `config/gallery.ts` → `GALLERY_CONFIG.items[5]` | **Temp preview asset** |
+| Gallery plate `07` (Community) | `/gdg-mitwpu/public/assets/gallery/DSCN3363.JPG` (1600×1200) | `config/gallery.ts` → `GALLERY_CONFIG.items[6]` | **Temp preview asset** |
+| Gallery plate `08` (Demos) | `/gdg-mitwpu/public/events/devolution/photo-4.jpg` (1024×682) | `config/gallery.ts` → `GALLERY_CONFIG.items[7]` | **Temp preview asset** |
+| Gallery plate `09` (Details portrait) | `/gdg-mitwpu/public/events/other-events/photo-2.jpg` (770×1024) | `config/gallery.ts` → `GALLERY_CONFIG.items[8]` | **Temp preview asset** |
+| Unused legacy dummy images | `/assets/image1.png`–`/assets/image5.png` | None (replaced in configs; retained on disk pending approval) | **Unreferenced** |
 | OpenGraph share banner | `/assets/branding/og-devolution-27.jpg` | Planned in `config/site.ts` → `SITE_CONFIG.seo` & `app/layout.tsx` | **Missing** |
-| Devolution '26 recap video | `/assets/videos/devolution-26-recap.mp4` (or external URL) | Planned in `config/home.ts` (Phase 5) | **Missing** |
-| Devolution '26 recap poster | `/assets/videos/devolution-26-poster.webp` | Planned in `config/home.ts` (Phase 5) | **Missing** |
-| Devolution '26 gallery photos | `/assets/gallery/devolution-26/*.webp` | Planned in `config/gallery.ts` (Phase 5) | **Missing** |
 | Speaker portraits (full directory) | `/assets/speakers/<slug>.webp` | Planned in `config/speaker-session.ts` (Phase 9) | **Missing** |
 | Job Fair company logos (full directory) | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
 | Sponsor logos | `/assets/sponsors/<sponsor>.svg` | `config/site.ts` → `SITE_CONFIG.sponsors.items[]` (`showSampleSponsors`) | **Missing (hidden by default)** |
@@ -184,11 +208,63 @@ All three homepage event showcases read from `HOME_CONFIG.experiencesSection.ite
      ```
 - **Enabling direct navigation later:** When `/job-fair` is implemented, change `status: "coming-soon"` to `status: "ready"`.
 
-### 3.7 Upcoming Recap Video & External Video Hosting (Phase 5)
-When the recap section is implemented in Phase 5, it will support:
-- **Local video:** Place compressed H.264 `.mp4` (and optional `.webm`) in `public/assets/videos/` and set `sourceType: "local"`.
-- **External video (recommended for >20 MB files):** Host on YouTube (unlisted/public) or Vimeo to save repository bandwidth and set `sourceType: "external"` with the embed/video URL.
-- **Poster image:** Save a `16:9` `.webp` or `.jpg` frame under `public/assets/videos/devolution-26-poster.webp`.
+### 3.7 Previous Edition Recap Video & Interactive Gallery (Phase 5)
+
+All recap video and gallery settings live in [`config/gallery.ts`](./config/gallery.ts). No presentation component edits are required to swap photos, captions, or video sources.
+
+#### A. Replacing Gallery Photographs (`GALLERY_CONFIG.items[]`)
+1. Save official Devolution '26 photographs (WebP/AVIF recommended) under `public/assets/gallery/devolution-26/`.
+2. Update each item in `GALLERY_CONFIG.items`:
+   ```ts
+   {
+     id: "plate-01-auditorium",
+     indexLabel: "01",
+     src: "/assets/gallery/devolution-26/keynote-hall.webp",
+     alt: "Keynote hall packed during Devolution '26 at MIT-WPU",
+     caption: "Opening keynote at MIT-WPU Auditorium",
+     detail: "Devolution '26 · Main Auditorium",
+     category: "Keynotes",
+     year: "2026",
+     width: 1600,
+     height: 1066,
+     orientation: "landscape",
+     isTemporaryAsset: false,
+     parallaxOffset: 16,
+     featured: true,
+   }
+   ```
+3. Update `GALLERY_CONFIG.gallerySection.sideNote` and `editorialNoteBody` once all temporary images are replaced.
+
+#### B. Enabling the Recap Video (`GALLERY_CONFIG.recap`)
+- **Option 1 — Local MP4 (recommended `< 20 MB`):**
+  1. Place compressed H.264 `.mp4` (and optional `.webm`) under `public/assets/videos/`.
+  2. Set:
+     ```ts
+     sourceType: "local",
+     localVideoPath: "/assets/videos/devolution-26-recap.mp4",
+     localWebmPath: "/assets/videos/devolution-26-recap.webm",
+     posterUrl: "/assets/videos/devolution-26-poster.webp",
+     isTemporaryPoster: false,
+     isVideoPlaceholder: false,
+     durationLabel: "02:18",
+     ```
+- **Option 2 — External YouTube / Vimeo (recommended `> 20 MB`):**
+  ```ts
+  sourceType: "external",
+  externalVideoUrl: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
+  posterUrl: "/assets/videos/devolution-26-poster.webp",
+  isTemporaryPoster: false,
+  isVideoPlaceholder: false,
+  durationLabel: "02:18",
+  ```
+- **Fallback mode:** Keep `sourceType: "none"` (or leave paths empty) to display the styled fallback slate inside the modal. Videos never autoplay with sound.
+
+#### C. Replacing Temporary Preview Assets Globally
+Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts` and `config/gallery.ts`). Also check `isTemporaryAsset: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
+
+1. Replace the paths and `alt`/`caption`/`detail` strings in `config/home.ts` and `config/gallery.ts`.
+2. Flip `isTemporaryAsset`, `isTemporaryPoster`, and `isTemporaryVideo` to `false` (and update `recapSection` copy and `posterAttribution`).
+3. Only after approval and confirmation that no references remain, remove `public/assets/image1.png`–`image5.png`, `public/assets/video1.mp4`, or `public/gdg-mitwpu/`.
 
 ---
 

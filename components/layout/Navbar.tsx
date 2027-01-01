@@ -213,6 +213,7 @@ export default function Navbar({
                 <Link
                   key={item.label}
                   href={item.href}
+                  prefetch={!isComingSoon}
                   aria-current={isActive ? "page" : undefined}
                   aria-disabled={isComingSoon || undefined}
                   onClick={(event) => handleNavClick(event, item)}
@@ -341,6 +342,7 @@ export default function Navbar({
               <Link
                 key={item.label}
                 href={item.href}
+                prefetch={!isComingSoon}
                 tabIndex={menuOpen ? 0 : -1}
                 aria-current={isActive ? "page" : undefined}
                 onClick={(event) => handleNavClick(event, item)}
