@@ -177,7 +177,7 @@ export const SITE_CONFIG: SiteConfig = {
       label: "Speakers & Sessions",
       href: "/speaker-session",
       matchPrefix: "/speaker-session",
-      status: "coming-soon",
+      status: "ready",
       comingSoonNote:
         "Speakers & Sessions is scheduled for an upcoming build phase.",
     },
