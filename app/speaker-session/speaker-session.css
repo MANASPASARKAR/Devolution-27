@@ -1,0 +1,121 @@
+/* Scoped styles for the Devolution '27 Speakers & Sessions feature (/speaker-session).
+ * Kept isolated beneath .ss-root so styles never leak into other routes.
+ */
+
+.ss-root {
+  --ss-neutral: #090909;
+  --ss-surface: #111111;
+  --ss-cavity: #181818;
+  --ss-on-surface: #f3f2ee;
+  --ss-muted: rgba(243, 242, 238, 0.62);
+  --ss-grid-dot: rgba(243, 242, 238, 0.08);
+  --ss-border: rgba(243, 242, 238, 0.16);
+  --ss-border-soft: rgba(243, 242, 238, 0.08);
+  --ss-border-hover: rgba(243, 242, 238, 0.28);
+  --ss-accent-blue: #4384f3;
+  --ss-ease: cubic-bezier(0.77, 0, 0.175, 1);
+
+  background-color: var(--ss-neutral);
+  color: var(--ss-on-surface);
+  font-family: "Google Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.ss-root ::selection {
+  background-color: rgba(67, 132, 243, 0.35);
+  color: #f3f2ee;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.ss-root) {
+    scroll-behavior: smooth;
+  }
+}
+
+.ss-cavity-dots {
+  background-color: var(--ss-cavity);
+  background-image: radial-gradient(var(--ss-grid-dot) 1px, transparent 1px);
+  background-size: 11px 11px;
+}
+
+.ss-section-anchor {
+  scroll-margin-top: 7.5rem;
+}
+
+.ss-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.ss-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Soft acoustic wave drift for Speakers & Sessions hero signature */
+@keyframes ss-wave-draw {
+  from {
+    stroke-dashoffset: 620;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ss-wave-path {
+  stroke-dasharray: 620;
+  animation: ss-wave-draw 1200ms var(--ss-ease) both;
+}
+
+/* Filter/panel subtle reveal (ends at transform: none to avoid trapping fixed children) */
+@keyframes ss-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ss-panel-enter {
+  animation: ss-fade-up 260ms var(--ss-ease) backwards;
+}
+
+/* Portrait hover lift strictly capped and border-driven */
+.ss-portrait-frame {
+  transition: border-color 220ms var(--ss-ease);
+}
+
+.ss-portrait-art {
+  transition: transform 360ms var(--ss-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ss-speaker-card:hover .ss-portrait-frame {
+    border-color: var(--ss-border-hover);
+  }
+  .ss-speaker-card:hover .ss-portrait-art {
+    transform: scale(1.025);
+  }
+}
+
+.ss-root :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ss-accent-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-wave-path,
+  .ss-panel-enter {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .ss-portrait-art {
+    transition: none !important;
+    transform: none !important;
+  }
+}

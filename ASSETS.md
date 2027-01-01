@@ -89,6 +89,10 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | Hackathon Track — Open Innovation inset | `/gdg-mitwpu/public/assets/gallery/DSC08262.JPG` | `config/hackathon.ts` → `hackathonConfig.tracks[3].imageUrl` | **Temp preview photo (`TrackArtwork` SVG paired)** |
 | Hackathon Track — Cloud & Cybersecurity | Custom inline SVG schematics (`TrackArtwork.tsx`) | `config/hackathon.ts` → `hackathonConfig.tracks[1..2].artworkKey` (optional `imageUrl`) | **SVG artwork active** |
 | Hackathon Registration side photo | `/gdg-mitwpu/public/assets/gallery/DSC07386.JPG` (reused; subtle `18%` opacity behind live squad nodes) | `config/hackathon.ts` → `hackathonConfig.registration.media.sidePhoto` | **Temp preview photo** |
+| Speakers & Sessions hero stage photo | `/gdg-mitwpu/public/events/embark/photo-1.jpg` (1024×553 panel stage) | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.media.heroStagePhoto` | **Temp preview photo** |
+| Speakers & Sessions intro photos | `/gdg-mitwpu/public/assets/gallery/DSC08770.JPG`, `/gdg-mitwpu/public/events/devolution/photo-3.jpg` | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.media.{introAuditoriumPhoto,introSpeakerBannerPhoto}` | **Temp archive photos (not assigned to speakers)** |
+| Speakers & Sessions CTA backdrop | `/gdg-mitwpu/public/assets/bg.jpeg` | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.media.ctaBackdrop` | **Temp monochrome backdrop** |
+| Fictional speaker portraits (8 slots) | Acoustic-ring SVG placeholder frames (`SpeakerPortrait.tsx`) | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.speakers[].portraitUrl` | **Honest SVG placeholders (`isPortraitPlaceholder: true`)** |
 
 ---
 
@@ -279,6 +283,14 @@ All Hackathon page imagery, tracks, problem statements, prize amounts, rules, ti
 - **Dates, venue & contact sync:** Core event dates, venue labels, and email inherit automatically from `SITE_CONFIG` in [`config/site.ts`](./config/site.ts) so `/` and `/hackathon` remain consistent.
 - **Registration preview side photo:** Replace `hackathonConfig.registration.media.sidePhoto` in [`config/hackathon.ts`](./config/hackathon.ts) with an official build-floor image under `public/assets/hackathon/` (or leave `src: ""` to show the clean dot-matrix blueprint and live squad-slot schematic with zero image payload).
 
+### 3.9 Speakers & Sessions Media & Portraits (Phase 9)
+
+All speaker profiles, session listings, stage photography, and social links are centralized in [`config/speaker-session.ts`](./config/speaker-session.ts) (`SPEAKER_SESSION_CONFIG`).
+
+- **Speaker portraits (`4:5` aspect ratio, `800×1000` px WebP recommended, `< 120 KB`):** Place confirmed headshots inside `public/assets/speakers/<slug>.webp`, update `portraitUrl`, `portraitAlt`, `portraitObjectPosition`, and set `isPortraitPlaceholder: false` and `isProvisional: false`. Real GDG member photos are intentionally never assigned to fictional sample profiles.
+- **Stage & environment photos:** Place final auditorium/panel photos under `public/assets/speaker-session/` (or `public/assets/home/`) and update `SPEAKER_SESSION_CONFIG.media.{heroStagePhoto,introAuditoriumPhoto,introSpeakerBannerPhoto,ctaBackdrop}` with `isTemporaryAsset: false`.
+- **Schedule sync:** Dates derive directly from `config/schedule.ts` (`SCHEDULE_CONFIG`) and `config/site.ts` (`SITE_CONFIG`).
+
 #### C. Replacing Temporary Preview Assets Globally
 Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
 
@@ -324,3 +336,4 @@ If loading remote images from external hosts via Next.js `<Image>`, register tho
 - [ ] Official Job Fair company logos and website URLs
 - [ ] Official sponsor logos (dark-background safe) and tiers
 - [ ] Official Hackathon hero, intro, and track photography (`public/assets/hackathon/`) plus downloadable problem statement briefs
+- [ ] Confirmed Devolution '27 speaker identities, bios, `4:5` headshots (`public/assets/speakers/`), and verified session abstracts

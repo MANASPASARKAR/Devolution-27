@@ -355,9 +355,7 @@ export const HOME_CONFIG: HomeConfig = {
         venueLabel: "MIT-WPU Auditorium & Halls",
         ctaLabel: "Explore Sessions",
         href: SITE_CONFIG.routes.speakerSession,
-        status: "coming-soon",
-        comingSoonMessage:
-          "The Speakers & Sessions directory (/speaker-session) is scheduled for an upcoming phase. Speaker lineup and session abstracts will be published here once confirmed.",
+        status: "ready",
         accent: "blue",
         artworkVariant: "speakers-acoustic",
         backgroundImageUrl: "",

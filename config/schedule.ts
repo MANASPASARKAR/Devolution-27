@@ -128,9 +128,7 @@ export const SCHEDULE_CONFIG: ScheduleConfig = {
           speakerOrHost: "Chapter Lead & Keynote Guest (TBA)",
           href: SITE_CONFIG.routes.speakerSession,
           hrefLabel: "Speakers & Sessions",
-          hrefStatus: "coming-soon",
-          comingSoonNote:
-            "The Speakers & Sessions directory (/speaker-session) is scheduled for an upcoming phase.",
+          hrefStatus: "ready",
           isProvisional: true,
         },
         {
@@ -151,9 +149,7 @@ export const SCHEDULE_CONFIG: ScheduleConfig = {
           speakerOrHost: "Guest Speaker · Lineup TBA",
           href: SITE_CONFIG.routes.speakerSession,
           hrefLabel: "View session track",
-          hrefStatus: "coming-soon",
-          comingSoonNote:
-            "Confirmed speaker profiles and session abstracts will appear in /speaker-session.",
+          hrefStatus: "ready",
           isProvisional: true,
         },
         {
@@ -174,9 +170,7 @@ export const SCHEDULE_CONFIG: ScheduleConfig = {
           speakerOrHost: "Cloud Practitioner · Lineup TBA",
           href: SITE_CONFIG.routes.speakerSession,
           hrefLabel: "Speakers & Sessions",
-          hrefStatus: "coming-soon",
-          comingSoonNote:
-            "Session abstracts and speaker details will be published in an upcoming phase.",
+          hrefStatus: "ready",
           isProvisional: true,
         },
         {
