@@ -85,6 +85,37 @@
   animation: ss-fade-up 260ms var(--ss-ease) backwards;
 }
 
+/* Confirmation acoustic checkmark animations */
+@keyframes ss-ring-draw {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ss-mark-draw {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ss-confirm-ring {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: ss-ring-draw 540ms var(--ss-ease) forwards;
+}
+
+.ss-confirm-mark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: ss-mark-draw 360ms var(--ss-ease) 260ms forwards;
+}
+
 /* Portrait hover lift strictly capped and border-driven */
 .ss-portrait-frame {
   transition: border-color 220ms var(--ss-ease);
@@ -110,7 +141,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .ss-wave-path,
-  .ss-panel-enter {
+  .ss-panel-enter,
+  .ss-confirm-ring,
+  .ss-confirm-mark {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

@@ -93,6 +93,7 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | Speakers & Sessions intro photos | `/gdg-mitwpu/public/assets/gallery/DSC08770.JPG`, `/gdg-mitwpu/public/events/devolution/photo-3.jpg` | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.media.{introAuditoriumPhoto,introSpeakerBannerPhoto}` | **Temp archive photos (not assigned to speakers)** |
 | Speakers & Sessions CTA backdrop | `/gdg-mitwpu/public/assets/bg.jpeg` | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.media.ctaBackdrop` | **Temp monochrome backdrop** |
 | Fictional speaker portraits (8 slots) | Acoustic-ring SVG placeholder frames (`SpeakerPortrait.tsx`) | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.speakers[].portraitUrl` | **Honest SVG placeholders (`isPortraitPlaceholder: true`)** |
+| Session registration pass preview photo | `/gdg-mitwpu/public/events/embark/photo-1.jpg` (reused; subtle `16%` opacity) | `config/speaker-session.ts` → `SPEAKER_SESSION_CONFIG.registration.media.sidePhoto` | **Temp preview photo** |
 
 ---
 
@@ -290,6 +291,7 @@ All speaker profiles, session listings, stage photography, and social links are 
 - **Speaker portraits (`4:5` aspect ratio, `800×1000` px WebP recommended, `< 120 KB`):** Place confirmed headshots inside `public/assets/speakers/<slug>.webp`, update `portraitUrl`, `portraitAlt`, `portraitObjectPosition`, and set `isPortraitPlaceholder: false` and `isProvisional: false`. Real GDG member photos are intentionally never assigned to fictional sample profiles.
 - **Stage & environment photos:** Place final auditorium/panel photos under `public/assets/speaker-session/` (or `public/assets/home/`) and update `SPEAKER_SESSION_CONFIG.media.{heroStagePhoto,introAuditoriumPhoto,introSpeakerBannerPhoto,ctaBackdrop}` with `isTemporaryAsset: false`.
 - **Schedule sync:** Dates derive directly from `config/schedule.ts` (`SCHEDULE_CONFIG`) and `config/site.ts` (`SITE_CONFIG`).
+- **Session registration pass preview photo:** Replace `SPEAKER_SESSION_CONFIG.registration.media.sidePhoto` in [`config/speaker-session.ts`](./config/speaker-session.ts) with an official stage image (or set `src: ""` for a pure dot-matrix + acoustic arc preview frame).
 
 #### C. Replacing Temporary Preview Assets Globally
 Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:

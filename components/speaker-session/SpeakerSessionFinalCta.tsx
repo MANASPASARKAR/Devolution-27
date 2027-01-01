@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { SPEAKER_SESSION_CONFIG } from "@/config/speaker-session";
-import { RegistrationNoticeButton } from "./RegistrationNoticeButton";
+import { SITE_CONFIG } from "@/config/site";
 
 export function SpeakerSessionFinalCta() {
   const { cta, identity, media } = SPEAKER_SESSION_CONFIG;
@@ -76,11 +77,12 @@ export function SpeakerSessionFinalCta() {
           </div>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <RegistrationNoticeButton
-              label={cta.registerLabel}
-              variant="primary"
-              className="w-full sm:w-auto"
-            />
+            <Link
+              href={SITE_CONFIG.routes.speakerSessionRegister}
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F3F2EE] px-6 text-[14px] font-medium text-[#090909] transition-colors duration-[180ms] hover:bg-[rgba(243,242,238,0.88)] sm:w-auto"
+            >
+              {cta.registerLabel}
+            </Link>
             <a
               href="#sessions"
               className="inline-flex h-12 w-full items-center justify-center rounded-lg border border-[rgba(243,242,238,0.18)] bg-[#090909] px-6 text-[14px] font-medium text-[#F3F2EE] transition-colors hover:border-[rgba(243,242,238,0.34)] hover:bg-[#111111] sm:w-auto"

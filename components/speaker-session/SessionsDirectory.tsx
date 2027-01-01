@@ -15,7 +15,6 @@ import {
   InfoIcon,
   MapPinIcon,
 } from "@/components/ui/Icons";
-import { RegistrationNoticeButton } from "./RegistrationNoticeButton";
 
 export function SessionsDirectory() {
   const { sessionsSection, sessions, categories, formats } =
@@ -271,12 +270,12 @@ export function SessionsDirectory() {
                       <ArrowRightIcon className="h-3.5 w-3.5" />
                     </Link>
 
-                    <RegistrationNoticeButton
-                      label="Register for session"
-                      sessionTitle={session.title}
-                      futureHref={session.futureRegisterHref}
-                      variant="inline"
-                    />
+                    <Link
+                      href={session.futureRegisterHref}
+                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:text-[#4384F3]"
+                    >
+                      Register for session
+                    </Link>
                   </div>
                 </article>
               );

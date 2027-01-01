@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { SPEAKER_SESSION_CONFIG } from "@/config/speaker-session";
-import { GDG_ACCENTS } from "@/config/site";
+import { GDG_ACCENTS, SITE_CONFIG } from "@/config/site";
 import {
   ensureGsapPlugins,
   GSAP_EASE,
@@ -12,7 +13,6 @@ import {
   prefersReducedMotion,
 } from "@/components/animations";
 import { ArrowDownIcon } from "@/components/ui/Icons";
-import { RegistrationNoticeButton } from "./RegistrationNoticeButton";
 
 /**
  * Distinct conference-style Speakers & Sessions hero.
@@ -231,11 +231,12 @@ export function SpeakerSessionHero() {
               >
                 {hero.secondaryCtaLabel}
               </a>
-              <RegistrationNoticeButton
-                label={hero.registerCtaLabel}
-                variant="inline"
-                className="px-1"
-              />
+              <Link
+                href={SITE_CONFIG.routes.speakerSessionRegister}
+                className="inline-flex items-center gap-1.5 px-1 text-[13px] font-medium text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:text-[#4384F3]"
+              >
+                {hero.registerCtaLabel}
+              </Link>
             </div>
           </div>
         </div>

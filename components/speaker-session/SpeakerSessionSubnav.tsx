@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { SPEAKER_SESSION_CONFIG } from "@/config/speaker-session";
-import { RegistrationNoticeButton } from "./RegistrationNoticeButton";
+import { SITE_CONFIG } from "@/config/site";
 
 export function SpeakerSessionSubnav() {
   const { subnav, hero } = SPEAKER_SESSION_CONFIG;
@@ -63,7 +64,12 @@ export function SpeakerSessionSubnav() {
         </div>
 
         <div className="hidden md:block">
-          <RegistrationNoticeButton label={hero.registerCtaLabel} variant="inline" />
+          <Link
+            href={SITE_CONFIG.routes.speakerSessionRegister}
+            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:text-[#4384F3]"
+          >
+            {hero.registerCtaLabel}
+          </Link>
         </div>
       </div>
     </nav>

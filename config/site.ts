@@ -264,9 +264,7 @@ export const SITE_CONFIG: SiteConfig = {
       {
         label: "Session registration",
         href: "/speaker-session/register",
-        status: "coming-soon",
-        comingSoonNote:
-          "Session registration (/speaker-session/register) is scheduled for an upcoming phase.",
+        status: "ready",
       },
       {
         label: "Job Fair",

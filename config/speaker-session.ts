@@ -82,6 +82,58 @@ export interface SessionItem {
   scheduleEntryId?: string;
 }
 
+export interface SessionRegistrationStepConfig {
+  number: 1 | 2 | 3;
+  code: string;
+  label: string;
+  shortLabel: string;
+  title: string;
+  description: string;
+  guidance: string[];
+}
+
+export interface SessionRegistrationConfig {
+  submissionEnabled: false;
+  availabilityLabel: string;
+  demoIdPrefix: string;
+  /** Extensible flag kept false for single-session registration default. */
+  allowMultipleSessions: boolean;
+  academicYears: string[];
+  collectPrn: boolean;
+  requirePrn: boolean;
+  prnLabel: string;
+  prnPlaceholder: string;
+  collectDepartment: boolean;
+  requireDepartment: boolean;
+  departmentLabel: string;
+  departmentPlaceholder: string;
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  steps: SessionRegistrationStepConfig[];
+  consents: {
+    rulesLabel: string;
+    conductLabel: string;
+    demoConsentLabel: string;
+    demoNotice: string;
+  };
+  confirmation: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    disclaimer: string;
+    copyLabel: string;
+    copiedLabel: string;
+    viewSessionLabel: string;
+    browseSessionsLabel: string;
+    homeLabel: string;
+    restartLabel: string;
+  };
+  media: {
+    sidePhoto: MediaAssetRef;
+  };
+}
+
 export interface SpeakerSessionConfig {
   dataStatus: "provisional" | "confirmed";
   identity: {
@@ -147,6 +199,7 @@ export interface SpeakerSessionConfig {
     futureRoutePrefix: string;
     phaseNote: string;
   };
+  registration: SessionRegistrationConfig;
   cta: {
     eyebrow: string;
     line1: string;
@@ -296,6 +349,106 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
     futureRoutePrefix: "/speaker-session/register",
     phaseNote:
       "No registration has been submitted, saved, or used to reserve a seat.",
+  },
+  registration: {
+    submissionEnabled: false,
+    availabilityLabel: "Frontend preview · Not live",
+    demoIdPrefix: "DEMO-SS-",
+    allowMultipleSessions: false,
+    academicYears: [
+      "1st Year",
+      "2nd Year",
+      "3rd Year",
+      "4th Year",
+      "Postgraduate",
+      "Other",
+    ],
+    collectPrn: false,
+    requirePrn: false,
+    prnLabel: "PRN / Student ID",
+    prnPlaceholder: "e.g. 1032240000",
+    collectDepartment: false,
+    requireDepartment: false,
+    departmentLabel: "Department",
+    departmentPlaceholder: "e.g. School of Computer Engineering",
+    eyebrow: "Session pass preview",
+    heading: "Reserve a preview seat.",
+    subtitle:
+      "Pick one provisional talk, workshop, or fireside chat and test the three-step registration flow. All details remain strictly in browser memory.",
+    steps: [
+      {
+        number: 1,
+        code: "STEP 01",
+        label: "Select session",
+        shortLabel: "Session",
+        title: "Choose your session",
+        description:
+          "Filter by day or speaker and select one available session. You can switch your selection anytime before confirmation.",
+        guidance: [
+          "Sessions opened via a direct link (?session=) are validated and preselected automatically.",
+          "Official seat caps and multi-session registration rules will be confirmed before launch.",
+        ],
+      },
+      {
+        number: 2,
+        code: "STEP 02",
+        label: "Your details",
+        shortLabel: "Details",
+        title: "Participant information",
+        description:
+          "Enter your academic and contact details for this individual session registration preview.",
+        guidance: [
+          "Optional PRN and Department fields stay disabled in config/speaker-session.ts until required.",
+          "Only minimal contact fields are requested — nothing is stored in cookies or browser storage.",
+        ],
+      },
+      {
+        number: 3,
+        code: "STEP 03",
+        label: "Review & consent",
+        shortLabel: "Confirm",
+        title: "Review & confirm preview",
+        description:
+          "Verify your selected session and participant details, acknowledge the preview notices, and generate a demo ID.",
+        guidance: [
+          "Use Edit links to update either your chosen session or participant info without losing progress.",
+          "Your DEMO-SS-XXXX identifier is a browser-generated preview value, not an official ticket.",
+        ],
+      },
+    ],
+    consents: {
+      rulesLabel:
+        "I have reviewed the provisional session details, timings, and participation guidelines.",
+      conductLabel:
+        "I agree to uphold the GDG on Campus Code of Conduct and respect speakers and attendees.",
+      demoConsentLabel:
+        "I understand this is a frontend-only demonstration: no seat is reserved and no data is submitted or saved.",
+      demoNotice:
+        "Frontend demonstration only. No backend service, database, email delivery, or seat reservation system is connected. Participant details stay purely in browser memory.",
+    },
+    confirmation: {
+      eyebrow: "Session preview complete",
+      title: "Demo pass generated.",
+      description:
+        "All three steps passed client-side validation. Below is your browser-generated preview reference for the selected session.",
+      disclaimer:
+        "Important: This DEMO-SS identifier is strictly for frontend demonstration. No data was transmitted or stored, and no official seat has been reserved at Devolution '27.",
+      copyLabel: "Copy demo ID",
+      copiedLabel: "Copied",
+      viewSessionLabel: "View session details",
+      browseSessionsLabel: "Browse other sessions",
+      homeLabel: "Return to homepage",
+      restartLabel: "Preview another session",
+    },
+    media: {
+      sidePhoto: {
+        src: "/gdg-mitwpu/public/events/embark/photo-1.jpg",
+        alt: "Panel discussion on stage at a GDG MIT-WPU event (temporary archive photo)",
+        caption: "Main auditorium stage preview (temp asset)",
+        objectPosition: "object-[50%_38%]",
+        isTemporaryAsset: true,
+      },
+    },
   },
   cta: {
     eyebrow: "Save the dates",
@@ -586,8 +739,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Spot common failure modes between hackathon demos and production systems.",
         "Pick sessions and Hackathon tracks tailored to your engineering goals.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=opening-keynote-and-practitioner-panel",
       accent: "yellow",
       isProvisional: true,
@@ -622,8 +775,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Measure retrieval quality separately from generation phrasing.",
         "Apply abstention and fallback paths for unsupported user queries.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=production-ai-systems-and-evaluation",
       accent: "blue",
       isProvisional: true,
@@ -657,8 +810,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Choose rolling vs. canary deploy strategies proportional to team size.",
         "Identify idle resource costs before they compound.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=designing-resilient-cloud-native-backends",
       accent: "red",
       isProvisional: true,
@@ -693,8 +846,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Eliminate unnecessary bundle weight and hydration delays.",
         "Adopt repeatable performance checks inside CI.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=hands-on-web-performance-and-tooling-lab",
       accent: "green",
       isProvisional: true,
@@ -728,8 +881,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Design safe approval and undo UX for irreversible tool actions.",
         "Cap token spend, loop iterations, and timeout budgets cleanly.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=agentic-ai-workflows-with-humans-in-the-loop",
       accent: "blue",
       isProvisional: true,
@@ -762,8 +915,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Threat-model an API endpoint in under ten minutes.",
         "Spot risky transitive dependencies and unverified build scripts.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=practical-appsec-and-supply-chain-hygiene",
       accent: "yellow",
       isProvisional: true,
@@ -796,8 +949,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Prevent thundering-herd retries during downstream hiccups.",
         "Monitor queue lag and saturation before users report errors.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=when-distributed-systems-fail-quietly",
       accent: "red",
       isProvisional: true,
@@ -830,8 +983,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
         "Frame engineering decisions clearly in 3-minute portfolio walkthroughs.",
         "Prepare thoughtful questions for hiring engineers at booth chats.",
       ],
-      registrationAvailable: false,
-      registrationStatusLabel: "Phase 10",
+      registrationAvailable: true,
+      registrationStatusLabel: "Open (preview)",
       futureRegisterHref: "/speaker-session/register?session=portfolios-interviews-and-first-engineering-roles",
       accent: "green",
       isProvisional: true,

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -20,7 +21,6 @@ import {
   LinkedInIcon,
   MapPinIcon,
 } from "@/components/ui/Icons";
-import { RegistrationNoticeButton } from "@/components/speaker-session/RegistrationNoticeButton";
 import { SpeakerPortrait } from "@/components/speaker-session/SpeakerPortrait";
 
 export function generateStaticParams() {
@@ -47,10 +47,63 @@ export async function generateMetadata({
       description: speaker.shortBio,
     };
   }
-  return { title: "Not found" };
+  return {
+    title: "Not found",
+    robots: { index: false, follow: false },
+  };
 }
 
-export default async function SpeakerOrSessionDetailPage({
+function DetailSkeleton() {
+  return (
+    <div
+      aria-label="Loading details"
+      className="mt-8 space-y-10"
+    >
+      <div className="space-y-4 border-b border-[rgba(243,242,238,0.14)] pb-10">
+        <div className="h-5 w-48 rounded-full bg-[#111111]" />
+        <div className="h-12 w-3/4 rounded-lg bg-[#111111]" />
+        <div className="h-6 w-2/3 rounded bg-[#111111]" />
+      </div>
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="space-y-4 lg:col-span-8">
+          <div className="h-44 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111]" />
+          <div className="h-36 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111]" />
+        </div>
+        <div className="h-64 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111] lg:col-span-4" />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Synchronous App Shell wrapper keeping `params` un-awaited above `<Suspense>`
+ * so Next.js 16 Partial Prefetching reuses one instant shell across every slug.
+ */
+export default function SpeakerOrSessionDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <div className="bg-[#090909] py-10 text-[#F3F2EE] md:py-14 lg:py-16">
+      <div className="mx-auto max-w-[1120px] px-5 sm:px-6 md:px-8">
+        <Link
+          href={SITE_CONFIG.routes.speakerSession}
+          className="inline-flex items-center gap-2 text-[13px] text-[rgba(243,242,238,0.62)] transition-colors hover:text-[#F3F2EE]"
+        >
+          <ArrowLeftIcon className="h-4 w-4" />
+          <span>Return to Speakers &amp; Sessions</span>
+        </Link>
+
+        <Suspense fallback={<DetailSkeleton />}>
+          <DetailContent params={params} />
+        </Suspense>
+      </div>
+    </div>
+  );
+}
+
+async function DetailContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -72,16 +125,7 @@ export default async function SpeakerOrSessionDetailPage({
       .slice(0, 3);
 
     return (
-      <div className="bg-[#090909] py-10 text-[#F3F2EE] md:py-14 lg:py-16">
-        <div className="mx-auto max-w-[1120px] px-5 sm:px-6 md:px-8">
-          <Link
-            href={SITE_CONFIG.routes.speakerSession}
-            className="inline-flex items-center gap-2 text-[13px] text-[rgba(243,242,238,0.62)] transition-colors hover:text-[#F3F2EE]"
-          >
-            <ArrowLeftIcon className="h-4 w-4" />
-            <span>Return to Speakers &amp; Sessions</span>
-          </Link>
-
+      <>
           {/* Header */}
           <header className="mt-8 border-b border-[rgba(243,242,238,0.14)] pb-10">
             <div className="flex flex-wrap items-center gap-2.5 text-[12px]">
@@ -215,16 +259,16 @@ export default async function SpeakerOrSessionDetailPage({
                   SESSION REGISTRATION
                 </p>
                 <p className="mt-2 text-[14px] leading-5 text-[rgba(243,242,238,0.68)]">
-                  Pre-wired for Phase 10 registration with automatic session
-                  preselection.
+                  Preview the three-step registration flow with this session
+                  preselected.
                 </p>
-                <RegistrationNoticeButton
-                  label="Register for this session"
-                  sessionTitle={session.title}
-                  futureHref={session.futureRegisterHref}
-                  variant="primary"
-                  className="mt-4 w-full"
-                />
+                <Link
+                  href={session.futureRegisterHref}
+                  className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#F3F2EE] px-6 text-[14px] font-medium text-[#090909] transition-colors duration-[180ms] hover:bg-[rgba(243,242,238,0.88)]"
+                >
+                  <span>Register for this session</span>
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
               </div>
 
               <div className="space-y-4">
@@ -292,8 +336,7 @@ export default async function SpeakerOrSessionDetailPage({
               ))}
             </div>
           </section>
-        </div>
-      </div>
+      </>
     );
   }
 
@@ -306,16 +349,7 @@ export default async function SpeakerOrSessionDetailPage({
     .slice(0, 3);
 
   return (
-    <div className="bg-[#090909] py-10 text-[#F3F2EE] md:py-14 lg:py-16">
-      <div className="mx-auto max-w-[1120px] px-5 sm:px-6 md:px-8">
-        <Link
-          href={`${SITE_CONFIG.routes.speakerSession}#speakers`}
-          className="inline-flex items-center gap-2 text-[13px] text-[rgba(243,242,238,0.62)] transition-colors hover:text-[#F3F2EE]"
-        >
-          <ArrowLeftIcon className="h-4 w-4" />
-          <span>Return to Speaker Directory</span>
-        </Link>
-
+    <>
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
           {/* Portrait Column */}
           <div className="space-y-5 lg:col-span-4">
@@ -442,12 +476,12 @@ export default async function SpeakerOrSessionDetailPage({
                         <span>View session details</span>
                         <ArrowRightIcon className="h-3.5 w-3.5" />
                       </Link>
-                      <RegistrationNoticeButton
-                        label="Register for session"
-                        sessionTitle={ses.title}
-                        futureHref={ses.futureRegisterHref}
-                        variant="inline"
-                      />
+                      <Link
+                        href={ses.futureRegisterHref}
+                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:text-[#4384F3]"
+                      >
+                        Register for session
+                      </Link>
                     </div>
                   </div>
                 ))}
@@ -490,7 +524,6 @@ export default async function SpeakerOrSessionDetailPage({
             ))}
           </div>
         </section>
-      </div>
-    </div>
+    </>
   );
 }
