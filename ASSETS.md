@@ -88,6 +88,7 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | Hackathon Track — AI & ML inset | `/gdg-mitwpu/public/events/other-events/photo-3.jpg` | `config/hackathon.ts` → `hackathonConfig.tracks[0].imageUrl` | **Temp preview photo (`TrackArtwork` SVG paired)** |
 | Hackathon Track — Open Innovation inset | `/gdg-mitwpu/public/assets/gallery/DSC08262.JPG` | `config/hackathon.ts` → `hackathonConfig.tracks[3].imageUrl` | **Temp preview photo (`TrackArtwork` SVG paired)** |
 | Hackathon Track — Cloud & Cybersecurity | Custom inline SVG schematics (`TrackArtwork.tsx`) | `config/hackathon.ts` → `hackathonConfig.tracks[1..2].artworkKey` (optional `imageUrl`) | **SVG artwork active** |
+| Hackathon Registration side photo | `/gdg-mitwpu/public/assets/gallery/DSC07386.JPG` (reused; subtle `18%` opacity behind live squad nodes) | `config/hackathon.ts` → `hackathonConfig.registration.media.sidePhoto` | **Temp preview photo** |
 
 ---
 
@@ -276,6 +277,7 @@ All Hackathon page imagery, tracks, problem statements, prize amounts, rules, ti
 - **Track artwork & inset photos:** Each entry in `hackathonConfig.tracks[]` pairs a bespoke SVG schematic (`artworkKey`) with an optional `imageUrl`. Place `4:3` WebP thumbnails (`~800×600` px) under `public/assets/hackathon/`, set `imageUrl` and `imageAlt`, and set `isTemporaryImage: false`. Leaving `imageUrl` omitted displays the SVG schematic cleanly at full width.
 - **Problem statement PDFs:** Once official problem briefs are published, store them under `public/assets/hackathon/briefs/` (or host externally) and set `documentUrl` and `documentLabel` on each entry in `hackathonConfig.problems[]`.
 - **Dates, venue & contact sync:** Core event dates, venue labels, and email inherit automatically from `SITE_CONFIG` in [`config/site.ts`](./config/site.ts) so `/` and `/hackathon` remain consistent.
+- **Registration preview side photo:** Replace `hackathonConfig.registration.media.sidePhoto` in [`config/hackathon.ts`](./config/hackathon.ts) with an official build-floor image under `public/assets/hackathon/` (or leave `src: ""` to show the clean dot-matrix blueprint and live squad-slot schematic with zero image payload).
 
 #### C. Replacing Temporary Preview Assets Globally
 Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:

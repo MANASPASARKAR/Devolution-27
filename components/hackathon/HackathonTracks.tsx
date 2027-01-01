@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { accentStyles, hackathonConfig } from "@/config/hackathon";
 import { Reveal } from "@/components/animations";
 import { ArrowRightIcon, InfoIcon } from "@/components/ui/Icons";
@@ -276,9 +277,18 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
 
               {/* Related Problem Statements Cross-Links */}
               <div className="border-t border-[rgba(243,242,238,0.08)] pt-5">
-                <h4 className="font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
-                  RELATED SAMPLE BRIEFS
-                </h4>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
+                    RELATED SAMPLE BRIEFS
+                  </h4>
+                  <Link
+                    href={`/hackathon/register?track=${activeTrack.id}`}
+                    className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] hover:text-[#4384F3]"
+                  >
+                    <span>Register for {activeTrack.shortTitle}</span>
+                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {relatedProblems.map((problem) => (
                     <a

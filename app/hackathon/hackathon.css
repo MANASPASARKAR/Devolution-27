@@ -101,6 +101,52 @@
   animation: hk-draw-trace 780ms var(--hk-ease) both;
 }
 
+/* Registration wizard step transitions & confirmation checkmark draw */
+@keyframes hk-step-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hk-step-enter {
+  animation: hk-step-enter 280ms var(--hk-ease) both;
+}
+
+@keyframes hk-check-ring {
+  from {
+    stroke-dashoffset: 180;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hk-check-mark {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.hk-confirm-ring {
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+  animation: hk-check-ring 540ms var(--hk-ease) forwards;
+}
+
+.hk-confirm-mark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: hk-check-mark 360ms var(--hk-ease) 280ms forwards;
+}
+
 .hk-reveal-delay-1 {
   animation-delay: 50ms;
 }
@@ -173,7 +219,10 @@
   .hk-reveal-delay-2,
   .hk-reveal-delay-3,
   .hk-panel-enter,
-  .hk-track-path {
+  .hk-step-enter,
+  .hk-track-path,
+  .hk-confirm-ring,
+  .hk-confirm-mark {
     animation: none !important;
     stroke-dashoffset: 0 !important;
   }

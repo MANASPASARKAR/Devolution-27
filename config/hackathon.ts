@@ -123,21 +123,81 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface RegistrationStepConfig {
+  number: 1 | 2 | 3 | 4;
+  code: string;
+  label: string;
+  shortLabel: string;
+  title: string;
+  description: string;
+  guidance: string[];
+}
+
 export interface RegistrationConfig {
   /** Whether registration is currently accepting real submissions. */
   submissionEnabled: boolean;
+  /** Quiet status label shown in the registration header. */
+  availabilityLabel: string;
+  /** Prefix used when generating client-side demo confirmation IDs. */
+  demoIdPrefix: string;
   /** Whether team size rules have been officially confirmed by organizers. */
   teamSizeConfirmed: boolean;
   /** Configurable allowed team sizes (including the team leader). */
   minTeamSize: number;
   maxTeamSize: number;
   defaultTeamSize: number;
+  /** Explicitly states whether the leader counts toward teamSize. */
+  teamSizeIncludesLeader: boolean;
   /** Label shown alongside the configurable team size selector. */
   teamSizeNote: string;
   /** Provisional academic year choices. */
   academicYears: string[];
   /** Registration fee text until official pricing is announced. */
   registrationFee: string;
+  /** Toggle visibility and requirement for PRN / Student ID (disabled by default). */
+  collectPrn: boolean;
+  requirePrn: boolean;
+  prnLabel: string;
+  prnPlaceholder: string;
+  /** Toggle visibility and requirement for Department (disabled by default). */
+  collectDepartment: boolean;
+  requireDepartment: boolean;
+  departmentLabel: string;
+  departmentPlaceholder: string;
+  /** Team-level GitHub profile or repository URL (enabled optional by default). */
+  collectTeamGithub: boolean;
+  requireTeamGithub: boolean;
+  teamGithubLabel: string;
+  teamGithubPlaceholder: string;
+  teamGithubHint: string;
+  /** Optional individual GitHub URLs per participant (disabled by default). */
+  collectMemberGithub: boolean;
+  requireMemberGithub: boolean;
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  eligibilitySummary: string[];
+  steps: RegistrationStepConfig[];
+  consents: {
+    rulesLabel: string;
+    conductLabel: string;
+    demoConsentLabel: string;
+    demoNotice: string;
+  };
+  confirmation: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    disclaimer: string;
+    copyLabel: string;
+    copiedLabel: string;
+    returnHackathonLabel: string;
+    returnHomeLabel: string;
+    restartLabel: string;
+  };
+  media: {
+    sidePhoto: HackathonMediaRef;
+  };
 }
 
 export interface HackathonConfig {
@@ -1286,12 +1346,15 @@ export const hackathonConfig: HackathonConfig = {
   },
   registration: {
     submissionEnabled: false,
+    availabilityLabel: "Frontend preview · Not live",
+    demoIdPrefix: "DEMO-HK-",
     teamSizeConfirmed: false,
     minTeamSize: 2,
     maxTeamSize: 4,
     defaultTeamSize: 3,
+    teamSizeIncludesLeader: true,
     teamSizeNote:
-      "Allowed team size is provisional and configurable in config/hackathon.ts until official rules are announced.",
+      "Team size includes the team leader. Allowed range (2–4) is provisional and configurable in config/hackathon.ts.",
     academicYears: [
       "1st Year",
       "2nd Year",
@@ -1301,6 +1364,117 @@ export const hackathonConfig: HackathonConfig = {
       "Other",
     ],
     registrationFee: "TBA",
+    collectPrn: false,
+    requirePrn: false,
+    prnLabel: "PRN / Student ID",
+    prnPlaceholder: "e.g. 1032240000",
+    collectDepartment: false,
+    requireDepartment: false,
+    departmentLabel: "Department",
+    departmentPlaceholder: "e.g. School of Computer Engineering",
+    collectTeamGithub: true,
+    requireTeamGithub: false,
+    teamGithubLabel: "Team GitHub profile or repository URL",
+    teamGithubPlaceholder: "https://github.com/your-org/your-repo",
+    teamGithubHint:
+      "Optional. Provide a public GitHub profile or repository link you plan to build in.",
+    collectMemberGithub: false,
+    requireMemberGithub: false,
+    eyebrow: "Team registration preview",
+    heading: "Register your team.",
+    subtitle:
+      "Walk through the four-step Devolution '27 Hackathon enrollment flow. Inputs stay strictly in browser memory for validation testing.",
+    eligibilitySummary: [
+      "Currently enrolled UG / PG students (inter-college policy TBA)",
+      "Valid college photo ID required at Day 1 reporting",
+      "One team per participant across the entire sprint",
+    ],
+    steps: [
+      {
+        number: 1,
+        code: "STEP 01",
+        label: "Team details",
+        shortLabel: "Team",
+        title: "Team details",
+        description:
+          "Name your squad, choose a provisional track, and pick your total team size including the team leader.",
+        guidance: [
+          "Track choices are provisional — you can refine your problem brief once official statements release at kickoff.",
+          "Changing team size later preserves already-typed member records and asks before discarding populated slots.",
+        ],
+      },
+      {
+        number: 2,
+        code: "STEP 02",
+        label: "Team leader",
+        shortLabel: "Leader",
+        title: "Team leader information",
+        description:
+          "Member 1 serves as the primary contact for reporting notices, mentor slots, and submission links.",
+        guidance: [
+          "Use an email address and phone number you check regularly during the event week.",
+          "Every team member must provide a unique email address and phone number across the roster.",
+        ],
+      },
+      {
+        number: 3,
+        code: "STEP 03",
+        label: "Team members",
+        shortLabel: "Members",
+        title: "Additional team members",
+        description:
+          "Complete identical details for every remaining teammate based on your selected team size.",
+        guidance: [
+          "Use the member switcher to jump between teammates — green dots mark completed member records.",
+          "A team-level GitHub URL is optional now and can be swapped before code freeze.",
+        ],
+      },
+      {
+        number: 4,
+        code: "STEP 04",
+        label: "Review & confirm",
+        shortLabel: "Review",
+        title: "Review & consent",
+        description:
+          "Verify your full roster, jump back to edit any section, and confirm acknowledgements to preview your demo ID.",
+        guidance: [
+          "Clicking any Edit action takes you straight to the relevant step without clearing your entered data.",
+          "No data leaves your browser — the generated DEMO-HK-XXXX ID is for preview verification only.",
+        ],
+      },
+    ],
+    consents: {
+      rulesLabel:
+        "I have reviewed the provisional participation rules and eligibility requirements, and understand final guidelines and fees (TBA) will be confirmed prior to kickoff.",
+      conductLabel:
+        "Our team agrees to uphold the GDG on Campus Code of Conduct, originality standards, and campus safety rules.",
+      demoConsentLabel:
+        "I understand this is a frontend-only demonstration: no registration is submitted, saved, or used to reserve an official seat.",
+      demoNotice:
+        "Frontend demonstration only. No backend service, database, email delivery, or payment gateway is connected. All information lives solely in memory for this browser session.",
+    },
+    confirmation: {
+      eyebrow: "Frontend preview complete",
+      title: "Demo registration generated.",
+      description:
+        "Every step passed full client-side validation. Below is a browser-generated preview identifier for your team configuration.",
+      disclaimer:
+        "Important: This is a frontend-only demonstration. No data has been transmitted, saved, or used to register your team or reserve a seat at Devolution '27. Do not treat this DEMO-HK identifier as an official ticket.",
+      copyLabel: "Copy demo ID",
+      copiedLabel: "Copied",
+      returnHackathonLabel: "Return to Hackathon",
+      returnHomeLabel: "Return to homepage",
+      restartLabel: "Start another preview",
+    },
+    media: {
+      sidePhoto: {
+        src: "/gdg-mitwpu/public/assets/gallery/DSC07386.JPG",
+        alt: "Student developers collaborating around laptops in a campus lab (temporary GDG MIT-WPU photo)",
+        caption: "Temporary campus preview · reused from Hackathon hero",
+        objectPosition: "object-[50%_28%]",
+        isTemporaryAsset: true,
+      },
+    },
   },
 };
 
