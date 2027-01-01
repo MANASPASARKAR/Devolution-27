@@ -463,9 +463,22 @@ export default function EventExperiencesSection() {
                 <PanelIndexMeta
                   item={speakers}
                   trailing={
-                    <span className="text-[12px] text-[rgba(243,242,238,0.52)]">
-                      Upcoming page
-                    </span>
+                    speakers.status === "ready" ? (
+                      <span className="inline-flex items-center gap-1.5 text-[12px] text-[rgba(243,242,238,0.72)]">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{
+                            backgroundColor: GDG_ACCENTS[speakers.accent].hex,
+                          }}
+                        />
+                        Live page
+                      </span>
+                    ) : (
+                      <span className="text-[12px] text-[rgba(243,242,238,0.52)]">
+                        Upcoming page
+                      </span>
+                    )
                   }
                 />
 
@@ -551,16 +564,27 @@ export default function EventExperiencesSection() {
                     ))}
                   </dl>
 
-                  <button
-                    type="button"
-                    data-destination={speakers.href}
-                    onClick={() => setPendingNotice(speakers)}
-                    className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-                    style={{ transitionTimingFunction: MASTER_EASE }}
-                  >
-                    <span>{speakers.ctaLabel}</span>
-                    <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
-                  </button>
+                  {speakers.status === "ready" ? (
+                    <Link
+                      href={speakers.href}
+                      className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                      style={{ transitionTimingFunction: MASTER_EASE }}
+                    >
+                      <span>{speakers.ctaLabel}</span>
+                      <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      data-destination={speakers.href}
+                      onClick={() => setPendingNotice(speakers)}
+                      className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                      style={{ transitionTimingFunction: MASTER_EASE }}
+                    >
+                      <span>{speakers.ctaLabel}</span>
+                      <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
+                    </button>
+                  )}
                 </div>
               </div>
             </article>
@@ -577,9 +601,22 @@ export default function EventExperiencesSection() {
                   <PanelIndexMeta
                     item={jobFair}
                     trailing={
-                      <span className="text-[12px] text-[rgba(243,242,238,0.52)]">
-                        Upcoming page
-                      </span>
+                      jobFair.status === "ready" ? (
+                        <span className="inline-flex items-center gap-1.5 text-[12px] text-[rgba(243,242,238,0.72)]">
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 rounded-full"
+                            style={{
+                              backgroundColor: GDG_ACCENTS[jobFair.accent].hex,
+                            }}
+                          />
+                          Live page
+                        </span>
+                      ) : (
+                        <span className="text-[12px] text-[rgba(243,242,238,0.52)]">
+                          Upcoming page
+                        </span>
+                      )
                     }
                   />
 
@@ -677,16 +714,27 @@ export default function EventExperiencesSection() {
 
                   {/* Action Row */}
                   <div className="flex items-center justify-between gap-4 pt-1">
-                    <button
-                      type="button"
-                      data-destination={jobFair.href}
-                      onClick={() => setPendingNotice(jobFair)}
-                      className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
-                      style={{ transitionTimingFunction: MASTER_EASE }}
-                    >
-                      <span>{jobFair.ctaLabel}</span>
-                      <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
-                    </button>
+                    {jobFair.status === "ready" ? (
+                      <Link
+                        href={jobFair.href}
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                        style={{ transitionTimingFunction: MASTER_EASE }}
+                      >
+                        <span>{jobFair.ctaLabel}</span>
+                        <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        data-destination={jobFair.href}
+                        onClick={() => setPendingNotice(jobFair)}
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-[rgba(243,242,238,0.20)] bg-[#090909] px-5 text-[14px] font-medium text-[#F3F2EE] transition-colors duration-[180ms] after:absolute after:inset-0 hover:border-[rgba(243,242,238,0.34)] hover:bg-[#181818] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4384F3]"
+                        style={{ transitionTimingFunction: MASTER_EASE }}
+                      >
+                        <span>{jobFair.ctaLabel}</span>
+                        <ArrowRightIcon className="exp-cta-arrow h-4 w-4" />
+                      </button>
+                    )}
                     <span className="font-mono text-[11px] tracking-[0.04em] text-[rgba(243,242,238,0.42)]">
                       {jobFair.href}
                     </span>

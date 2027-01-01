@@ -323,9 +323,7 @@ export const SCHEDULE_CONFIG: ScheduleConfig = {
           speakerOrHost: "Participating Hiring Partners (TBA)",
           href: SITE_CONFIG.routes.jobFair,
           hrefLabel: "Job Fair overview",
-          hrefStatus: "coming-soon",
-          comingSoonNote:
-            "The Job Fair overview page (/job-fair) is scheduled for an upcoming phase.",
+          hrefStatus: "ready",
           gitAction: "fork",
           isProvisional: true,
         },
@@ -390,9 +388,7 @@ export const SCHEDULE_CONFIG: ScheduleConfig = {
           speakerOrHost: "Recruiters & Engineering Managers (TBA)",
           href: SITE_CONFIG.routes.jobFair,
           hrefLabel: "Job Fair overview",
-          hrefStatus: "coming-soon",
-          comingSoonNote:
-            "Confirmed participating companies and Day 2 booth details will appear in /job-fair.",
+          hrefStatus: "ready",
           gitAction: "merge",
           isProvisional: true,
         },

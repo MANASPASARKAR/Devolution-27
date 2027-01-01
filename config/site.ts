@@ -183,8 +183,7 @@ export const SITE_CONFIG: SiteConfig = {
       label: "Job Fair",
       href: "/job-fair",
       matchPrefix: "/job-fair",
-      status: "coming-soon",
-      comingSoonNote: "Job Fair is scheduled for an upcoming build phase.",
+      status: "ready",
     },
     {
       label: "Schedule",
@@ -269,8 +268,7 @@ export const SITE_CONFIG: SiteConfig = {
       {
         label: "Job Fair",
         href: "/job-fair",
-        status: "coming-soon",
-        comingSoonNote: "Job Fair (/job-fair) is scheduled for an upcoming phase.",
+        status: "ready",
       },
     ],
   },

@@ -78,7 +78,11 @@ public/gdg-mitwpu/              # Temporary GDG MIT-WPU media archive (read-only
 | Unused legacy dummy images | `/assets/image1.png`–`/assets/image5.png` | None (replaced in configs; retained on disk pending approval) | **Unreferenced** |
 | OpenGraph share banner | `/assets/branding/og-devolution-27.jpg` | Planned in `config/site.ts` → `SITE_CONFIG.seo` & `app/layout.tsx` | **Missing** |
 | Speaker portraits (full directory) | `/assets/speakers/<slug>.webp` | Planned in `config/speaker-session.ts` (Phase 9) | **Missing** |
-| Job Fair company logos (full directory) | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
+| Job Fair company logos (full directory) | Neutral monogram fallback tiles (`CompanyDirectory.tsx`) | `config/job-fair.ts` → `JOB_FAIR_CONFIG.companies[].logoUrl` (10 slots under `/assets/companies/<id>.svg`) | **Fallback monograms active (`isProvisional: true`)** |
+| Job Fair hero pavilion photo | `/gdg-mitwpu/public/assets/gallery/IMG_7862.JPG` (1600×1067) | `config/job-fair.ts` → `JOB_FAIR_CONFIG.media.heroPavilionPhoto` | **Temp preview photo** |
+| Job Fair intro networking photo | `/gdg-mitwpu/public/events/devolution/photo-2.jpg` (1024×682) | `config/job-fair.ts` → `JOB_FAIR_CONFIG.media.introNetworkingPhoto` | **Temp preview photo** |
+| Job Fair final CTA backdrop | `/gdg-mitwpu/public/assets/bg.jpeg` (2752×1536 dark geometric texture) | `config/job-fair.ts` → `JOB_FAIR_CONFIG.media.ctaBackdrop` | **Temp monochrome backdrop** |
+| Job Fair venue / booth schematic | Illustrative SVG floor plan (`VenueBoothDirectory.tsx`) | `config/job-fair.ts` → `JOB_FAIR_CONFIG.booths[]` & `venueSection` | **Illustrative SVG active (provisional)** |
 | Final CTA backdrop (optional) | `/gdg-mitwpu/public/assets/bg.jpeg` (2752×1536 dark geometric texture) | `config/home.ts` → `HOME_CONFIG.finalCta.backgroundImageUrl`, `isTemporaryBackdrop` | **Temp monochrome backdrop** |
 | Sponsor logos (tiered grid) | `/assets/sponsors/<sponsor>.svg` | `config/sponsors.ts` → `SPONSORS_CONFIG.items[]` (`showSection`, `showSampleSlots`) | **Neutral temporary sample slots active** |
 | Hackathon Hero photo | `/gdg-mitwpu/public/assets/gallery/DSC07386.JPG` (1600×1067) | `config/hackathon.ts` → `hackathonConfig.media.heroPhoto` | **Temp preview photo** |
@@ -293,10 +297,19 @@ All speaker profiles, session listings, stage photography, and social links are 
 - **Schedule sync:** Dates derive directly from `config/schedule.ts` (`SCHEDULE_CONFIG`) and `config/site.ts` (`SITE_CONFIG`).
 - **Session registration pass preview photo:** Replace `SPEAKER_SESSION_CONFIG.registration.media.sidePhoto` in [`config/speaker-session.ts`](./config/speaker-session.ts) with an official stage image (or set `src: ""` for a pure dot-matrix + acoustic arc preview frame).
 
-#### C. Replacing Temporary Preview Assets Globally
-Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
+### 3.10 Job Fair Media, Company Logos & Booth Layout (Phase 11)
 
-1. Replace the paths and `alt`/`caption`/`detail` strings in `config/home.ts`, `config/gallery.ts`, and `config/hackathon.ts`.
+All Job Fair imagery, fictional company profiles, booth coordinates, schedule blocks, preparation guidance, and FAQs are centralized in [`config/job-fair.ts`](./config/job-fair.ts) (`JOB_FAIR_CONFIG`).
+
+- **Hero & intro photography:** Place final high-resolution career-pavilion photographs under `public/assets/job-fair/` (e.g., `hero-pavilion.webp`, `intro-networking.webp`, `cta-bg.webp`) and update `JOB_FAIR_CONFIG.media.{heroPavilionPhoto,introNetworkingPhoto,ctaBackdrop}` (`src`, `alt`, `caption`, `objectPosition`, and `isTemporaryAsset: false`).
+- **Official company logos (10 directory slots):** Place dark-background-safe transparent SVG (preferred) or PNG logos (`~240×96` px @2x, `< 40 KB`) under `public/assets/companies/<company-id>.svg`. In `JOB_FAIR_CONFIG.companies[]`, populate `logoUrl`, `logoAlt`, `websiteUrl`, official description, booth assignment, and set `isProvisional: false`. While `logoUrl` is empty, neutral monogram tiles render automatically.
+- **Venue map & booth schematic:** Update `JOB_FAIR_CONFIG.booths[]` (`x`, `y`, `width`, `height`, `companyId`, `zone`, `label`) and `JOB_FAIR_CONFIG.venueSection` (`mapHref`, `instructions`, `notice`) once official MIT-WPU Academic Complex floor plans are confirmed.
+- **Schedule sync:** Day 2 date derives from `SCHEDULE_CONFIG` (`config/schedule.ts`) and `SITE_CONFIG` (`config/site.ts`) so `/`, `/speaker-session`, and `/job-fair` remain consistent.
+
+#### C. Replacing Temporary Preview Assets Globally
+Search the repo for `/gdg-mitwpu/` and `video1.mp4` to quickly audit every active temporary preview asset reference (`config/home.ts`, `config/gallery.ts`, `config/hackathon.ts`, `config/speaker-session.ts`, and `config/job-fair.ts`). Also check `isTemporaryAsset: true`, `isTemporaryImage: true`, `isTemporaryPoster: true`, and `isTemporaryVideo: true`. Once official assets are placed under `public/assets/home/`, `public/assets/hackathon/`, `public/assets/speaker-session/`, `public/assets/job-fair/`, `public/assets/companies/`, `public/assets/gallery/devolution-26/`, and `public/assets/videos/`:
+
+1. Replace the paths and `alt`/`caption`/`detail` strings in the matching `config/*.ts` file.
 2. Flip `isTemporaryAsset`, `isTemporaryImage`, `isTemporaryPoster`, and `isTemporaryVideo` to `false` (and update `recapSection` copy and `posterAttribution`).
 3. Only after approval and confirmation that no references remain, remove `public/assets/image1.png`–`image5.png`, `public/assets/video1.mp4`, or `public/gdg-mitwpu/`.
 
@@ -339,3 +352,4 @@ If loading remote images from external hosts via Next.js `<Image>`, register tho
 - [ ] Official sponsor logos (dark-background safe) and tiers
 - [ ] Official Hackathon hero, intro, and track photography (`public/assets/hackathon/`) plus downloadable problem statement briefs
 - [ ] Confirmed Devolution '27 speaker identities, bios, `4:5` headshots (`public/assets/speakers/`), and verified session abstracts
+- [ ] Official Job Fair hero/networking photography (`public/assets/job-fair/`), confirmed participating company profiles & dark-bg-safe logos (`public/assets/companies/`), and official Academic Complex booth floor plan / Google Maps link

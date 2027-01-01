@@ -408,9 +408,7 @@ export const HOME_CONFIG: HomeConfig = {
         venueLabel: "MIT-WPU Academic Complex",
         ctaLabel: "Explore Job Fair",
         href: SITE_CONFIG.routes.jobFair,
-        status: "coming-soon",
-        comingSoonMessage:
-          "The Job Fair overview page (/job-fair) is scheduled for an upcoming phase. Confirmed participating companies and Day 2 booth details will appear once finalized.",
+        status: "ready",
         accent: "green",
         artworkVariant: "jobfair-network",
         backgroundImageUrl: "/gdg-mitwpu/public/events/devolution/photo-2.jpg",

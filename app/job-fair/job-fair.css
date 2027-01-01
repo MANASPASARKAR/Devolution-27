@@ -1,0 +1,121 @@
+/* Scoped styles for the Devolution '27 Job Fair feature (/job-fair).
+ * Strictly isolated beneath .jf-root so styles never leak into other routes.
+ */
+
+.jf-root {
+  --jf-neutral: #090909;
+  --jf-surface: #111111;
+  --jf-cavity: #181818;
+  --jf-on-surface: #f3f2ee;
+  --jf-muted: rgba(243, 242, 238, 0.62);
+  --jf-grid-dot: rgba(243, 242, 238, 0.08);
+  --jf-border: rgba(243, 242, 238, 0.16);
+  --jf-border-soft: rgba(243, 242, 238, 0.08);
+  --jf-border-hover: rgba(243, 242, 238, 0.28);
+  --jf-accent-green: #236232;
+  --jf-accent-blue: #4384f3;
+  --jf-ease: cubic-bezier(0.77, 0, 0.175, 1);
+
+  background-color: var(--jf-neutral);
+  color: var(--jf-on-surface);
+  font-family: "Google Sans", system-ui, sans-serif;
+  color-scheme: dark;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.jf-root ::selection {
+  background-color: rgba(35, 98, 50, 0.55);
+  color: #f3f2ee;
+}
+
+.jf-cavity-dots {
+  background-color: var(--jf-cavity);
+  background-image: radial-gradient(var(--jf-grid-dot) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Subtle diagonal architectural floor grid for Job Fair Hero */
+.jf-pavilion-grid {
+  background-image:
+    linear-gradient(to right, rgba(243, 242, 238, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 242, 238, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.jf-section-anchor {
+  scroll-margin-top: 7.5rem;
+}
+
+.jf-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.jf-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes jf-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.jf-panel-enter {
+  animation: jf-fade-up 260ms var(--jf-ease) backwards;
+}
+
+@keyframes jf-edge-draw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.jf-network-edge {
+  stroke-dasharray: 320;
+  animation: jf-edge-draw 950ms var(--jf-ease) both;
+}
+
+/* Accordion disclosure via CSS grid rows */
+.jf-accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 220ms var(--jf-ease);
+}
+
+.jf-accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.jf-accordion-inner {
+  overflow: hidden;
+}
+
+.jf-root :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--jf-accent-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jf-panel-enter,
+  .jf-network-edge {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .jf-accordion-panel {
+    transition: none !important;
+  }
+  .jf-root * {
+    transition-duration: 0.01ms !important;
+  }
+}
