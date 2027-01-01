@@ -32,7 +32,7 @@ public/assets/
 
 ---
 
-## 2. Asset-to-Config Mapping (Current Phase 3 State)
+## 2. Asset-to-Config Mapping (Current Phase 4 State)
 
 | Asset Slot | File Path | Config File & Property | Status |
 | --- | --- | --- | --- |
@@ -41,12 +41,20 @@ public/assets/
 | Web/PWA icons | `/assets/icon-192.png`, `/assets/icon-512.png` | `config/site.ts` → `SITE_CONFIG.assets.icon192`, `icon512` (used by `app/layout.tsx` & `app/manifest.ts`) | **Present** |
 | Hero background image (optional) | `/assets/home/hero-bg.webp` | `config/home.ts` → `HOME_CONFIG.hero.backgroundImageUrl` | **Optional / Empty** |
 | Floating stream card images (11 slots) | `/assets/home/card-<id>.webp` | `config/home.ts` → `HOME_CONFIG.cards[i].type`, `imageUrl`, `imageAlt` | **Fallback SVG active** |
+| Event Experience — Hackathon backdrop (optional) | `/assets/home/hackathon-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
+| Event Experience — Hackathon feature visual | `/assets/home/hackathon-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[0].imageUrl`, `imageAlt` | **Fallback SVG (`hackathon-blueprint`) active** |
+| Event Experience — Speakers backdrop (optional) | `/assets/home/speakers-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
+| Event Experience — Speakers feature visual | `/assets/home/speakers-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].imageUrl`, `imageAlt` | **Fallback SVG (`speakers-acoustic`) active** |
+| Event Experience — Speaker portrait previews (3 slots) | `/assets/speakers/speaker-01.webp` … `speaker-03.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[1].speakerPortraits[i].imageUrl`, `imageAlt`, `name`, `role`, `isPlaceholder` | **Fallback frame active** |
+| Event Experience — Job Fair backdrop (optional) | `/assets/home/job-fair-bg.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].backgroundImageUrl`, `backgroundImageAlt` | **Optional / Empty** |
+| Event Experience — Job Fair feature visual | `/assets/home/job-fair-preview.webp` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].imageUrl`, `imageAlt` | **Fallback SVG (`jobfair-network`) active** |
+| Event Experience — Job Fair company logo slots (6 slots) | `/assets/companies/<company>.svg` | `config/home.ts` → `HOME_CONFIG.experiencesSection.items[2].companyLogos[i].logoUrl`, `logoAlt`, `name`, `isPlaceholder` | **Fallback `PARTNER TBA` active** |
 | OpenGraph share banner | `/assets/branding/og-devolution-27.jpg` | Planned in `config/site.ts` → `SITE_CONFIG.seo` & `app/layout.tsx` | **Missing** |
 | Devolution '26 recap video | `/assets/videos/devolution-26-recap.mp4` (or external URL) | Planned in `config/home.ts` (Phase 5) | **Missing** |
 | Devolution '26 recap poster | `/assets/videos/devolution-26-poster.webp` | Planned in `config/home.ts` (Phase 5) | **Missing** |
 | Devolution '26 gallery photos | `/assets/gallery/devolution-26/*.webp` | Planned in `config/gallery.ts` (Phase 5) | **Missing** |
-| Speaker portraits | `/assets/speakers/<slug>.webp` | Planned in `config/speaker-session.ts` (Phase 9) | **Missing** |
-| Job Fair company logos | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
+| Speaker portraits (full directory) | `/assets/speakers/<slug>.webp` | Planned in `config/speaker-session.ts` (Phase 9) | **Missing** |
+| Job Fair company logos (full directory) | `/assets/companies/<company>.svg` | Planned in `config/job-fair.ts` (Phase 11) | **Missing** |
 | Sponsor logos | `/assets/sponsors/<sponsor>.svg` | `config/site.ts` → `SITE_CONFIG.sponsors.items[]` (`showSampleSponsors`) | **Missing (hidden by default)** |
 
 ---
@@ -132,7 +140,51 @@ Sponsors are hidden by default (`showSampleSponsors: false` and `items: []`) to 
 ### 3.5 Official Logos (GDG & Devolution)
 To replace the GDG brackets or full mark, overwrite the PNGs at the same paths (`/assets/gdg-logo-left.png`, `/assets/gdg-logo-right.png`, `/assets/gdg-logo.png`) keeping their transparent backgrounds and matching aspect ratios (`294×346` for brackets, `599×346` for full mark).
 
-### 3.6 Upcoming Recap Video & External Video Hosting (Phase 5)
+### 3.6 Interactive Event Experiences (Phase 4 — Hackathon, Speakers & Sessions, Job Fair)
+
+All three homepage event showcases read from `HOME_CONFIG.experiencesSection.items` in [`config/home.ts`](./config/home.ts). When any image or logo property is empty (or fails to load), the component automatically renders intentional monochrome SVG / architectural fallback artwork.
+
+#### A. Hackathon (`items[0]`)
+- **Feature photograph:** Save a landscape image (`16:9` or `16:10`, recommended `1280×760` px WebP, `< 180 KB`) to `public/assets/home/hackathon-preview.webp`. Set `imageUrl: "/assets/home/hackathon-preview.webp"` and update `imageAlt`.
+- **Optional panel background:** Save a dark subtle wide image (`16:9`, `1600×900` px WebP, `< 180 KB`) to `public/assets/home/hackathon-bg.webp` and set `backgroundImageUrl`. Rendered at `14%` opacity behind panel content.
+- **Metadata & route:** Edit `title`, `description`, `dateLabel`, `timingLabel`, `venueLabel`, `metadata[]`, `accent` (`"red" | "blue" | "yellow" | "green"`), `ctaLabel`, and `href` (default `SITE_CONFIG.routes.hackathon`).
+
+#### B. Speakers & Sessions (`items[1]`)
+- **Feature photograph:** Save a `16:9` image (`1280×720` px WebP, `< 160 KB`) to `public/assets/home/speakers-preview.webp` and set `imageUrl` / `imageAlt`.
+- **Optional panel background:** Save to `public/assets/home/speakers-bg.webp` and set `backgroundImageUrl`.
+- **Speaker portrait slots (`speakerPortraits[]`, up to 3 preview cards):**
+  1. Save `4:5` portraits (`800×1000` px WebP, `< 120 KB`) under `public/assets/speakers/<slug>.webp`.
+  2. Update each entry in `items[1].speakerPortraits`:
+     ```ts
+     {
+       id: "speaker-slot-1",
+       name: "Confirmed Speaker Name",
+       role: "Role, Company",
+       imageUrl: "/assets/speakers/confirmed-speaker.webp",
+       imageAlt: "Portrait of Confirmed Speaker Name",
+       isPlaceholder: false,
+     }
+     ```
+- **Enabling direct navigation later:** When `/speaker-session` is implemented in a future phase, change `status: "coming-soon"` to `status: "ready"`.
+
+#### C. Job Fair (`items[2]`)
+- **Feature photograph (replaces networking schematic):** Save a wide banner (`11:4`, recommended `1100×400` px WebP, `< 120 KB`) to `public/assets/home/job-fair-preview.webp` and set `imageUrl` / `imageAlt`.
+- **Optional panel background:** Save to `public/assets/home/job-fair-bg.webp` and set `backgroundImageUrl`.
+- **Company logo slots (`companyLogos[]`, up to 6 tiles in the 3×2 lattice):**
+  1. Save transparent, dark-background-safe SVG (preferred) or PNG logos (`~240×96` px @2x, `< 40 KB`) under `public/assets/companies/<company>.svg`.
+  2. Update each entry in `items[2].companyLogos`:
+     ```ts
+     {
+       id: "company-1",
+       name: "Partner Company Name",
+       logoUrl: "/assets/companies/partner-company.svg",
+       logoAlt: "Partner Company Name logo",
+       isPlaceholder: false,
+     }
+     ```
+- **Enabling direct navigation later:** When `/job-fair` is implemented, change `status: "coming-soon"` to `status: "ready"`.
+
+### 3.7 Upcoming Recap Video & External Video Hosting (Phase 5)
 When the recap section is implemented in Phase 5, it will support:
 - **Local video:** Place compressed H.264 `.mp4` (and optional `.webm`) in `public/assets/videos/` and set `sourceType: "local"`.
 - **External video (recommended for >20 MB files):** Host on YouTube (unlisted/public) or Vimeo to save repository bandwidth and set `sourceType: "external"` with the embed/video URL.
@@ -145,6 +197,10 @@ When the recap section is implemented in Phase 5, it will support:
 | Asset Type | Aspect Ratio | Recommended Dimensions | Format | Target File Size |
 | --- | --- | --- | --- | --- |
 | Floating stream card photos | `4:5` | `600×750` px | WebP / AVIF | `< 90 KB` |
+| Event Experience — Hackathon preview | `16:10` | `1280×760` px | WebP / AVIF | `< 180 KB` |
+| Event Experience — Speakers preview | `16:9` | `1280×720` px | WebP / AVIF | `< 160 KB` |
+| Event Experience — Job Fair preview banner | `11:4` | `1100×400` px | WebP / AVIF | `< 120 KB` |
+| Event Experience — Panel backdrops (optional) | `16:9` | `1600×900` px | WebP / AVIF | `< 180 KB` |
 | Hero background (optional) | `16:9` | `1920×1080` px | WebP / AVIF | `< 220 KB` |
 | OpenGraph share banner | `1.91:1` | `1200×630` px | JPG / PNG | `< 250 KB` |
 | Devolution '26 gallery (landscape) | `3:2` or `16:10` | `1600×1066` px | WebP / AVIF | `< 220 KB` |
@@ -164,6 +220,7 @@ If loading remote images from external hosts via Next.js `<Image>`, register tho
 - [ ] Official contact email, phone number, and social media URLs
 - [ ] Devolution '27 OpenGraph share image (`1200×630`)
 - [ ] Optional hero background / floating-card real event photography
+- [ ] Event Experience preview photography for Hackathon, Speakers & Sessions, and Job Fair (plus optional backdrops)
 - [ ] Devolution '26 recap video (or YouTube/Vimeo URL) and `16:9` poster
 - [ ] Verified Devolution '26 gallery photographs + captions + alt text
 - [ ] Confirmed event statistics (`HOME_CONFIG.stats`)

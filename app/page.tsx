@@ -1,5 +1,6 @@
 import AboutSection from "@/components/home/AboutSection";
 import DesktopPreloader from "@/components/home/DesktopPreloader";
+import EventExperiencesSection from "@/components/home/EventExperiencesSection";
 import EventStatsSection from "@/components/home/EventStatsSection";
 import ScrollStreamSection from "@/components/home/ScrollStreamSection";
 import { Footer } from "@/components/layout/Footer";
@@ -19,6 +20,7 @@ export default function Home() {
       <main id="main-content" className="w-full overflow-x-clip bg-[#090909]">
         <ScrollStreamSection />
         <AboutSection />
+        <EventExperiencesSection />
         <EventStatsSection />
       </main>
       <Footer />

@@ -1,4 +1,4 @@
-import type { AccentColor } from "@/config/site";
+import { SITE_CONFIG, type AccentColor } from "@/config/site";
 
 export interface NavItem {
   label: string;
@@ -74,6 +74,68 @@ export interface AboutChapter {
   accent: AccentColor;
 }
 
+export type EventArtworkVariant =
+  | "hackathon-blueprint"
+  | "speakers-acoustic"
+  | "jobfair-network";
+
+export interface EventPortraitSlot {
+  id: string;
+  name: string;
+  role?: string;
+  /** Optional path under public/assets/speakers/<slug>.webp */
+  imageUrl?: string;
+  imageAlt?: string;
+  isPlaceholder: boolean;
+}
+
+export interface EventCompanyLogoSlot {
+  id: string;
+  name: string;
+  /** Optional dark-background-safe SVG/PNG under public/assets/companies/<slug>.svg */
+  logoUrl?: string;
+  logoAlt?: string;
+  isPlaceholder: boolean;
+}
+
+export interface EventExperienceMetaItem {
+  label: string;
+  value: string;
+}
+
+export interface EventExperienceItem {
+  id: "hackathon" | "speaker-session" | "job-fair";
+  index: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  dateLabel: string;
+  timingLabel: string;
+  venueLabel: string;
+  ctaLabel: string;
+  href: string;
+  /** Ready routes navigate directly; coming-soon routes show an inline preview notice. */
+  status: "ready" | "coming-soon";
+  comingSoonMessage?: string;
+  accent: AccentColor;
+  /** Intentional SVG artwork rendered automatically when photography is empty or unavailable. */
+  artworkVariant: EventArtworkVariant;
+  /** Optional subtle full-panel backdrop image path (leave empty for pure charcoal surface). */
+  backgroundImageUrl?: string;
+  backgroundImageAlt?: string;
+  /** Optional primary event photograph displayed inside the #181818 cavity. */
+  imageUrl?: string;
+  imageAlt?: string;
+  /** Configurable speaker portrait slots displayed in the Speakers & Sessions showcase. */
+  speakerPortraits?: EventPortraitSlot[];
+  /** Configurable company logo slots displayed in the Job Fair showcase. */
+  companyLogos?: EventCompanyLogoSlot[];
+  metadata: EventExperienceMetaItem[];
+  stageCaptionLeft: string;
+  stageCaptionRight: string;
+  isProvisional: boolean;
+}
+
 export interface HomeConfig {
   brandName: string;
   navItems: NavItem[];
@@ -110,6 +172,14 @@ export interface HomeConfig {
       ctaLabel: string;
       ctaHref: string;
     };
+  };
+  experiencesSection: {
+    chapterIndex: string;
+    chapterLabel: string;
+    heading: string;
+    description: string;
+    sideNote: string;
+    items: EventExperienceItem[];
   };
   statsSection: {
     heading: string;
@@ -208,6 +278,136 @@ export const HOME_CONFIG: HomeConfig = {
       ctaLabel: "See event numbers",
       ctaHref: "#stats",
     },
+  },
+  experiencesSection: {
+    chapterIndex: "02",
+    chapterLabel: "Event experiences",
+    heading: "Three formats, one campus.",
+    description:
+      "Move from candid engineering talks to building working prototypes under pressure, then straight into career conversations with hiring teams.",
+    sideNote: "Provisional program preview",
+    items: [
+      {
+        id: "hackathon",
+        index: "01",
+        eyebrow: "Day 1 → Day 2 · Flagship Build",
+        title: "Hackathon",
+        description:
+          "A high-focus student sprint built around real engineering constraints. Form a team, scope a practical prototype, review decisions with mentors, and demo live on stage.",
+        dateLabel: SITE_CONFIG.event.datesLabel,
+        timingLabel: "Provisional build sprint · Overnight schedule TBA",
+        venueLabel: SITE_CONFIG.event.venueShort,
+        ctaLabel: "Explore Hackathon",
+        href: SITE_CONFIG.routes.hackathon,
+        status: "ready",
+        accent: "red",
+        artworkVariant: "hackathon-blueprint",
+        backgroundImageUrl: "",
+        backgroundImageAlt: "Hackathon workspace backdrop at MIT-WPU",
+        imageUrl: "",
+        imageAlt: "Student teams collaborating during the Devolution Hackathon",
+        metadata: [
+          { label: "Schedule", value: `${SITE_CONFIG.event.datesLabel} · Provisional` },
+          { label: "Format", value: "Team build · Working prototypes" },
+          { label: "Venue", value: SITE_CONFIG.event.venueShort },
+        ],
+        stageCaptionLeft: "BUILD_TRACKS / 01–04",
+        stageCaptionRight: "PROTOTYPE → LIVE DEMO",
+        isProvisional: true,
+      },
+      {
+        id: "speaker-session",
+        index: "02",
+        eyebrow: "Day 1 · Talks & Conversations",
+        title: "Speakers & Sessions",
+        description:
+          "Editorial talks and candid engineering panels with practitioners sharing architecture trade-offs, lessons from production systems, and honest Q&A.",
+        dateLabel: SITE_CONFIG.event.day1Date.replace(/^[^,]+,\s*/, ""),
+        timingLabel: "09:30 AM – 04:30 PM IST · Provisional",
+        venueLabel: "MIT-WPU Auditorium & Halls",
+        ctaLabel: "Explore Sessions",
+        href: SITE_CONFIG.routes.speakerSession,
+        status: "coming-soon",
+        comingSoonMessage:
+          "The Speakers & Sessions directory (/speaker-session) is scheduled for an upcoming phase. Speaker lineup and session abstracts will be published here once confirmed.",
+        accent: "blue",
+        artworkVariant: "speakers-acoustic",
+        backgroundImageUrl: "",
+        backgroundImageAlt: "Auditorium stage backdrop for Devolution speaker sessions",
+        imageUrl: "",
+        imageAlt: "Keynote speaker addressing students inside the MIT-WPU auditorium",
+        speakerPortraits: [
+          {
+            id: "speaker-slot-1",
+            name: "Speaker 01",
+            role: "Lineup TBA",
+            imageUrl: "",
+            imageAlt: "Portrait of confirmed Devolution '27 speaker 1",
+            isPlaceholder: true,
+          },
+          {
+            id: "speaker-slot-2",
+            name: "Speaker 02",
+            role: "Lineup TBA",
+            imageUrl: "",
+            imageAlt: "Portrait of confirmed Devolution '27 speaker 2",
+            isPlaceholder: true,
+          },
+          {
+            id: "speaker-slot-3",
+            name: "Speaker 03",
+            role: "Lineup TBA",
+            imageUrl: "",
+            imageAlt: "Portrait of confirmed Devolution '27 speaker 3",
+            isPlaceholder: true,
+          },
+        ],
+        metadata: [
+          { label: "Date", value: "March 13, 2027 · Provisional" },
+          { label: "Timing", value: "09:30 AM – 04:30 PM IST" },
+        ],
+        stageCaptionLeft: "AUDITORIUM · KEYNOTES",
+        stageCaptionRight: "LINEUP TBA",
+        isProvisional: true,
+      },
+      {
+        id: "job-fair",
+        index: "03",
+        eyebrow: "Day 2 · Careers & Networking",
+        title: "Job Fair",
+        description:
+          "Direct face-to-face conversations with engineering and product teams hiring interns and early-career builders. Bring your work, ask sharp questions, and explore open roles.",
+        dateLabel: SITE_CONFIG.event.day2Date.replace(/^[^,]+,\s*/, ""),
+        timingLabel: "10:00 AM – 05:00 PM IST · Provisional",
+        venueLabel: "MIT-WPU Academic Complex",
+        ctaLabel: "Explore Job Fair",
+        href: SITE_CONFIG.routes.jobFair,
+        status: "coming-soon",
+        comingSoonMessage:
+          "The Job Fair overview page (/job-fair) is scheduled for an upcoming phase. Confirmed participating companies and Day 2 booth details will appear once finalized.",
+        accent: "green",
+        artworkVariant: "jobfair-network",
+        backgroundImageUrl: "",
+        backgroundImageAlt: "Campus hiring floor backdrop for Devolution Job Fair",
+        imageUrl: "",
+        imageAlt: "Students speaking with hiring teams at the Devolution Job Fair",
+        companyLogos: [
+          { id: "company-1", name: "Partner 01", logoUrl: "", logoAlt: "Hiring partner 1 logo", isPlaceholder: true },
+          { id: "company-2", name: "Partner 02", logoUrl: "", logoAlt: "Hiring partner 2 logo", isPlaceholder: true },
+          { id: "company-3", name: "Partner 03", logoUrl: "", logoAlt: "Hiring partner 3 logo", isPlaceholder: true },
+          { id: "company-4", name: "Partner 04", logoUrl: "", logoAlt: "Hiring partner 4 logo", isPlaceholder: true },
+          { id: "company-5", name: "Partner 05", logoUrl: "", logoAlt: "Hiring partner 5 logo", isPlaceholder: true },
+          { id: "company-6", name: "Partner 06", logoUrl: "", logoAlt: "Hiring partner 6 logo", isPlaceholder: true },
+        ],
+        metadata: [
+          { label: "Date", value: "March 14, 2027 · Provisional" },
+          { label: "Timing", value: "10:00 AM – 05:00 PM IST" },
+        ],
+        stageCaptionLeft: "PARTNER PAVILION",
+        stageCaptionRight: "COMPANIES TBA",
+        isProvisional: true,
+      },
+    ],
   },
   statsSection: {
     heading: "By the numbers",
