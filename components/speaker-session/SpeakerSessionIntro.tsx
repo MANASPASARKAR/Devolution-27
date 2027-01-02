@@ -115,7 +115,7 @@ export function SpeakerSessionIntro() {
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1 text-[12px] text-[rgba(243,242,238,0.58)]">
                   <span>{media.introAuditoriumPhoto.caption}</span>
-                  <span className="font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
                     FIG 01
                   </span>
                 </figcaption>
@@ -138,7 +138,7 @@ export function SpeakerSessionIntro() {
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1 text-[12px] text-[rgba(243,242,238,0.58)]">
                   <span>{media.introSpeakerBannerPhoto.caption}</span>
-                  <span className="font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
                     FIG 02
                   </span>
                 </figcaption>

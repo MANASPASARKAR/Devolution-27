@@ -123,7 +123,7 @@ export function JobFairIntro() {
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 px-2 pt-2.5 pb-1 text-[12px] text-[rgba(243,242,238,0.58)]">
                   <span>{media.introNetworkingPhoto.caption}</span>
-                  <span className="font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
+                  <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
                     FIG 01 · TEMP
                   </span>
                 </figcaption>

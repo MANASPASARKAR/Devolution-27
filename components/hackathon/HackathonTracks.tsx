@@ -98,7 +98,7 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
           <div
             role="tablist"
             aria-label="Hackathon tracks"
-            className="divide-y divide-[rgba(243,242,238,0.10)] border-y border-[rgba(243,242,238,0.16)] lg:col-span-5"
+            className="min-w-0 divide-y divide-[rgba(243,242,238,0.10)] border-y border-[rgba(243,242,238,0.16)] lg:col-span-5"
           >
             {tracks.map((track, index) => {
               const isSelected = index === activeIndex;
@@ -133,7 +133,7 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
                     }}
                   />
 
-                  <div className="space-y-1.5">
+                  <div className="min-w-0 flex-1 space-y-1.5">
                     <div className="flex items-center gap-2.5">
                       <span
                         aria-hidden="true"
@@ -174,7 +174,7 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
             role="tabpanel"
             aria-labelledby={`track-tab-${activeTrack.id}`}
             key={activeTrack.id}
-            className="hk-panel-enter rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#090909] p-3 lg:col-span-7"
+            className="hk-panel-enter min-w-0 rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#090909] p-3 lg:col-span-7"
           >
             {/* Visual Stage Cavity: Bespoke SVG Schematic + Optional Photo Inset */}
             <div className="hk-cavity-dots relative overflow-hidden rounded-xl border border-[rgba(243,242,238,0.08)] p-4 sm:p-5">
@@ -193,7 +193,7 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-center">
-                <div className="h-[164px] w-full sm:h-[180px]">
+                <div className="h-[164px] min-w-0 w-full sm:h-[180px]">
                   <TrackArtwork
                     artworkKey={activeTrack.artworkKey}
                     accentHex={activeAccent.hex}
@@ -300,7 +300,7 @@ export function HackathonTracks({ onSelectProblem }: HackathonTracksProps) {
                           onSelectProblem(problem.id, activeTrack.id);
                         }
                       }}
-                      className="group flex items-center justify-between gap-3 rounded-lg border border-[rgba(243,242,238,0.12)] bg-[#111111] px-3.5 py-2.5 transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)]"
+                      className="group flex min-w-0 items-center justify-between gap-3 rounded-lg border border-[rgba(243,242,238,0.12)] bg-[#111111] px-3.5 py-2.5 transition-colors duration-[180ms] hover:border-[rgba(243,242,238,0.28)]"
                     >
                       <div className="min-w-0">
                         <p className="font-mono text-[11px] text-[rgba(243,242,238,0.54)]">

@@ -184,17 +184,17 @@ export function HackathonPrizes() {
                 className="flex flex-col justify-between rounded-2xl border border-[rgba(243,242,238,0.14)] bg-[#090909] p-6 md:p-7"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.58)]">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <span className="inline-flex min-w-0 items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.58)]">
                       <span
                         aria-hidden="true"
-                        className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}
+                        className={`h-1.5 w-1.5 shrink-0 rounded-full ${accent.dot}`}
                       />
                       <span>
                         RANK {reward.rankLabel} · {reward.category.toUpperCase()}
                       </span>
                     </span>
-                    <span className="font-mono text-[11px] text-[rgba(243,242,238,0.46)]">
+                    <span className="shrink-0 font-mono text-[11px] text-[rgba(243,242,238,0.46)]">
                       PROVISIONAL
                     </span>
                   </div>
@@ -254,17 +254,17 @@ export function HackathonPrizes() {
                 <div
                   key={award.id}
                   className={`flex flex-col justify-between gap-4 py-6 sm:px-5 ${
-                    index > 0
-                      ? "lg:border-l lg:border-[rgba(243,242,238,0.08)]"
-                      : "lg:pl-0"
+                    index % 2 === 0
+                      ? "sm:pl-0"
+                      : "sm:border-l sm:border-[rgba(243,242,238,0.08)]"
                   } ${
-                    index === 1
-                      ? "sm:border-l sm:border-[rgba(243,242,238,0.08)]"
-                      : index === 2
-                        ? "sm:border-t sm:border-[rgba(243,242,238,0.08)] lg:border-t-0 lg:pl-5"
-                        : index === 3
-                          ? "sm:border-t sm:border-l sm:border-[rgba(243,242,238,0.08)] lg:border-t-0"
-                          : "sm:pl-0"
+                    index >= 2
+                      ? "sm:border-t sm:border-[rgba(243,242,238,0.08)] lg:border-t-0"
+                      : ""
+                  } ${
+                    index > 0
+                      ? "lg:border-l lg:border-[rgba(243,242,238,0.08)] lg:pl-5"
+                      : "lg:pl-0"
                   }`}
                 >
                   <div className="space-y-2">

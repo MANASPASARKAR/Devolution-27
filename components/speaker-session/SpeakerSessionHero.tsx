@@ -247,7 +247,7 @@ export function SpeakerSessionHero() {
         {/* Wide Stage Photograph Frame (distinct horizontal proportion vs Hackathon vertical frame) */}
         <div
           ref={stageRef}
-          className="mt-10 rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-2.5 sm:p-3 lg:mt-12"
+          className="mt-10 overflow-hidden rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-2.5 sm:p-3 lg:mt-12"
         >
           <div className="ss-cavity-dots relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[rgba(243,242,238,0.08)] sm:aspect-[16/8.2]">
             {!imgFailed ? (
@@ -259,7 +259,7 @@ export function SpeakerSessionHero() {
                 fetchPriority="high"
                 sizes="(min-width: 1200px) 1140px, 100vw"
                 onError={() => setImgFailed(true)}
-                className={`object-cover brightness-[0.72] grayscale-[22%] ${
+                className={`object-cover brightness-[0.76] grayscale-[20%] ${
                   media.heroStagePhoto.objectPosition ?? "object-[50%_92%]"
                 }`}
               />
@@ -268,14 +268,14 @@ export function SpeakerSessionHero() {
                 STAGE ARCHIVE · TBA
               </div>
             )}
+          </div>
 
-            {/* Flat bottom caption band */}
-            <div className="absolute right-0 bottom-0 left-0 flex flex-wrap items-center justify-between gap-2 border-t border-[rgba(243,242,238,0.12)] bg-[#090909]/85 px-4 py-2.5 text-[12px] text-[rgba(243,242,238,0.78)]">
-              <span>{media.heroStagePhoto.caption}</span>
-              <span className="tabular-nums font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.56)]">
-                AUDITORIUM · {identity.dateLabel.toUpperCase()}
-              </span>
-            </div>
+          {/* Caption bar placed cleanly below image so mobile never obscures stage */}
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-2 pt-3 pb-1 text-[12px] text-[rgba(243,242,238,0.74)]">
+            <span>{media.heroStagePhoto.caption}</span>
+            <span className="shrink-0 whitespace-nowrap tabular-nums font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
+              AUDITORIUM · {identity.dateLabel.toUpperCase()}
+            </span>
           </div>
         </div>
 

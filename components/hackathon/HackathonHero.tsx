@@ -293,12 +293,6 @@ export function HackathonHero() {
                   </div>
                 )}
 
-                {/* Subtle architectural dark bottom edge for legibility */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[#090909]/82"
-                />
-
                 {/* Custom Signature SVG Drafting Geometry & Calibration Reticle */}
                 <svg
                   viewBox="0 0 400 450"
@@ -419,41 +413,45 @@ export function HackathonHero() {
                     HK-27
                   </span>
                 </div>
+              </div>
 
-                {/* Bottom plate caption */}
-                <div className="absolute right-8 bottom-7 left-8 space-y-1">
-                  <div className="flex items-center justify-between gap-2 text-[11px] font-mono tracking-[0.05em] text-[rgba(243,242,238,0.72)]">
-                    <span>TEMP PREVIEW MEDIA</span>
-                    <span className="tabular-nums">24:00:00</span>
-                  </div>
-                  <p className="text-[14px] font-medium leading-5 text-[#F3F2EE]">
-                    {media.heroPhoto.caption}
-                  </p>
-                  <p className="text-[12px] leading-4 text-[rgba(243,242,238,0.68)]">
-                    {event.themeTagline}
-                  </p>
+              {/* Clean plate caption below the photo frame — zero overlap on mobile or reticle */}
+              <div className="space-y-1 px-2 pt-3 pb-1">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] tracking-[0.05em] text-[rgba(243,242,238,0.62)]">
+                  <span>TEMP PREVIEW MEDIA</span>
+                  <span className="tabular-nums">24:00:00</span>
                 </div>
+                <p className="text-[14px] font-medium leading-5 text-[#F3F2EE]">
+                  {media.heroPhoto.caption}
+                </p>
+                <p className="text-[12px] leading-4 text-[rgba(243,242,238,0.62)]">
+                  {event.themeTagline}
+                </p>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Hairline-divided metadata ledger */}
+        {/* Hairline-divided metadata ledger (balanced 2+2+full mobile, 3+2 tablet, 5 desktop) */}
         <dl
           data-hero-fade
-          className="mt-12 grid grid-cols-2 border-y border-[rgba(243,242,238,0.14)] sm:grid-cols-3 lg:mt-16 lg:grid-cols-5"
+          className="mt-12 grid grid-cols-2 border-y border-[rgba(243,242,238,0.14)] sm:grid-cols-6 lg:mt-16 lg:grid-cols-5"
         >
           {metaItems.map((meta, index) => (
             <div
               key={meta.label}
-              className={`flex flex-col gap-1.5 py-5 pr-4 lg:px-5 lg:py-6 ${
+              className={`flex flex-col gap-1.5 py-5 pr-4 lg:col-span-1 lg:px-5 lg:py-6 ${
+                index < 3 ? "sm:col-span-2" : "sm:col-span-3"
+              } ${index === 4 ? "col-span-2 sm:col-span-3 lg:col-span-1" : ""} ${
                 index === 0 ? "lg:pl-0" : ""
               } ${
                 index > 0 ? "lg:border-l lg:border-[rgba(243,242,238,0.08)]" : ""
               } ${
-                index < metaItems.length - 1
+                index < 3
                   ? "border-b border-[rgba(243,242,238,0.08)] lg:border-b-0"
-                  : ""
+                  : index === 3
+                    ? "border-b border-[rgba(243,242,238,0.08)] sm:border-b-0"
+                    : ""
               }`}
             >
               <dt className="flex items-center gap-2 text-[12px] leading-4 text-[rgba(243,242,238,0.58)]">

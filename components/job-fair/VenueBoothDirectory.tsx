@@ -77,7 +77,7 @@ export function VenueBoothDirectory({
         {/* Interactive Schematic + Inspector Grid */}
         <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* SVG Floor Plan */}
-          <div className="rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#090909] p-4 sm:p-5 lg:col-span-8">
+          <div className="min-w-0 rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#090909] p-4 sm:p-5 lg:col-span-8">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
               <span>{identity.venueShort.toUpperCase()} · SCHEMATIC</span>
               <span>ILLUSTRATIVE · NOT TO SCALE</span>
@@ -214,7 +214,7 @@ export function VenueBoothDirectory({
           </div>
 
           {/* Selected Booth Inspector + Reporting Instructions */}
-          <aside className="space-y-5 lg:col-span-4">
+          <aside className="min-w-0 space-y-5 lg:col-span-4">
             <div className="rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#090909] p-5">
               <div className="flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
                 <span>SELECTED BOOTH</span>

@@ -174,7 +174,7 @@ export function HackathonRules() {
                       className="hk-accordion-panel"
                     >
                       <div className="hk-accordion-inner">
-                        <ul className="space-y-2.5 pb-6 pl-9 pr-4">
+                        <ul className="space-y-2.5 pr-1 pb-6 pl-2 sm:pr-4 sm:pl-9">
                           {group.items.map((item) => (
                             <li
                               key={item}

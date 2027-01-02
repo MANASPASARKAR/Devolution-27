@@ -127,12 +127,19 @@ export default function EventStatsSection() {
                   "",
                 ][idx] ?? "";
 
+                const paddingClasses = [
+                  "pr-4 sm:pr-6 lg:pl-0 lg:pr-6",
+                  "pl-4 sm:pl-6 lg:px-6",
+                  "pr-4 sm:pr-6 lg:px-6",
+                  "pl-4 sm:pl-6 lg:pl-6 lg:pr-0",
+                ][idx] ?? "";
+
                 return (
                   <Reveal
                     key={stat.index}
                     delay={idx * 0.045}
                     start="top 98%"
-                    className={`flex flex-col justify-between gap-4 px-4 py-6 first:pl-0 sm:px-6 lg:py-7 ${borderClasses}`}
+                    className={`flex flex-col justify-between gap-4 py-6 lg:py-7 ${paddingClasses} ${borderClasses}`}
                   >
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-[rgba(243,242,238,0.48)]">
                       <span

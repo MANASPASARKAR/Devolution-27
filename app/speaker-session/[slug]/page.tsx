@@ -187,7 +187,7 @@ async function DetailContent({
 
           {/* Main Content + Sidebar */}
           <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div className="space-y-10 lg:col-span-8">
+            <div className="min-w-0 space-y-10 lg:col-span-8">
               <section>
                 <h2 className="font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
                   SESSION ABSTRACT
@@ -221,7 +221,7 @@ async function DetailContent({
               </section>
 
               <section className="grid gap-6 border-t border-[rgba(243,242,238,0.1)] pt-8 sm:grid-cols-2">
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
                     INTENDED AUDIENCE
                   </h2>
@@ -229,7 +229,7 @@ async function DetailContent({
                     {session.intendedAudience}
                   </p>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h2 className="font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
                     TOPICS &amp; PREREQUISITES
                   </h2>
@@ -253,7 +253,7 @@ async function DetailContent({
             </div>
 
             {/* Right Rail: Speakers + Registration CTA */}
-            <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+            <aside className="min-w-0 space-y-6 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0 lg:sticky lg:top-24 lg:col-span-4 lg:block lg:space-y-6">
               <div className="rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-5">
                 <p className="font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.5)]">
                   SESSION REGISTRATION
@@ -279,7 +279,7 @@ async function DetailContent({
                   <Link
                     key={spk.id}
                     href={`/speaker-session/${spk.slug}`}
-                    className="ss-speaker-card flex items-center gap-4 rounded-2xl border border-[rgba(243,242,238,0.14)] bg-[#111111] p-3 transition-colors hover:border-[rgba(243,242,238,0.3)]"
+                    className="ss-speaker-card flex min-w-0 items-center gap-4 rounded-2xl border border-[rgba(243,242,238,0.14)] bg-[#111111] p-3 transition-colors hover:border-[rgba(243,242,238,0.3)]"
                   >
                     <div className="w-[72px] shrink-0">
                       <SpeakerPortrait
@@ -295,10 +295,10 @@ async function DetailContent({
                       <p className="truncate text-[15px] font-medium text-[#F3F2EE]">
                         {spk.fullName}
                       </p>
-                      <p className="truncate text-[12px] text-[rgba(243,242,238,0.64)]">
+                      <p className="text-[12px] leading-snug text-[rgba(243,242,238,0.64)]">
                         {spk.designation}
                       </p>
-                      <p className="truncate text-[11px] text-[rgba(243,242,238,0.48)]">
+                      <p className="mt-0.5 text-[11px] leading-snug text-[rgba(243,242,238,0.48)]">
                         {spk.company}
                       </p>
                     </div>
@@ -350,9 +350,9 @@ async function DetailContent({
 
   return (
     <>
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
+        <div className="mt-8 grid gap-8 md:grid-cols-12 md:items-start lg:gap-10">
           {/* Portrait Column */}
-          <div className="space-y-5 lg:col-span-4">
+          <div className="min-w-0 space-y-5 md:col-span-5 lg:col-span-4">
             <SpeakerPortrait
               name={currentSpeaker.fullName}
               initials={currentSpeaker.initials}
@@ -396,7 +396,7 @@ async function DetailContent({
           </div>
 
           {/* Bio & Associated Sessions Column */}
-          <div className="space-y-9 lg:col-span-8">
+          <div className="min-w-0 space-y-9 md:col-span-7 lg:col-span-8">
             <header className="border-b border-[rgba(243,242,238,0.14)] pb-7">
               <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-[rgba(243,242,238,0.58)]">
                 <span
@@ -500,7 +500,7 @@ async function DetailContent({
               <Link
                 key={other.id}
                 href={`/speaker-session/${other.slug}`}
-                className="flex items-center gap-3.5 rounded-xl border border-[rgba(243,242,238,0.12)] bg-[#111111] p-4 transition-colors hover:border-[rgba(243,242,238,0.3)]"
+                className="flex min-w-0 items-center gap-3.5 rounded-xl border border-[rgba(243,242,238,0.12)] bg-[#111111] p-4 transition-colors hover:border-[rgba(243,242,238,0.3)]"
               >
                 <div className="w-[56px] shrink-0">
                   <SpeakerPortrait
@@ -516,7 +516,7 @@ async function DetailContent({
                   <p className="truncate text-[15px] font-medium text-[#F3F2EE]">
                     {other.fullName}
                   </p>
-                  <p className="truncate text-[12px] text-[rgba(243,242,238,0.58)]">
+                  <p className="text-[12px] leading-snug text-[rgba(243,242,238,0.58)]">
                     {other.designation}
                   </p>
                 </div>

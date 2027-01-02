@@ -206,9 +206,9 @@ export function JobFairHero() {
                   />
                 ) : null}
               </div>
-              <figcaption className="flex items-center justify-between px-2 pt-2 pb-1 text-[11px] text-[rgba(243,242,238,0.58)]">
+              <figcaption className="flex items-center justify-between gap-3 px-2 pt-2 pb-1 text-[11px] text-[rgba(243,242,238,0.58)]">
                 <span>{media.heroPavilionPhoto.caption}</span>
-                <span className="font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
+                <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-[rgba(243,242,238,0.44)]">
                   TEMP ARCHIVE
                 </span>
               </figcaption>

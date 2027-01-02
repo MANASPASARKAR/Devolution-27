@@ -439,9 +439,9 @@ export default function EventExperiencesSection() {
                   </div>
 
                   {/* Subtle architectural caption bar */}
-                  <div className="relative z-10 flex items-center justify-between gap-4 border-t border-[rgba(243,242,238,0.08)] bg-[#141414] px-4 py-2.5 font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
-                    <span>{hackathon.stageCaptionLeft}</span>
-                    <span data-hackathon-coords className="tabular-nums">
+                  <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-[rgba(243,242,238,0.08)] bg-[#141414] px-4 py-2.5 font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.52)]">
+                    <span className="whitespace-nowrap">{hackathon.stageCaptionLeft}</span>
+                    <span data-hackathon-coords className="whitespace-nowrap tabular-nums">
                       {coords ? `XY ${coords.x}:${coords.y}` : hackathon.stageCaptionRight}
                     </span>
                   </div>

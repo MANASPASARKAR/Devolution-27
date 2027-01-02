@@ -241,7 +241,7 @@ export function StepTeamDetails({
 
         <div
           id="teamSize"
-          className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3"
+          className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3"
         >
           {sizeOptions.map((size) => {
             const isSelected = state.teamSize === size;
