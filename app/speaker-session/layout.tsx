@@ -5,7 +5,7 @@ import "./speaker-session.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Speakers & Sessions | Devolution '27 — GDG on Campus, MIT-WPU",
+    default: "Speakers & Sessions",
     template: "%s | Devolution '27 Speakers & Sessions",
   },
   description:

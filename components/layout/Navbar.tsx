@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -33,6 +33,8 @@ export default function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState<string>("");
   const [notice, setNotice] = useState<string | null>(null);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   // Track scroll depth for crisp bottom hairline border (flat opaque surface per DESIGN.md)
   useEffect(() => {
@@ -86,6 +88,23 @@ export default function Navbar({
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
+        toggleBtnRef.current?.focus();
+        return;
+      }
+      if (event.key === "Tab" && drawerRef.current) {
+        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          toggleBtnRef.current?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          toggleBtnRef.current?.focus();
+        }
       }
     };
 
@@ -171,7 +190,7 @@ export default function Navbar({
           alt=""
           width={294}
           height={346}
-          priority
+          loading="eager"
           className="h-5 w-auto select-none"
         />
         <Image
@@ -179,7 +198,7 @@ export default function Navbar({
           alt=""
           width={294}
           height={346}
-          priority
+          loading="eager"
           className="h-5 w-auto select-none"
         />
       </span>
@@ -267,6 +286,7 @@ export default function Navbar({
               {cta.label}
             </Link>
             <button
+              ref={toggleBtnRef}
               type="button"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={menuOpen}
@@ -321,8 +341,10 @@ export default function Navbar({
 
       {/* Tablet & Mobile Full-Screen Drawer Overlay (flat opaque #090909) */}
       <div
+        ref={drawerRef}
         id="mobile-nav-drawer"
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
         className={`fixed inset-x-0 top-16 bottom-0 z-30 flex flex-col justify-between overflow-y-auto bg-[#090909] px-5 pt-4 pb-8 antialiased transition-[opacity,transform] duration-300 md:px-8 lg:hidden ${
           menuOpen
             ? "pointer-events-auto translate-y-0 opacity-100"

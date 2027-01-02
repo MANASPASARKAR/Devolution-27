@@ -231,13 +231,16 @@ export function SpeakerSessionHero() {
               >
                 {hero.secondaryCtaLabel}
               </a>
+            </div>
+            <p data-ss-hero-fade className="pt-0.5">
               <Link
                 href={SITE_CONFIG.routes.speakerSessionRegister}
-                className="inline-flex items-center gap-1.5 px-1 text-[13px] font-medium text-[rgba(243,242,238,0.78)] transition-colors duration-[180ms] hover:text-[#4384F3]"
+                className="inline-flex items-center gap-1.5 border-b border-[rgba(243,242,238,0.22)] pb-0.5 text-[13px] font-medium text-[rgba(243,242,238,0.82)] transition-colors duration-[180ms] hover:border-[#4384F3] hover:text-[#4384F3]"
               >
-                {hero.registerCtaLabel}
+                <span>{hero.registerCtaLabel}</span>
+                <span aria-hidden="true">→</span>
               </Link>
-            </div>
+            </p>
           </div>
         </div>
 
@@ -246,17 +249,18 @@ export function SpeakerSessionHero() {
           ref={stageRef}
           className="mt-10 rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-2.5 sm:p-3 lg:mt-12"
         >
-          <div className="ss-cavity-dots relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[rgba(243,242,238,0.08)] sm:aspect-[21/9]">
+          <div className="ss-cavity-dots relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[rgba(243,242,238,0.08)] sm:aspect-[16/8.2]">
             {!imgFailed ? (
               <Image
                 src={media.heroStagePhoto.src}
                 alt={media.heroStagePhoto.alt}
                 fill
-                priority
+                preload
+                fetchPriority="high"
                 sizes="(min-width: 1200px) 1140px, 100vw"
                 onError={() => setImgFailed(true)}
-                className={`object-cover brightness-[0.68] grayscale-[26%] ${
-                  media.heroStagePhoto.objectPosition ?? "object-center"
+                className={`object-cover brightness-[0.72] grayscale-[22%] ${
+                  media.heroStagePhoto.objectPosition ?? "object-[50%_92%]"
                 }`}
               />
             ) : (

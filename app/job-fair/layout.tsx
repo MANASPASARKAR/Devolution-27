@@ -5,7 +5,7 @@ import "./job-fair.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Job Fair | Devolution '27 — GDG on Campus, MIT-WPU",
+    default: "Job Fair",
     template: "%s | Devolution '27 Job Fair",
   },
   description:

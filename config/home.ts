@@ -389,7 +389,10 @@ export const HOME_CONFIG: HomeConfig = {
           },
         ],
         metadata: [
-          { label: "Date", value: "March 13, 2027 · Provisional" },
+          {
+            label: "Date",
+            value: `${SITE_CONFIG.event.day1Date.replace(/^[^,]+,\s*/, "")} · Provisional`,
+          },
           { label: "Timing", value: "09:30 AM – 04:30 PM IST" },
         ],
         stageCaptionLeft: "AUDITORIUM · KEYNOTES",
@@ -424,7 +427,10 @@ export const HOME_CONFIG: HomeConfig = {
           { id: "company-6", name: "Partner 06", logoUrl: "", logoAlt: "Hiring partner 6 logo", isPlaceholder: true },
         ],
         metadata: [
-          { label: "Date", value: "March 14, 2027 · Provisional" },
+          {
+            label: "Date",
+            value: `${SITE_CONFIG.event.day2Date.replace(/^[^,]+,\s*/, "")} · Provisional`,
+          },
           { label: "Timing", value: "10:00 AM – 05:00 PM IST" },
         ],
         stageCaptionLeft: "PARTNER PAVILION",

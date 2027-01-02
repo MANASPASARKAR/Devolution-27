@@ -11,7 +11,7 @@ export interface SafeMediaFrameProps {
   sizes: string;
   className?: string;
   imgClassName?: string;
-  priority?: boolean;
+  preload?: boolean;
   children: React.ReactNode;
 }
 
@@ -25,7 +25,7 @@ export function SafeMediaFrame({
   sizes,
   className = "",
   imgClassName = "",
-  priority = false,
+  preload = false,
   children,
 }: SafeMediaFrameProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -39,7 +39,7 @@ export function SafeMediaFrame({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           onError={() => setFailedSrc(src)}
           className={`exp-media-img object-cover brightness-[0.76] ${imgClassName}`}
         />

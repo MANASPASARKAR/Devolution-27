@@ -353,3 +353,16 @@ If loading remote images from external hosts via Next.js `<Image>`, register tho
 - [ ] Official Hackathon hero, intro, and track photography (`public/assets/hackathon/`) plus downloadable problem statement briefs
 - [ ] Confirmed Devolution '27 speaker identities, bios, `4:5` headshots (`public/assets/speakers/`), and verified session abstracts
 - [ ] Official Job Fair hero/networking photography (`public/assets/job-fair/`), confirmed participating company profiles & dark-bg-safe logos (`public/assets/companies/`), and official Academic Complex booth floor plan / Google Maps link
+
+---
+
+## 6. Phase 12 Optimization & Media Notes
+
+- **Next.js 16 Image Optimization (`next.config.ts`):** Configured `images.formats: ["image/avif", "image/webp"]` so modern browsers receive AVIF/WebP derivatives automatically without altering original source files.
+- **Preloading Strategy (`priority` → `preload` / `loading="eager"`):** Migrated all deprecated Next.js 16 `priority` props to `preload` + `fetchPriority="high"` strictly on genuine above-the-fold LCP hero images (`HackathonHero`, `SpeakerSessionHero`, `JobFairHero`, and optional `ScrollStreamSection` backdrop). Shared Navbar/Preloader brackets use `loading="eager"`, and lightbox photos load eagerly only when opened.
+- **`DSC07386.JPG` LCP Audit:** `DSC07386.JPG` (`1600×1067`, 173 KB source) is genuinely the above-the-fold hero LCP image on `/hackathon` (where it now uses `preload` + `fetchPriority="high"`). On `/` it is a below-the-fold `14%`-opacity panel backdrop inside `EventExperiencesSection`, and on `/hackathon/register` it is a subtle `18%`-opacity sidebar card photo, so it stays lazy-loaded there.
+- **Large Original Files Retained (Not Deleted):**
+  - `public/assets/image1.png`–`image5.png` (~9.7 MB total): Unreferenced legacy dummy images kept on disk pending explicit approval to remove.
+  - `public/gdg-mitwpu/public/assets/bg.jpeg` (2.4 MB, `2752×1536`): Used as monochrome CTA backdrop across `/`, `/hackathon`, `/speaker-session`, and `/job-fair`; automatically resized/compressed via Next.js Image Optimizer. Replace with a lightweight `< 180 KB` WebP/AVIF banner before launch.
+  - `public/assets/video1.mp4` (5.9 MB, `1280×720` H.264/AAC): Temporary recap clip lazy-mounted only after opening `RecapVideoModal` (`preload="metadata"`), adding `0 KB` to initial homepage transfer.
+- **Preview SEO & Indexing (`env.example`, `app/robots.ts`, `app/sitemap.ts`):** Defaults to `noindex, nofollow` and `Disallow: /` while provisional/fictional event data is active. On official launch, set `NEXT_PUBLIC_SITE_URL` to the confirmed production origin and `NEXT_PUBLIC_ALLOW_INDEXING=true`.

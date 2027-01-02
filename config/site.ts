@@ -105,6 +105,10 @@ export interface SiteConfig {
     icon512: string;
   };
   seo: {
+    /** Optional deployed origin configured via NEXT_PUBLIC_SITE_URL (never invent a domain). */
+    siteUrl: string;
+    /** Preview deployments default to false (noindex/nofollow) until official content is confirmed. */
+    allowIndexing: boolean;
     title: string;
     description: string;
     keywords: string[];
@@ -287,6 +291,8 @@ export const SITE_CONFIG: SiteConfig = {
     icon512: "/assets/icon-512.png",
   },
   seo: {
+    siteUrl: (process.env.NEXT_PUBLIC_SITE_URL ?? "").replace(/\/+$/, ""),
+    allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
     title: "Devolution '27 — GDG on Campus, MIT-WPU",
     description:
       "Devolution '27 is the flagship two-day technology event by GDG on Campus, MIT-WPU, Pune — featuring a live Hackathon, Speakers & Sessions, and a Day 2 Job Fair.",

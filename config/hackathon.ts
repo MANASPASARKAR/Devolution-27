@@ -347,7 +347,7 @@ export const hackathonConfig: HackathonConfig = {
     duration: "24 Hours (provisional)",
     venue: SITE_CONFIG.event.venueShort,
     venueDetail: "Hackathon Arena · Innovation Hall (exact room TBA)",
-    teamSizeSummary: "2–4 Members (configurable)",
+    teamSizeSummary: "2–4 Members",
     mode: "On-campus · In-person (TBA)",
     registrationFee: "Free · TBA",
     contactEmail: SITE_CONFIG.contact.email,

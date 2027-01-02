@@ -72,7 +72,7 @@ export function ClipReveal({
   }, [delay, duration, start]);
 
   return (
-    <div ref={ref} className={`dg-reveal will-change-[clip-path,opacity] ${className}`}>
+    <div ref={ref} className={`dg-reveal ${className}`}>
       {children}
     </div>
   );

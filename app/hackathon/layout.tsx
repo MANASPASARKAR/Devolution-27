@@ -5,7 +5,7 @@ import "./hackathon.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Hackathon | Devolution '27 — GDG on Campus, MIT-WPU",
+    default: "Hackathon",
     template: "%s | Devolution '27 Hackathon",
   },
   description:

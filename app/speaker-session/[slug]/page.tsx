@@ -57,7 +57,7 @@ function DetailSkeleton() {
   return (
     <div
       aria-label="Loading details"
-      className="mt-8 space-y-10"
+      className="mt-8 min-h-[82vh] space-y-10"
     >
       <div className="space-y-4 border-b border-[rgba(243,242,238,0.14)] pb-10">
         <div className="h-5 w-48 rounded-full bg-[#111111]" />
@@ -66,10 +66,10 @@ function DetailSkeleton() {
       </div>
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-8">
+          <div className="h-64 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111]" />
           <div className="h-44 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111]" />
-          <div className="h-36 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111]" />
         </div>
-        <div className="h-64 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111] lg:col-span-4" />
+        <div className="h-80 rounded-2xl border border-[rgba(243,242,238,0.08)] bg-[#111111] lg:col-span-4" />
       </div>
     </div>
   );
@@ -85,7 +85,7 @@ export default function SpeakerOrSessionDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <div className="bg-[#090909] py-10 text-[#F3F2EE] md:py-14 lg:py-16">
+    <div className="min-h-[88vh] bg-[#090909] py-10 text-[#F3F2EE] md:py-14 lg:py-16">
       <div className="mx-auto max-w-[1120px] px-5 sm:px-6 md:px-8">
         <Link
           href={SITE_CONFIG.routes.speakerSession}

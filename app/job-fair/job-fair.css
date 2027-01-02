@@ -106,6 +106,15 @@
   outline-offset: 2px;
 }
 
+.jf-booth-btn:focus-visible {
+  outline: none;
+}
+
+.jf-booth-btn:focus-visible rect {
+  stroke: var(--jf-accent-blue);
+  stroke-width: 2.25;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .jf-panel-enter,
   .jf-network-edge {

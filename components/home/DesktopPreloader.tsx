@@ -235,7 +235,7 @@ export default function DesktopPreloader() {
               alt=""
               width={294}
               height={346}
-              priority
+              loading="eager"
               className="h-auto w-full select-none"
             />
           </div>
@@ -256,7 +256,7 @@ export default function DesktopPreloader() {
               alt=""
               width={294}
               height={346}
-              priority
+              loading="eager"
               className="h-auto w-full select-none"
             />
           </div>

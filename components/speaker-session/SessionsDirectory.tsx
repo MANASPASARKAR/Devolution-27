@@ -162,7 +162,7 @@ export function SessionsDirectory() {
                 onChange={(e) =>
                   setFormatFilter(e.target.value as SessionFormat | "all")
                 }
-                className="min-h-[40px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#090909] px-3 py-2 text-[13px] text-[#F3F2EE]"
+                className="dg-select dg-input min-h-[40px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#090909] px-3 py-2 text-[13px] text-[#F3F2EE]"
               >
                 <option value="all">All formats</option>
                 {formats.map((f) => (

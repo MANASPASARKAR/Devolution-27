@@ -169,7 +169,7 @@ export function VenueBoothDirectory({
                           onSelectBooth(booth.id);
                         }
                       }}
-                      className="cursor-pointer focus:outline-none"
+                      className="jf-booth-btn cursor-pointer"
                     >
                       <rect
                         x={booth.x}

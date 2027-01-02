@@ -167,7 +167,7 @@ export default function AboutSection() {
           {/* Right Editorial Storytelling Column */}
           <div className="space-y-14 lg:col-span-8">
             {/* Scroll-scrubbed manifesto highlight */}
-            <p
+            <h2
               ref={statementRef}
               aria-label={about.scrollHighlightStatement}
               className="font-medium tracking-[-0.03em] text-[#F3F2EE]"
@@ -185,7 +185,7 @@ export default function AboutSection() {
                   {index < words.length - 1 ? " " : ""}
                 </span>
               ))}
-            </p>
+            </h2>
 
             {/* Supporting editorial prose */}
             <Reveal className="grid max-w-[65ch] gap-5 text-[16px] leading-7 text-[rgba(243,242,238,0.68)] md:text-[17px]">

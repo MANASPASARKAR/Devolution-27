@@ -239,6 +239,15 @@ export function SessionRegistrationWizard() {
                       </button>
                     </li>
                   ))}
+                  {errorEntries.length > 5 && (
+                    <li>
+                      And{" "}
+                      <span className="tabular-nums">
+                        {errorEntries.length - 5}
+                      </span>{" "}
+                      more inline errors below.
+                    </li>
+                  )}
                 </ul>
               </div>
             )}

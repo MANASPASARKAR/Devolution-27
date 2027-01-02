@@ -132,7 +132,7 @@ export function StepSelectSession({
             id="reg-speaker-filter"
             value={speakerFilter}
             onChange={(e) => setSpeakerFilter(e.target.value)}
-            className="min-h-[38px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#090909] px-3 py-1.5 text-[13px] text-[#F3F2EE]"
+            className="dg-select dg-input min-h-[38px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#090909] px-3 py-1.5 text-[13px] text-[#F3F2EE]"
           >
             <option value="all">All speakers</option>
             {speakers.map((s) => (

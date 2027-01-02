@@ -473,7 +473,7 @@ export default function ScrollStreamSection() {
               src={hero.backgroundImageUrl}
               alt={hero.backgroundImageAlt ?? ""}
               fill
-              priority
+              preload
               sizes="100vw"
               className="object-cover"
             />

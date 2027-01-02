@@ -127,7 +127,7 @@ export default function FinalCtaSection() {
       {showBackdrop && finalCta.backgroundImageUrl && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.34]"
+          className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.22]"
         >
           <Image
             src={finalCta.backgroundImageUrl}
@@ -293,7 +293,7 @@ export default function FinalCtaSection() {
             >
               {finalCta.tertiaryLink.label}
             </a>
-            <p className="max-w-[56ch] text-[12px] leading-5 text-[rgba(243,242,238,0.46)]">
+            <p className="max-w-[56ch] text-[12px] leading-5 text-[rgba(243,242,238,0.62)]">
               {finalCta.footnote}
             </p>
           </div>

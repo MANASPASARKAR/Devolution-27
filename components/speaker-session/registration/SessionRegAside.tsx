@@ -38,14 +38,20 @@ export function SessionRegAside({
       <div className="rounded-2xl border border-[rgba(243,242,238,0.16)] bg-[#111111] p-2.5">
         <div className="ss-cavity-dots relative overflow-hidden rounded-xl border border-[rgba(243,242,238,0.08)] p-4">
           {!imgFailed && registration.media.sidePhoto.src && (
-            <Image
-              src={registration.media.sidePhoto.src}
-              alt={registration.media.sidePhoto.alt}
-              fill
-              sizes="(min-width: 1024px) 330px, 100vw"
-              onError={() => setImgFailed(true)}
-              className="object-cover opacity-[0.16] grayscale"
-            />
+            <>
+              <Image
+                src={registration.media.sidePhoto.src}
+                alt={registration.media.sidePhoto.alt}
+                fill
+                sizes="(min-width: 1024px) 330px, 100vw"
+                onError={() => setImgFailed(true)}
+                className="object-cover object-bottom opacity-[0.12] grayscale"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[#111111]/45"
+              />
+            </>
           )}
 
           {/* Subtle acoustic arc corner motif */}

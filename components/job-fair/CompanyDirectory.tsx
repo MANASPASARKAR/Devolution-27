@@ -151,7 +151,7 @@ export function CompanyDirectory({ onLocateBooth }: CompanyDirectoryProps) {
                 onChange={(e) =>
                   setOpportunity(e.target.value as OpportunityCategory | "all")
                 }
-                className="min-h-[42px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#111111] px-3 py-2 text-[13px] text-[#F3F2EE]"
+                className="dg-select dg-input min-h-[42px] w-full rounded-none border border-[rgba(243,242,238,0.16)] bg-[#111111] px-3 py-2 text-[13px] text-[#F3F2EE]"
               >
                 <option value="all">All opportunity types</option>
                 {opportunityCategories.map((opt) => (

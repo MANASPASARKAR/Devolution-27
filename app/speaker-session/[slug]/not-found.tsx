@@ -4,7 +4,7 @@ import { ArrowLeftIcon } from "@/components/ui/Icons";
 
 export default function SpeakerSessionNotFound() {
   return (
-    <div className="flex min-h-[65vh] items-center justify-center bg-[#090909] px-5 py-20 text-[#F3F2EE]">
+    <div className="flex min-h-[82vh] items-center justify-center bg-[#090909] px-5 py-20 text-[#F3F2EE]">
       <div className="max-w-md space-y-5 text-center">
         <p className="font-mono text-[12px] tracking-[0.08em] text-[#4384F3]">
           404 · ENTRY NOT FOUND

@@ -277,7 +277,8 @@ export function HackathonHero() {
                     src={media.heroPhoto.src}
                     alt={media.heroPhoto.alt}
                     fill
-                    priority
+                    preload
+                    fetchPriority="high"
                     sizes="(min-width: 1024px) 42vw, 100vw"
                     onError={() => setImgFailed(true)}
                     className={`object-cover brightness-[0.68] contrast-[1.04] grayscale-[18%] ${
@@ -413,14 +414,14 @@ export function HackathonHero() {
 
                 {/* Top coordinate readout */}
                 <div className="absolute top-4 right-4 left-4 flex items-center justify-between font-mono text-[10px] tracking-[0.06em] text-[rgba(243,242,238,0.82)]">
-                  <span>MIT-WPU · 18.5186°N</span>
+                  <span>MIT-WPU · 18.5196°N</span>
                   <span className="rounded-full border border-[rgba(243,242,238,0.22)] bg-[#090909]/80 px-2 py-0.5 text-[10px]">
                     HK-27
                   </span>
                 </div>
 
                 {/* Bottom plate caption */}
-                <div className="absolute right-4 bottom-4 left-4 space-y-1.5">
+                <div className="absolute right-8 bottom-7 left-8 space-y-1">
                   <div className="flex items-center justify-between gap-2 text-[11px] font-mono tracking-[0.05em] text-[rgba(243,242,238,0.72)]">
                     <span>TEMP PREVIEW MEDIA</span>
                     <span className="tabular-nums">24:00:00</span>

@@ -3,6 +3,12 @@ import { SITE_CONFIG } from "@/config/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  ...(SITE_CONFIG.seo.siteUrl
+    ? {
+        metadataBase: new URL(SITE_CONFIG.seo.siteUrl),
+        alternates: { canonical: "/" },
+      }
+    : {}),
   title: {
     default: SITE_CONFIG.seo.title,
     template: `%s | ${SITE_CONFIG.edition.name}`,
@@ -10,6 +16,9 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.seo.description,
   keywords: SITE_CONFIG.seo.keywords,
   applicationName: SITE_CONFIG.edition.name,
+  robots: SITE_CONFIG.seo.allowIndexing
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   icons: {
     icon: [
       { url: SITE_CONFIG.assets.icon192, sizes: "192x192", type: "image/png" },
@@ -21,6 +30,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_IN",
     title: SITE_CONFIG.seo.title,
     description: SITE_CONFIG.seo.description,
     siteName: SITE_CONFIG.edition.name,

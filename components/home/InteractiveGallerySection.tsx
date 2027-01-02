@@ -19,7 +19,7 @@ interface GalleryPlateProps {
   sizes: string;
   onOpen: (index: number, el: HTMLButtonElement | null) => void;
   index: number;
-  priority?: boolean;
+  preload?: boolean;
 }
 
 function GalleryPlate({
@@ -28,7 +28,7 @@ function GalleryPlate({
   sizes,
   onOpen,
   index,
-  priority = false,
+  preload = false,
 }: GalleryPlateProps) {
   const [failed, setFailed] = useState(false);
 
@@ -49,7 +49,7 @@ function GalleryPlate({
             alt={item.alt}
             fill
             sizes={sizes}
-            priority={priority}
+            preload={preload}
             onError={() => setFailed(true)}
             className={`gal-plate-img object-cover brightness-[0.82] ${
               item.objectPosition ??

@@ -344,8 +344,8 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
   ],
   registrationNotice: {
     enabled: false,
-    title: "Session registration opens in Phase 10",
-    body: "Individual session registration and seat selection are scheduled for the next development phase. The link below is pre-wired to support direct session preselection once enabled.",
+    title: "Session registration preview available",
+    body: "Individual session registration and seat selection are available as a client-side frontend preview at /speaker-session/register with direct session preselection.",
     futureRoutePrefix: "/speaker-session/register",
     phaseNote:
       "No registration has been submitted, saved, or used to reserve a seat.",
@@ -455,18 +455,18 @@ export const SPEAKER_SESSION_CONFIG: SpeakerSessionConfig = {
     line1: "Good questions",
     line2: "deserve a room.",
     description:
-      "Explore the full provisional agenda, bookmark the talks that match your craft, and be ready when session registration opens.",
+      "Explore the full provisional agenda, bookmark the talks that match your craft, and preview the three-step session registration flow.",
     registerLabel: "Register for a session",
     exploreLabel: "Browse all sessions",
     footnote:
-      "Provisional preview · Official speaker announcements, portraits, and session registration will launch prior to Devolution '27.",
+      "Provisional preview · Official speaker announcements, portraits, and confirmed registrations will publish prior to Devolution '27.",
   },
   media: {
     heroStagePhoto: {
       src: "/gdg-mitwpu/public/events/embark/photo-1.jpg",
       alt: "On-stage panel discussion at a GDG MIT-WPU event (temporary archive photo)",
       caption: "Main auditorium panel staging · temporary preview image",
-      objectPosition: "object-[50%_38%]",
+      objectPosition: "object-[50%_92%]",
       isTemporaryAsset: true,
     },
     introAuditoriumPhoto: {

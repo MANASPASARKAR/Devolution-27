@@ -189,7 +189,7 @@ export default function GalleryLightbox({
               width={currentItem.width}
               height={currentItem.height}
               sizes="(max-width: 1200px) 92vw, 1040px"
-              priority
+              loading="eager"
               className="max-h-[70vh] w-auto max-w-full rounded-xl border border-[rgba(243,242,238,0.12)] bg-[#111111] object-contain"
             />
           </div>

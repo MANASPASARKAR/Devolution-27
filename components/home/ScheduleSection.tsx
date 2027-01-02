@@ -232,7 +232,7 @@ export default function ScheduleSection() {
           </div>
 
           {/* Active Branch Context + Category Filter Chips */}
-          <div className="mt-4 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="mt-4 flex flex-col gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
                 <span className="font-medium text-[#F3F2EE]">
@@ -247,11 +247,11 @@ export default function ScheduleSection() {
               </p>
             </div>
 
-            {/* Category filter chips (wraps cleanly on mobile — zero horizontal overflow) */}
+            {/* Category filter chips (single balanced row on desktop, clean wrap on mobile) */}
             <div
               role="group"
               aria-label="Filter schedule by category"
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-wrap gap-1.5 border-t border-[rgba(243,242,238,0.08)] pt-3.5"
             >
               {SCHEDULE_CONFIG.categories.map((cat) => {
                 const isSelected = activeCategory === cat.id;

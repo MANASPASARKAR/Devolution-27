@@ -198,7 +198,8 @@ export function JobFairHero() {
                     src={media.heroPavilionPhoto.src}
                     alt={media.heroPavilionPhoto.alt}
                     fill
-                    priority
+                    preload
+                    fetchPriority="high"
                     sizes="(min-width: 1024px) 48vw, 100vw"
                     onError={() => setImgFailed(true)}
                     className={`object-cover brightness-[0.82] ${media.heroPavilionPhoto.objectPosition ?? "object-center"}`}
